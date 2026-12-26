@@ -2,32 +2,92 @@
 
 Scope: Amharic is a **secondary, experimental** language. English is the primary language. Afaan Oromo is not in scope.
 
-## What we found during discovery
+## Short answer (end of Day 4)
 
-| Check | Result |
+The Zenodo candidate dataset was downloaded, hash-verified, audited, deduplicated, grouped, split, and used for a first **experimental** binary baseline. It is **not suitable as evidence of real-world Amharic scam detection**. It can be used only as a small internal pipeline and feasibility exercise. No Amharic model is exposed in the app yet, and **no transformer was trained**.
+
+Key Day 4 facts (all dataset-internal; see `docs/experiments_day4.md` and `reports/day4_report.md`):
+
+- Raw file: 2,540 rows (1,270 ham / 1,270 spam). After removing exact duplicates: 1,533 messages (773 ham / 760 spam).
+- A single length rule scores 0.9048 accuracy / 0.9047 macro F1 on the test split. TF-IDF + Linear SVM scores 0.9610 / 0.9610. The ML gain is real on this split (+5.6 points) but small in evidence terms.
+- Heavy templating, class-separated wording, unknown collection method, and label-scope problems (spam includes warnings and official broadcasts; ham includes real service messages) limit what the score means.
+- Recommendation: keep the dataset as an internal feasibility benchmark only. Do not train a transformer on it, and do not cite its scores as real-world scam detection performance. Next step for a real Amharic model is consented collection of real labeled messages (plan below).
+
+## Discovery history
+
+### Days 1-2
+
+No public labeled Amharic scam/smishing message dataset was found in the first search. Closest research work: Addis Ababa University thesis (Alem Tedla, 2023), 1,844 labeled Amharic SMS (ham / spam / smishing). The Day 4 verification confirmed the thesis PDF is the only file in the AAU record; the dataset itself is not publicly downloadable and its PDF link did not respond from this machine.
+
+Other sources checked and rejected: `israel/AfriGuard` (AI-safety scenarios, not scam messages); `electricsheepafrica/africa-phishing-dataset` (table flags only, no text); ETH_FAKE and Amharic news datasets (different task).
+
+### Day 3: candidate found
+
+Zenodo record "Amharic Phishing Dataset for Ethiopian Fintech Context", DOI `10.5281/zenodo.15300349`, CC BY 4.0. Metadata was checked on 2026-12-26. The file was not downloaded until Day 4.
+
+## Verified dataset (Day 4)
+
+| Field | Verified value |
 |---|---|
-| Public labeled Amharic scam or smishing message dataset | Not found on Hugging Face, GitHub, or web search (December 2026). |
-| Closest research work | Addis Ababa University thesis (Alem Tedla, 2023): 1,844 labeled Amharic SMS (ham / spam / smishing). No public download link was found. |
-| `israel/AfriGuard` | Amharic AI-safety scenarios. Not scam messages. |
-| `electricsheepafrica/africa-phishing-dataset` | Metadata flags only, no message text. Not usable. |
-| Pretrained models that cover Amharic | XLM-R-base; AfroXLMR-base (`Davlan/afro-xlmr-base`); AfriBERTa; EthioLLM. |
+| Title | Amharic Phishing Dataset for Ethiopian Fintech Context |
+| Creator | Murad Tadesse (Addis Ababa University) |
+| Source | Zenodo, DOI `10.5281/zenodo.15300349` (concept DOI `10.5281/zenodo.15300348`) |
+| Published / version | 2025-04-29, version 1.0 |
+| License | CC BY 4.0 (checked in the Zenodo API record and stored record copy) |
+| Access | Open; one file `amharic_phishing.csv` (428,137 bytes) |
+| SHA-256 | `1999d954f206ac68f5f32f20c60a78a579cd35f173a29e28813939994085ac5a` |
+| MD5 (Zenodo checksum) | `62aa89d572eb9b7df8e0c329844c26fe` |
+| Encoding / columns | UTF-8, no BOM; `label,message` |
+| Raw rows | 2,540 (ham 1,270 / spam 1,270); no empty messages |
+| Raw path | `data/raw/amharic_zenodo/` (untouched; git-ignored) |
+| Cleaned path | `data/processed/amharic_zenodo/amharic_cleaned.csv` (git-ignored) |
+| Split path | `data/splits/amharic_zenodo/amharic_split.csv` |
+| Reproduce | `python scripts/download_amharic.py`, then `run_amharic_dataset.py`, then `run_amharic_baselines.py` |
 
-**Conclusion:** there is not enough public labeled Amharic data to train a trustworthy Amharic scam model today. We will not train on unrelated datasets and call it Amharic scam detection.
+Record description (quoted): the SMS were "collected from anonymized real user messages, social media incidents, and institutional security teams" for the Ethiopian fintech context, with PII anonymized, under the QuantumShield framework. The record gives no collection dates, method details, annotator process, or consent details.
 
-## Plan (only after English work is stable)
+## Day 4 audit findings
+
+**Cleaning.** 1,007 of 2,540 rows (39.6%) are exact duplicate messages. After deduplication: 1,533 messages (773 ham / 760 spam). No label conflicts.
+
+**Related messages.** Grouping by masked template key and char n-gram similarity >= 0.65 (text only, no labels) gives 996 groups: 633 singleton, 202 pairs, 152 triples, 5 groups of 4, 4 groups of 5. 900 messages (58.7%) are in multi-message groups. All groups are single-label. 342 of 773 ham messages (44.2%) use slash gender variants (`አደርክ/ሽ` style).
+
+**Class balance and length.** Exactly 1,270 / 1,270 raw; 773 / 760 cleaned. Ham median 31 characters (max 164); spam median 115 (min 45, max 246).
+
+**URLs and domains.** Cleaned messages with any URL/domain: ham 8 (1.0%), spam 399 (52.5%). Explicit `http`/`www`: ham 6, spam 394. 414 URL mentions, 279 distinct domains. Top domains: `alphagenuine.com` (9), then many 3-mention lookalike domains (`secure-billing-portal.com`, `password-reset-service.net`, `apple-icloud-upgrade.info`, `neaea-gov-et-result.org`, `telegram-update-v9.apk-download.site`). Common endings: `com` 145, `net` 74, `org` 57, `info` 32, `online` 22, `et` 20, `xyz` 17, `apk` 10.
+
+**Script.** 1,523 of 1,533 messages use Ethiopic script; 10 spam messages are Latin-only. Ham is 100% Ethiopic.
+
+**Split and leakage.** Whole groups split 70/15/15, stratified by label, seed 42: train 1,069 (539 ham / 530 spam, 702 groups); validation 233 (117 / 116, 143 groups); test 231 (117 / 114, 151 groups). Duplicate-text, template-key, and group overlap across splits are all zero; cross-split related pairs at or above 0.65 are zero (maximum cross-split similarity 0.6478). Lower similarity bands still cross splits (see `reports/day4/dataset_audit.json`).
+
+**Label scope.** The `spam` label mixes phishing, promotions, institutional announcements, and even warning posts ("this post is fake, do not click the link", #ScamAlert). The `ham` label includes real-looking service messages (taxi arrival, page errors, school payment receipt, blood donation appeal). There are no long legitimate service messages in the same format as the spam messages. Maximum cross-label similarity is 0.408, so the classes never overlap in wording or template.
+
+**Likely synthetic/template origin.** Exact copies repeated up to 4 times, slash gender variants, repeated institutional announcement templates, and generated-looking domains together do not look like natural collected SMS. The record does not state that the data is synthetic, and we cannot prove its origin. See the raw records in `data/raw/amharic_zenodo/`.
+
+## Model candidates (no transformer trained)
+
+| Model | Parameters | Amharic coverage | Day 4 decision |
+|---|---|---|---|
+| TF-IDF word + char + Linear SVM | - | Amharic script via character n-grams | Used. Baseline only (C=1, no class weights). |
+| `Davlan/afro-xlmr-mini` / `base` | 117M / 270M | Yes | Not trained. Baseline and data-quality concerns do not justify it. |
+| `castorini/afriberta_small` / `base` | 97M / 111M | Yes | Not trained. Same reason. |
+| `rasyosef/bert-small-amharic` | ~25.7M | Amharic-only | Not trained. Same reason. |
+| `FacebookAI/xlm-roberta-base` | ~280M | Yes | Not trained. Same reason. |
+
+## Plan for trustworthy Amharic data (next steps)
 
 1. **Collect real messages with consent.** Ask volunteers (students, staff, community groups) for scam messages they received, and collect genuine messages of similar topics (bank alerts, OTPs, promotions, personal messages). Public scam-awareness posts from Ethiopian banks, telecoms, and media can add scam examples.
 2. **Redact personal data.** Replace phone numbers, account numbers, names, and links before storage. Store a mapping only if the owner agrees.
-3. **Write an annotation guide.** Labels: legitimate, spam/promotion, scam; plus scam category (phishing, fake job, investment, impersonation, giveaway) where it applies.
+3. **Write an annotation guide.** Labels: legitimate, spam/promotion, scam; plus scam category (phishing, fake job, investment, impersonation, giveaway) where it applies. Separate legitimate bank/telecom notifications from scam messages, so long service messages are not all treated as spam.
 4. **Annotate with native speakers.** Two annotators per message, one adjudicator for disagreements. Record agreement (Cohen's kappa).
-5. **Sizes.** 150–300 messages: proof-of-concept test set only. 500–1,000: first honest evaluation. 2,000+: model training with confidence.
+5. **Sizes.** 150-300 messages: proof-of-concept test set only. 500-1,000: first honest evaluation. 2,000+: model training with confidence.
 6. **Keep synthetic data separate.** Any translated or AI-written Amharic messages go to training only, and reports must name them.
 
 ## Evaluation rules for Amharic
 
-- Any Amharic result is marked **experimental** and shows the number of real labeled messages used.
-- We distinguish two experiments:
+- Any Amharic result is marked **experimental** and shows the number of labeled messages used.
+- Numbers computed on the Zenodo candidate file are **dataset-internal** only. They must never be shown as evidence of real-world Amharic scam detection, and they stay separate from English numbers.
+- Two honest experiment types for the future:
   - **Zero-shot:** an English-trained multilingual model is tested on Amharic messages. This tests transfer, not Amharic training.
-  - **Amharic-trained:** a model trained on Amharic data and tested on held-out Amharic messages.
-- No accuracy, F1, or other number is reported for Amharic until real labeled Amharic data exists.
-- The application must say clearly when a language has no trained model.
+  - **Amharic-trained:** a model trained on Amharic data and tested on held-out Amharic messages that are not template copies of training messages.
+- The application must say clearly when a language has no trustworthy trained model. At present English is the only language with usable models; Amharic remains experimental.

@@ -1,0 +1,405 @@
+{
+  "generated_on": "2026-12-26",
+  "split_policy": "Official test split frozen. Train used for fitting; validation used for comparison only.",
+  "feature_config": {
+    "id": "F0_baseline",
+    "description": "Day 2 baseline: word 1-2 (30k) + char 3-5 (150k), min_df=2",
+    "vectorizer": {
+      "word_ngram": [
+        1,
+        2
+      ],
+      "char_ngram": [
+        3,
+        5
+      ],
+      "word_max_features": 30000,
+      "char_max_features": 150000,
+      "min_df": 2
+    }
+  },
+  "class_weight": "none",
+  "classifiers": {
+    "3class": "linear_svc C=1",
+    "binary": "linear_svc C=0.25"
+  },
+  "validation_rows": 2126,
+  "decision_rule": "Highest validation macro F1 (tie-break: validation scam F1, then more training rows).",
+  "selected_by_validation": {
+    "3class": {
+      "training_data": "real_only",
+      "validation_macro_f1": 0.9365,
+      "validation_scam_f1": 0.9622
+    },
+    "binary": {
+      "training_data": "real_only",
+      "validation_macro_f1": 0.9578,
+      "validation_scam_f1": 0.9614
+    }
+  },
+  "results": [
+    {
+      "training_data": "all_train",
+      "rows": 44130,
+      "origin_counts": {
+        "written": 21899,
+        "real": 17003,
+        "translated": 5228
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(1)",
+      "view": "3class",
+      "vectorize_seconds": 88.1,
+      "fit_seconds": 25.8,
+      "accuracy": 0.9407,
+      "macro_precision": 0.9408,
+      "macro_recall": 0.912,
+      "macro_f1": 0.925,
+      "weighted_f1": 0.9403,
+      "scam_precision": 0.95,
+      "scam_recall": 0.9616,
+      "scam_f1": 0.9558,
+      "per_class": [
+        {
+          "label": "safe",
+          "precision": 0.9244,
+          "recall": 0.9444,
+          "f1": 0.9343,
+          "support": 738
+        },
+        {
+          "label": "spam",
+          "precision": 0.9479,
+          "recall": 0.8299,
+          "f1": 0.885,
+          "support": 241
+        },
+        {
+          "label": "scam",
+          "precision": 0.95,
+          "recall": 0.9616,
+          "f1": 0.9558,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "safe",
+          "spam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            697,
+            4,
+            37
+          ],
+          [
+            20,
+            200,
+            21
+          ],
+          [
+            37,
+            7,
+            1103
+          ]
+        ]
+      }
+    },
+    {
+      "training_data": "all_train",
+      "rows": 44130,
+      "origin_counts": {
+        "written": 21899,
+        "real": 17003,
+        "translated": 5228
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(0.25)",
+      "view": "binary",
+      "vectorize_seconds": 88.1,
+      "fit_seconds": 8.0,
+      "accuracy": 0.9468,
+      "macro_precision": 0.9462,
+      "macro_recall": 0.947,
+      "macro_f1": 0.9466,
+      "weighted_f1": 0.9469,
+      "scam_precision": 0.9559,
+      "scam_recall": 0.9451,
+      "scam_f1": 0.9505,
+      "per_class": [
+        {
+          "label": "not_scam",
+          "precision": 0.9365,
+          "recall": 0.9489,
+          "f1": 0.9427,
+          "support": 979
+        },
+        {
+          "label": "scam",
+          "precision": 0.9559,
+          "recall": 0.9451,
+          "f1": 0.9505,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "not_scam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            929,
+            50
+          ],
+          [
+            63,
+            1084
+          ]
+        ]
+      }
+    },
+    {
+      "training_data": "real_only",
+      "rows": 17003,
+      "origin_counts": {
+        "real": 17003
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(1)",
+      "view": "3class",
+      "vectorize_seconds": 44.1,
+      "fit_seconds": 11.8,
+      "accuracy": 0.9511,
+      "macro_precision": 0.951,
+      "macro_recall": 0.924,
+      "macro_f1": 0.9365,
+      "weighted_f1": 0.9507,
+      "scam_precision": 0.9491,
+      "scam_recall": 0.9756,
+      "scam_f1": 0.9622,
+      "per_class": [
+        {
+          "label": "safe",
+          "precision": 0.9549,
+          "recall": 0.9458,
+          "f1": 0.9503,
+          "support": 738
+        },
+        {
+          "label": "spam",
+          "precision": 0.9491,
+          "recall": 0.8506,
+          "f1": 0.8972,
+          "support": 241
+        },
+        {
+          "label": "scam",
+          "precision": 0.9491,
+          "recall": 0.9756,
+          "f1": 0.9622,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "safe",
+          "spam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            698,
+            4,
+            36
+          ],
+          [
+            12,
+            205,
+            24
+          ],
+          [
+            21,
+            7,
+            1119
+          ]
+        ]
+      }
+    },
+    {
+      "training_data": "real_only",
+      "rows": 17003,
+      "origin_counts": {
+        "real": 17003
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(0.25)",
+      "view": "binary",
+      "vectorize_seconds": 44.1,
+      "fit_seconds": 3.3,
+      "accuracy": 0.9581,
+      "macro_precision": 0.9582,
+      "macro_recall": 0.9575,
+      "macro_f1": 0.9578,
+      "weighted_f1": 0.9581,
+      "scam_precision": 0.9576,
+      "scam_recall": 0.9651,
+      "scam_f1": 0.9614,
+      "per_class": [
+        {
+          "label": "not_scam",
+          "precision": 0.9588,
+          "recall": 0.9499,
+          "f1": 0.9543,
+          "support": 979
+        },
+        {
+          "label": "scam",
+          "precision": 0.9576,
+          "recall": 0.9651,
+          "f1": 0.9614,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "not_scam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            930,
+            49
+          ],
+          [
+            40,
+            1107
+          ]
+        ]
+      }
+    },
+    {
+      "training_data": "written_or_translated",
+      "rows": 27127,
+      "origin_counts": {
+        "written": 21899,
+        "translated": 5228
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(1)",
+      "view": "3class",
+      "vectorize_seconds": 49.9,
+      "fit_seconds": 12.8,
+      "accuracy": 0.722,
+      "macro_precision": 0.7361,
+      "macro_recall": 0.5887,
+      "macro_f1": 0.6031,
+      "weighted_f1": 0.7051,
+      "scam_precision": 0.7743,
+      "scam_recall": 0.8134,
+      "scam_f1": 0.7934,
+      "per_class": [
+        {
+          "label": "safe",
+          "precision": 0.6438,
+          "recall": 0.7493,
+          "f1": 0.6925,
+          "support": 738
+        },
+        {
+          "label": "spam",
+          "precision": 0.7903,
+          "recall": 0.2033,
+          "f1": 0.3234,
+          "support": 241
+        },
+        {
+          "label": "scam",
+          "precision": 0.7743,
+          "recall": 0.8134,
+          "f1": 0.7934,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "safe",
+          "spam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            553,
+            6,
+            179
+          ],
+          [
+            99,
+            49,
+            93
+          ],
+          [
+            207,
+            7,
+            933
+          ]
+        ]
+      }
+    },
+    {
+      "training_data": "written_or_translated",
+      "rows": 27127,
+      "origin_counts": {
+        "written": 21899,
+        "translated": 5228
+      },
+      "feature_config": "F0_baseline",
+      "classifier": "linear_svc(0.25)",
+      "view": "binary",
+      "vectorize_seconds": 49.9,
+      "fit_seconds": 4.8,
+      "accuracy": 0.7874,
+      "macro_precision": 0.786,
+      "macro_recall": 0.7867,
+      "macro_f1": 0.7863,
+      "weighted_f1": 0.7875,
+      "scam_precision": 0.8078,
+      "scam_recall": 0.7951,
+      "scam_f1": 0.8014,
+      "per_class": [
+        {
+          "label": "not_scam",
+          "precision": 0.7643,
+          "recall": 0.7783,
+          "f1": 0.7713,
+          "support": 979
+        },
+        {
+          "label": "scam",
+          "precision": 0.8078,
+          "recall": 0.7951,
+          "f1": 0.8014,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "not_scam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            762,
+            217
+          ],
+          [
+            235,
+            912
+          ]
+        ]
+      }
+    }
+  ]
+}

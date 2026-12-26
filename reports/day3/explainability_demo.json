@@ -1,0 +1,1663 @@
+{
+  "model_3class": "models\\final\\final_3class.joblib",
+  "model_binary": "models\\final\\final_binary.joblib",
+  "note_on_evidence": "Feature contributions are an exact decomposition of the linear decision score. They show what the model learned, not proof that a message is fraudulent. Rule observations come from separate deterministic patterns.",
+  "examples": [
+    {
+      "case": "true_positive_scam",
+      "validation_index": 157,
+      "true_label": "scam",
+      "predicted_3class": "scam",
+      "predicted_binary": "scam",
+      "source": "imc2025",
+      "channel": "sms",
+      "family": "bank_account",
+      "word_len": 20,
+      "clean_text": "dear customer your hdfc bank account has been blocked today please update your pan card number please login account <url>",
+      "model_evidence_3class": {
+        "predicted_label": "scam",
+        "scores": {
+          "safe": -3.155523,
+          "scam": 3.644109,
+          "spam": -3.318962
+        },
+        "margin": 6.799632,
+        "top_positive": [
+          {
+            "feature": "card",
+            "kind": "word",
+            "value": 0.131777,
+            "weight": 1.182539,
+            "contribution": 0.155831
+          },
+          {
+            "feature": "bank",
+            "kind": "word",
+            "value": 0.136802,
+            "weight": 1.12258,
+            "contribution": 0.153571
+          },
+          {
+            "feature": "account",
+            "kind": "word",
+            "value": 0.165264,
+            "weight": 0.843897,
+            "contribution": 0.139466
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.09625,
+            "weight": 1.11972,
+            "contribution": 0.107774
+          },
+          {
+            "feature": "login",
+            "kind": "word",
+            "value": 0.164499,
+            "weight": 0.653751,
+            "contribution": 0.107542
+          },
+          {
+            "feature": "url",
+            "kind": "word",
+            "value": 0.090116,
+            "weight": 1.121596,
+            "contribution": 0.101073
+          },
+          {
+            "feature": "hdfc",
+            "kind": "word",
+            "value": 0.188685,
+            "weight": 0.514286,
+            "contribution": 0.097038
+          },
+          {
+            "feature": "card number",
+            "kind": "word",
+            "value": 0.216516,
+            "weight": 0.379809,
+            "contribution": 0.082235
+          }
+        ],
+        "top_negative": [
+          {
+            "feature": "today",
+            "kind": "word",
+            "value": 0.146638,
+            "weight": -0.266945,
+            "contribution": -0.039144
+          },
+          {
+            "feature": "day ",
+            "kind": "char",
+            "value": 0.073221,
+            "weight": -0.502012,
+            "contribution": -0.036758
+          },
+          {
+            "feature": "pan card",
+            "kind": "word",
+            "value": 0.183826,
+            "weight": -0.195965,
+            "contribution": -0.036023
+          },
+          {
+            "feature": "day",
+            "kind": "char",
+            "value": 0.059048,
+            "weight": -0.438149,
+            "contribution": -0.025872
+          },
+          {
+            "feature": "today please",
+            "kind": "word",
+            "value": 0.234076,
+            "weight": -0.089322,
+            "contribution": -0.020908
+          },
+          {
+            "feature": "pan",
+            "kind": "word",
+            "value": 0.173164,
+            "weight": -0.097219,
+            "contribution": -0.016835
+          },
+          {
+            "feature": "ked ",
+            "kind": "char",
+            "value": 0.073599,
+            "weight": -0.188462,
+            "contribution": -0.013871
+          },
+          {
+            "feature": " tod",
+            "kind": "char",
+            "value": 0.083632,
+            "weight": -0.149571,
+            "contribution": -0.012509
+          }
+        ],
+        "top_word_positive": [
+          {
+            "feature": "card",
+            "kind": "word",
+            "value": 0.131777,
+            "weight": 1.182539,
+            "contribution": 0.155831
+          },
+          {
+            "feature": "bank",
+            "kind": "word",
+            "value": 0.136802,
+            "weight": 1.12258,
+            "contribution": 0.153571
+          },
+          {
+            "feature": "account",
+            "kind": "word",
+            "value": 0.165264,
+            "weight": 0.843897,
+            "contribution": 0.139466
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.09625,
+            "weight": 1.11972,
+            "contribution": 0.107774
+          },
+          {
+            "feature": "login",
+            "kind": "word",
+            "value": 0.164499,
+            "weight": 0.653751,
+            "contribution": 0.107542
+          },
+          {
+            "feature": "url",
+            "kind": "word",
+            "value": 0.090116,
+            "weight": 1.121596,
+            "contribution": 0.101073
+          },
+          {
+            "feature": "hdfc",
+            "kind": "word",
+            "value": 0.188685,
+            "weight": 0.514286,
+            "contribution": 0.097038
+          },
+          {
+            "feature": "card number",
+            "kind": "word",
+            "value": 0.216516,
+            "weight": 0.379809,
+            "contribution": 0.082235
+          }
+        ],
+        "top_word_negative": [
+          {
+            "feature": "today",
+            "kind": "word",
+            "value": 0.146638,
+            "weight": -0.266945,
+            "contribution": -0.039144
+          },
+          {
+            "feature": "pan card",
+            "kind": "word",
+            "value": 0.183826,
+            "weight": -0.195965,
+            "contribution": -0.036023
+          },
+          {
+            "feature": "today please",
+            "kind": "word",
+            "value": 0.234076,
+            "weight": -0.089322,
+            "contribution": -0.020908
+          },
+          {
+            "feature": "pan",
+            "kind": "word",
+            "value": 0.173164,
+            "weight": -0.097219,
+            "contribution": -0.016835
+          }
+        ],
+        "score_check": 3.644109,
+        "score_matches_signed_sum": true
+      },
+      "binary_margin": 6.58737,
+      "rule_observations": [
+        {
+          "rule_id": "placeholder_url",
+          "category": "link",
+          "description": "Contains a hidden or masked web link",
+          "matches": [
+            "<url>"
+          ]
+        },
+        {
+          "rule_id": "financial_request",
+          "category": "finance",
+          "description": "Mentions money, payment, bank account, or financial gain",
+          "matches": [
+            "bank account",
+            "account"
+          ]
+        },
+        {
+          "rule_id": "credential_request",
+          "category": "credentials",
+          "description": "Asks for a password, PIN, code, or login detail",
+          "matches": [
+            "login"
+          ]
+        },
+        {
+          "rule_id": "impersonation_cue",
+          "category": "impersonation",
+          "description": "Uses a generic greeting or claims an official identity",
+          "matches": [
+            "dear customer"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "false_negative_scam_to_safe",
+      "validation_index": 592,
+      "true_label": "scam",
+      "predicted_3class": "safe",
+      "predicted_binary": "not_scam",
+      "source": "imc2025",
+      "channel": "sms",
+      "family": "delivery",
+      "word_len": 43,
+      "clean_text": "we are currently facing some technical issues which may lead to delay in response. apologies for the inconvenience. we request you to wait for . if you will not get your order in please do let us know. we will do the nee ...",
+      "model_evidence_3class": {
+        "predicted_label": "safe",
+        "scores": {
+          "safe": 0.997761,
+          "scam": -0.894869,
+          "spam": -1.367913
+        },
+        "margin": 1.89263,
+        "top_positive": [
+          {
+            "feature": "are currently",
+            "kind": "word",
+            "value": 0.146661,
+            "weight": 0.632577,
+            "contribution": 0.092774
+          },
+          {
+            "feature": "for the",
+            "kind": "word",
+            "value": 0.081135,
+            "weight": 0.948852,
+            "contribution": 0.076985
+          },
+          {
+            "feature": "apologies for",
+            "kind": "word",
+            "value": 0.169829,
+            "weight": 0.408737,
+            "contribution": 0.069415
+          },
+          {
+            "feature": "we will",
+            "kind": "word",
+            "value": 0.100854,
+            "weight": 0.609906,
+            "contribution": 0.061511
+          },
+          {
+            "feature": "apologies",
+            "kind": "word",
+            "value": 0.162424,
+            "weight": 0.311649,
+            "contribution": 0.050619
+          },
+          {
+            "feature": "the inconvenience",
+            "kind": "word",
+            "value": 0.164292,
+            "weight": 0.290077,
+            "contribution": 0.047657
+          },
+          {
+            "feature": "in please",
+            "kind": "word",
+            "value": 0.160705,
+            "weight": 0.294028,
+            "contribution": 0.047252
+          },
+          {
+            "feature": "do",
+            "kind": "word",
+            "value": 0.122391,
+            "weight": 0.312865,
+            "contribution": 0.038292
+          }
+        ],
+        "top_negative": [
+          {
+            "feature": "order",
+            "kind": "word",
+            "value": 0.087883,
+            "weight": -0.935482,
+            "contribution": -0.082213
+          },
+          {
+            "feature": "you will",
+            "kind": "word",
+            "value": 0.098863,
+            "weight": -0.655139,
+            "contribution": -0.064769
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.035514,
+            "weight": -1.563323,
+            "contribution": -0.055521
+          },
+          {
+            "feature": "to",
+            "kind": "word",
+            "value": 0.05577,
+            "weight": -0.991799,
+            "contribution": -0.055313
+          },
+          {
+            "feature": "lead",
+            "kind": "word",
+            "value": 0.131141,
+            "weight": -0.376356,
+            "contribution": -0.049356
+          },
+          {
+            "feature": "we",
+            "kind": "word",
+            "value": 0.114777,
+            "weight": -0.381861,
+            "contribution": -0.043829
+          },
+          {
+            "feature": "get",
+            "kind": "word",
+            "value": 0.073575,
+            "weight": -0.590498,
+            "contribution": -0.043446
+          },
+          {
+            "feature": "you",
+            "kind": "word",
+            "value": 0.064788,
+            "weight": -0.620865,
+            "contribution": -0.040224
+          }
+        ],
+        "top_word_positive": [
+          {
+            "feature": "are currently",
+            "kind": "word",
+            "value": 0.146661,
+            "weight": 0.632577,
+            "contribution": 0.092774
+          },
+          {
+            "feature": "for the",
+            "kind": "word",
+            "value": 0.081135,
+            "weight": 0.948852,
+            "contribution": 0.076985
+          },
+          {
+            "feature": "apologies for",
+            "kind": "word",
+            "value": 0.169829,
+            "weight": 0.408737,
+            "contribution": 0.069415
+          },
+          {
+            "feature": "we will",
+            "kind": "word",
+            "value": 0.100854,
+            "weight": 0.609906,
+            "contribution": 0.061511
+          },
+          {
+            "feature": "apologies",
+            "kind": "word",
+            "value": 0.162424,
+            "weight": 0.311649,
+            "contribution": 0.050619
+          },
+          {
+            "feature": "the inconvenience",
+            "kind": "word",
+            "value": 0.164292,
+            "weight": 0.290077,
+            "contribution": 0.047657
+          },
+          {
+            "feature": "in please",
+            "kind": "word",
+            "value": 0.160705,
+            "weight": 0.294028,
+            "contribution": 0.047252
+          },
+          {
+            "feature": "do",
+            "kind": "word",
+            "value": 0.122391,
+            "weight": 0.312865,
+            "contribution": 0.038292
+          }
+        ],
+        "top_word_negative": [
+          {
+            "feature": "order",
+            "kind": "word",
+            "value": 0.087883,
+            "weight": -0.935482,
+            "contribution": -0.082213
+          },
+          {
+            "feature": "you will",
+            "kind": "word",
+            "value": 0.098863,
+            "weight": -0.655139,
+            "contribution": -0.064769
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.035514,
+            "weight": -1.563323,
+            "contribution": -0.055521
+          },
+          {
+            "feature": "to",
+            "kind": "word",
+            "value": 0.05577,
+            "weight": -0.991799,
+            "contribution": -0.055313
+          },
+          {
+            "feature": "lead",
+            "kind": "word",
+            "value": 0.131141,
+            "weight": -0.376356,
+            "contribution": -0.049356
+          },
+          {
+            "feature": "we",
+            "kind": "word",
+            "value": 0.114777,
+            "weight": -0.381861,
+            "contribution": -0.043829
+          },
+          {
+            "feature": "get",
+            "kind": "word",
+            "value": 0.073575,
+            "weight": -0.590498,
+            "contribution": -0.043446
+          },
+          {
+            "feature": "you",
+            "kind": "word",
+            "value": 0.064788,
+            "weight": -0.620865,
+            "contribution": -0.040224
+          }
+        ],
+        "score_check": 0.997761,
+        "score_matches_signed_sum": true
+      },
+      "binary_margin": 1.142138,
+      "rule_observations": []
+    },
+    {
+      "case": "false_positive_safe_to_scam",
+      "validation_index": 194,
+      "true_label": "safe",
+      "predicted_3class": "scam",
+      "predicted_binary": "scam",
+      "source": "imc2025",
+      "channel": "sms",
+      "family": "",
+      "word_len": 28,
+      "clean_text": "dear shashank you have successfully been vaccinated with your precaution dose with covishield on at . you may download your vaccination certificate from - https:// <url> - cowin",
+      "model_evidence_3class": {
+        "predicted_label": "scam",
+        "scores": {
+          "safe": -1.748098,
+          "scam": 1.468632,
+          "spam": -1.422198
+        },
+        "margin": 2.890831,
+        "top_positive": [
+          {
+            "feature": "https",
+            "kind": "word",
+            "value": 0.169854,
+            "weight": 0.840807,
+            "contribution": 0.142815
+          },
+          {
+            "feature": "you have",
+            "kind": "word",
+            "value": 0.091301,
+            "weight": 0.967801,
+            "contribution": 0.088361
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.075223,
+            "weight": 1.11972,
+            "contribution": 0.084229
+          },
+          {
+            "feature": "url",
+            "kind": "word",
+            "value": 0.070428,
+            "weight": 1.121596,
+            "contribution": 0.078992
+          },
+          {
+            "feature": "cowin",
+            "kind": "word",
+            "value": 0.236291,
+            "weight": 0.23336,
+            "contribution": 0.055141
+          },
+          {
+            "feature": "dear",
+            "kind": "word",
+            "value": 0.077421,
+            "weight": 0.605954,
+            "contribution": 0.046914
+          },
+          {
+            "feature": "vaccination",
+            "kind": "word",
+            "value": 0.209465,
+            "weight": 0.209477,
+            "contribution": 0.043878
+          },
+          {
+            "feature": " . ",
+            "kind": "char",
+            "value": 0.034779,
+            "weight": 1.238534,
+            "contribution": 0.043075
+          }
+        ],
+        "top_negative": [
+          {
+            "feature": " - ",
+            "kind": "char",
+            "value": 0.053132,
+            "weight": -0.992121,
+            "contribution": -0.052714
+          },
+          {
+            "feature": "on at",
+            "kind": "word",
+            "value": 0.17995,
+            "weight": -0.205714,
+            "contribution": -0.037018
+          },
+          {
+            "feature": "with your",
+            "kind": "word",
+            "value": 0.132449,
+            "weight": -0.257522,
+            "contribution": -0.034109
+          },
+          {
+            "feature": "successfully",
+            "kind": "word",
+            "value": 0.148613,
+            "weight": -0.169759,
+            "contribution": -0.025228
+          },
+          {
+            "feature": "have successfully",
+            "kind": "word",
+            "value": 0.188802,
+            "weight": -0.112617,
+            "contribution": -0.021262
+          },
+          {
+            "feature": " do",
+            "kind": "char",
+            "value": 0.045969,
+            "weight": -0.39269,
+            "contribution": -0.018052
+          },
+          {
+            "feature": "at you",
+            "kind": "word",
+            "value": 0.21966,
+            "weight": -0.061285,
+            "contribution": -0.013462
+          },
+          {
+            "feature": "have",
+            "kind": "word",
+            "value": 0.068523,
+            "weight": -0.168514,
+            "contribution": -0.011547
+          }
+        ],
+        "top_word_positive": [
+          {
+            "feature": "https",
+            "kind": "word",
+            "value": 0.169854,
+            "weight": 0.840807,
+            "contribution": 0.142815
+          },
+          {
+            "feature": "you have",
+            "kind": "word",
+            "value": 0.091301,
+            "weight": 0.967801,
+            "contribution": 0.088361
+          },
+          {
+            "feature": "your",
+            "kind": "word",
+            "value": 0.075223,
+            "weight": 1.11972,
+            "contribution": 0.084229
+          },
+          {
+            "feature": "url",
+            "kind": "word",
+            "value": 0.070428,
+            "weight": 1.121596,
+            "contribution": 0.078992
+          },
+          {
+            "feature": "cowin",
+            "kind": "word",
+            "value": 0.236291,
+            "weight": 0.23336,
+            "contribution": 0.055141
+          },
+          {
+            "feature": "dear",
+            "kind": "word",
+            "value": 0.077421,
+            "weight": 0.605954,
+            "contribution": 0.046914
+          },
+          {
+            "feature": "vaccination",
+            "kind": "word",
+            "value": 0.209465,
+            "weight": 0.209477,
+            "contribution": 0.043878
+          }
+        ],
+        "top_word_negative": [
+          {
+            "feature": "on at",
+            "kind": "word",
+            "value": 0.17995,
+            "weight": -0.205714,
+            "contribution": -0.037018
+          },
+          {
+            "feature": "with your",
+            "kind": "word",
+            "value": 0.132449,
+            "weight": -0.257522,
+            "contribution": -0.034109
+          },
+          {
+            "feature": "successfully",
+            "kind": "word",
+            "value": 0.148613,
+            "weight": -0.169759,
+            "contribution": -0.025228
+          },
+          {
+            "feature": "have successfully",
+            "kind": "word",
+            "value": 0.188802,
+            "weight": -0.112617,
+            "contribution": -0.021262
+          },
+          {
+            "feature": "at you",
+            "kind": "word",
+            "value": 0.21966,
+            "weight": -0.061285,
+            "contribution": -0.013462
+          },
+          {
+            "feature": "have",
+            "kind": "word",
+            "value": 0.068523,
+            "weight": -0.168514,
+            "contribution": -0.011547
+          }
+        ],
+        "score_check": 1.468632,
+        "score_matches_signed_sum": true
+      },
+      "binary_margin": 2.553743,
+      "rule_observations": [
+        {
+          "rule_id": "placeholder_url",
+          "category": "link",
+          "description": "Contains a hidden or masked web link",
+          "matches": [
+            "<url>"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "true_negative_safe",
+      "validation_index": 1870,
+      "true_label": "safe",
+      "predicted_3class": "safe",
+      "predicted_binary": "not_scam",
+      "source": "enron",
+      "channel": "email",
+      "family": "work_email",
+      "word_len": 235,
+      "clean_text": "re: real options paul, krishna and i are thinking that you may be able to book this type of option as a call swaption on power. if you would like to discuss further, let's set up a time when we can call you. -- stinson - ...",
+      "model_evidence_3class": {
+        "predicted_label": "safe",
+        "scores": {
+          "safe": 2.690936,
+          "scam": -2.348306,
+          "spam": -2.220476
+        },
+        "margin": 4.911412,
+        "top_positive": [
+          {
+            "feature": "the company",
+            "kind": "word",
+            "value": 0.095396,
+            "weight": 2.147334,
+            "contribution": 0.204847
+          },
+          {
+            "feature": "vince",
+            "kind": "word",
+            "value": 0.118152,
+            "weight": 1.099408,
+            "contribution": 0.129898
+          },
+          {
+            "feature": "booking",
+            "kind": "word",
+            "value": 0.064045,
+            "weight": 0.890687,
+            "contribution": 0.057044
+          },
+          {
+            "feature": "option",
+            "kind": "word",
+            "value": 0.113775,
+            "weight": 0.423196,
+            "contribution": 0.048149
+          },
+          {
+            "feature": "company",
+            "kind": "word",
+            "value": 0.086734,
+            "weight": 0.522219,
+            "contribution": 0.045294
+          },
+          {
+            "feature": " i ",
+            "kind": "char",
+            "value": 0.017914,
+            "weight": 2.093872,
+            "contribution": 0.037509
+          },
+          {
+            "feature": "development",
+            "kind": "word",
+            "value": 0.176325,
+            "weight": 0.208046,
+            "contribution": 0.036684
+          },
+          {
+            "feature": "have any",
+            "kind": "word",
+            "value": 0.042477,
+            "weight": 0.77958,
+            "contribution": 0.033114
+          }
+        ],
+        "top_negative": [
+          {
+            "feature": "to",
+            "kind": "word",
+            "value": 0.045323,
+            "weight": -0.991799,
+            "contribution": -0.044952
+          },
+          {
+            "feature": "number",
+            "kind": "word",
+            "value": 0.041471,
+            "weight": -0.920419,
+            "contribution": -0.038171
+          },
+          {
+            "feature": "call",
+            "kind": "word",
+            "value": 0.064183,
+            "weight": -0.581468,
+            "contribution": -0.03732
+          },
+          {
+            "feature": "please send",
+            "kind": "word",
+            "value": 0.057242,
+            "weight": -0.543626,
+            "contribution": -0.031118
+          },
+          {
+            "feature": "on",
+            "kind": "word",
+            "value": 0.048283,
+            "weight": -0.640708,
+            "contribution": -0.030935
+          },
+          {
+            "feature": "you have",
+            "kind": "word",
+            "value": 0.030408,
+            "weight": -0.898349,
+            "contribution": -0.027317
+          },
+          {
+            "feature": "you",
+            "kind": "word",
+            "value": 0.041601,
+            "weight": -0.620865,
+            "contribution": -0.025829
+          },
+          {
+            "feature": "the",
+            "kind": "word",
+            "value": 0.052856,
+            "weight": -0.458945,
+            "contribution": -0.024258
+          }
+        ],
+        "top_word_positive": [
+          {
+            "feature": "the company",
+            "kind": "word",
+            "value": 0.095396,
+            "weight": 2.147334,
+            "contribution": 0.204847
+          },
+          {
+            "feature": "vince",
+            "kind": "word",
+            "value": 0.118152,
+            "weight": 1.099408,
+            "contribution": 0.129898
+          },
+          {
+            "feature": "booking",
+            "kind": "word",
+            "value": 0.064045,
+            "weight": 0.890687,
+            "contribution": 0.057044
+          },
+          {
+            "feature": "option",
+            "kind": "word",
+            "value": 0.113775,
+            "weight": 0.423196,
+            "contribution": 0.048149
+          },
+          {
+            "feature": "company",
+            "kind": "word",
+            "value": 0.086734,
+            "weight": 0.522219,
+            "contribution": 0.045294
+          },
+          {
+            "feature": "development",
+            "kind": "word",
+            "value": 0.176325,
+            "weight": 0.208046,
+            "contribution": 0.036684
+          },
+          {
+            "feature": "have any",
+            "kind": "word",
+            "value": 0.042477,
+            "weight": 0.77958,
+            "contribution": 0.033114
+          }
+        ],
+        "top_word_negative": [
+          {
+            "feature": "to",
+            "kind": "word",
+            "value": 0.045323,
+            "weight": -0.991799,
+            "contribution": -0.044952
+          },
+          {
+            "feature": "number",
+            "kind": "word",
+            "value": 0.041471,
+            "weight": -0.920419,
+            "contribution": -0.038171
+          },
+          {
+            "feature": "call",
+            "kind": "word",
+            "value": 0.064183,
+            "weight": -0.581468,
+            "contribution": -0.03732
+          },
+          {
+            "feature": "please send",
+            "kind": "word",
+            "value": 0.057242,
+            "weight": -0.543626,
+            "contribution": -0.031118
+          },
+          {
+            "feature": "on",
+            "kind": "word",
+            "value": 0.048283,
+            "weight": -0.640708,
+            "contribution": -0.030935
+          },
+          {
+            "feature": "you have",
+            "kind": "word",
+            "value": 0.030408,
+            "weight": -0.898349,
+            "contribution": -0.027317
+          },
+          {
+            "feature": "you",
+            "kind": "word",
+            "value": 0.041601,
+            "weight": -0.620865,
+            "contribution": -0.025829
+          },
+          {
+            "feature": "the",
+            "kind": "word",
+            "value": 0.052856,
+            "weight": -0.458945,
+            "contribution": -0.024258
+          }
+        ],
+        "score_check": 2.690936,
+        "score_matches_signed_sum": true
+      },
+      "binary_margin": 4.028446,
+      "rule_observations": []
+    }
+  ],
+  "global_word_features": {
+    "3class": {
+      "safe": {
+        "class": "safe",
+        "positive_word_features": [
+          {
+            "feature": "the company",
+            "weight": 2.147334
+          },
+          {
+            "feature": "verification code",
+            "weight": 1.427705
+          },
+          {
+            "feature": "help for",
+            "weight": 1.127852
+          },
+          {
+            "feature": "vince",
+            "weight": 1.099408
+          },
+          {
+            "feature": "links",
+            "weight": 0.976623
+          },
+          {
+            "feature": "for the",
+            "weight": 0.948852
+          },
+          {
+            "feature": "is your",
+            "weight": 0.93019
+          },
+          {
+            "feature": "duo",
+            "weight": 0.927305
+          },
+          {
+            "feature": "questions",
+            "weight": 0.900665
+          },
+          {
+            "feature": "booking",
+            "weight": 0.890687
+          },
+          {
+            "feature": "for your",
+            "weight": 0.868726
+          },
+          {
+            "feature": "your verification",
+            "weight": 0.830246
+          },
+          {
+            "feature": "have you",
+            "weight": 0.80201
+          },
+          {
+            "feature": "your payment",
+            "weight": 0.798899
+          },
+          {
+            "feature": "phone_number has",
+            "weight": 0.794373
+          }
+        ],
+        "negative_word_features": [
+          {
+            "feature": "your",
+            "weight": -1.563323
+          },
+          {
+            "feature": "url",
+            "weight": -1.526889
+          },
+          {
+            "feature": "com",
+            "weight": -1.311536
+          },
+          {
+            "feature": "here",
+            "weight": -1.252913
+          },
+          {
+            "feature": "call phone_number",
+            "weight": -1.177502
+          },
+          {
+            "feature": "to",
+            "weight": -0.991799
+          },
+          {
+            "feature": "to number",
+            "weight": -0.95805
+          },
+          {
+            "feature": "card",
+            "weight": -0.950614
+          },
+          {
+            "feature": "sex",
+            "weight": -0.94906
+          },
+          {
+            "feature": "order",
+            "weight": -0.935482
+          },
+          {
+            "feature": "software",
+            "weight": -0.931246
+          },
+          {
+            "feature": "number",
+            "weight": -0.920419
+          },
+          {
+            "feature": "bank",
+            "weight": -0.907511
+          },
+          {
+            "feature": "you have",
+            "weight": -0.898349
+          },
+          {
+            "feature": "http",
+            "weight": -0.888615
+          }
+        ]
+      },
+      "spam": {
+        "class": "spam",
+        "positive_word_features": [
+          {
+            "feature": "win",
+            "weight": 1.235403
+          },
+          {
+            "feature": "http",
+            "weight": 1.229534
+          },
+          {
+            "feature": "noida",
+            "weight": 1.167674
+          },
+          {
+            "feature": "intimate",
+            "weight": 1.163212
+          },
+          {
+            "feature": "stop",
+            "weight": 1.12865
+          },
+          {
+            "feature": "here",
+            "weight": 1.088065
+          },
+          {
+            "feature": "phone_number",
+            "weight": 1.082731
+          },
+          {
+            "feature": "to order",
+            "weight": 1.078383
+          },
+          {
+            "feature": "end",
+            "weight": 1.061931
+          },
+          {
+            "feature": "to number",
+            "weight": 1.028613
+          },
+          {
+            "feature": "vs",
+            "weight": 1.028284
+          },
+          {
+            "feature": "read",
+            "weight": 1.00258
+          },
+          {
+            "feature": "software",
+            "weight": 0.997314
+          },
+          {
+            "feature": "our",
+            "weight": 0.995713
+          },
+          {
+            "feature": "from us",
+            "weight": 0.984208
+          }
+        ],
+        "negative_word_features": [
+          {
+            "feature": "the company",
+            "weight": -1.099326
+          },
+          {
+            "feature": "number is",
+            "weight": -0.866265
+          },
+          {
+            "feature": "data",
+            "weight": -0.802144
+          },
+          {
+            "feature": "help for",
+            "weight": -0.763568
+          },
+          {
+            "feature": "to the",
+            "weight": -0.749876
+          },
+          {
+            "feature": "bank",
+            "weight": -0.725471
+          },
+          {
+            "feature": "visit url",
+            "weight": -0.687515
+          },
+          {
+            "feature": "congratulation",
+            "weight": -0.685051
+          },
+          {
+            "feature": "receive",
+            "weight": -0.673756
+          },
+          {
+            "feature": "registration",
+            "weight": -0.67148
+          },
+          {
+            "feature": "booking",
+            "weight": -0.671283
+          },
+          {
+            "feature": "points",
+            "weight": -0.663799
+          },
+          {
+            "feature": "personal loan",
+            "weight": -0.651779
+          },
+          {
+            "feature": "kindly",
+            "weight": -0.650241
+          },
+          {
+            "feature": "for number",
+            "weight": -0.646831
+          }
+        ]
+      },
+      "scam": {
+        "class": "scam",
+        "positive_word_features": [
+          {
+            "feature": "card",
+            "weight": 1.182539
+          },
+          {
+            "feature": "bank",
+            "weight": 1.12258
+          },
+          {
+            "feature": "url",
+            "weight": 1.121596
+          },
+          {
+            "feature": "your",
+            "weight": 1.11972
+          },
+          {
+            "feature": "fund",
+            "weight": 1.078937
+          },
+          {
+            "feature": "alert",
+            "weight": 1.03458
+          },
+          {
+            "feature": "data",
+            "weight": 0.973127
+          },
+          {
+            "feature": "you have",
+            "weight": 0.967801
+          },
+          {
+            "feature": "mr",
+            "weight": 0.949003
+          },
+          {
+            "feature": "order",
+            "weight": 0.938856
+          },
+          {
+            "feature": "pay",
+            "weight": 0.909241
+          },
+          {
+            "feature": "sbi",
+            "weight": 0.873885
+          },
+          {
+            "feature": "police",
+            "weight": 0.871647
+          },
+          {
+            "feature": "kindly",
+            "weight": 0.857341
+          },
+          {
+            "feature": "account",
+            "weight": 0.843897
+          }
+        ],
+        "negative_word_features": [
+          {
+            "feature": "the company",
+            "weight": -1.485748
+          },
+          {
+            "feature": "verification code",
+            "weight": -1.162364
+          },
+          {
+            "feature": "use code",
+            "weight": -1.131008
+          },
+          {
+            "feature": "is received",
+            "weight": -1.090913
+          },
+          {
+            "feature": "opt",
+            "weight": -0.963772
+          },
+          {
+            "feature": "url reply",
+            "weight": -0.935684
+          },
+          {
+            "feature": "opt out",
+            "weight": -0.921777
+          },
+          {
+            "feature": "been resolved",
+            "weight": -0.916376
+          },
+          {
+            "feature": "stop",
+            "weight": -0.868553
+          },
+          {
+            "feature": "we will",
+            "weight": -0.837685
+          },
+          {
+            "feature": "bonus",
+            "weight": -0.83506
+          },
+          {
+            "feature": "phone_number or",
+            "weight": -0.833061
+          },
+          {
+            "feature": "your booking",
+            "weight": -0.789723
+          },
+          {
+            "feature": "have you",
+            "weight": -0.784363
+          },
+          {
+            "feature": "your area",
+            "weight": -0.783362
+          }
+        ]
+      }
+    },
+    "binary": {
+      "not_scam": {
+        "class": "not_scam",
+        "positive_word_features": [
+          {
+            "feature": "the company",
+            "weight": 1.119379
+          },
+          {
+            "feature": "verification code",
+            "weight": 0.808304
+          },
+          {
+            "feature": "opt",
+            "weight": 0.698767
+          },
+          {
+            "feature": "stop",
+            "weight": 0.682188
+          },
+          {
+            "feature": "opt out",
+            "weight": 0.676521
+          },
+          {
+            "feature": "use code",
+            "weight": 0.670568
+          },
+          {
+            "feature": "bonus",
+            "weight": 0.634817
+          },
+          {
+            "feature": "is received",
+            "weight": 0.615556
+          },
+          {
+            "feature": "ok",
+            "weight": 0.59977
+          },
+          {
+            "feature": "url reply",
+            "weight": 0.575463
+          },
+          {
+            "feature": "www",
+            "weight": 0.559344
+          },
+          {
+            "feature": "have any",
+            "weight": 0.556049
+          },
+          {
+            "feature": "what",
+            "weight": 0.555713
+          },
+          {
+            "feature": "have you",
+            "weight": 0.544515
+          },
+          {
+            "feature": "vince",
+            "weight": 0.544001
+          }
+        ],
+        "negative_word_features": [
+          {
+            "feature": "your",
+            "weight": -1.112823
+          },
+          {
+            "feature": "url",
+            "weight": -1.08112
+          },
+          {
+            "feature": "card",
+            "weight": -1.003974
+          },
+          {
+            "feature": "bank",
+            "weight": -0.944213
+          },
+          {
+            "feature": "alert",
+            "weight": -0.84086
+          },
+          {
+            "feature": "you have",
+            "weight": -0.81765
+          },
+          {
+            "feature": "pay",
+            "weight": -0.800828
+          },
+          {
+            "feature": "data",
+            "weight": -0.778735
+          },
+          {
+            "feature": "fund",
+            "weight": -0.77495
+          },
+          {
+            "feature": "account",
+            "weight": -0.743615
+          },
+          {
+            "feature": "mr",
+            "weight": -0.739158
+          },
+          {
+            "feature": "kindly",
+            "weight": -0.72469
+          },
+          {
+            "feature": "https",
+            "weight": -0.687484
+          },
+          {
+            "feature": "sbi",
+            "weight": -0.666329
+          },
+          {
+            "feature": "order",
+            "weight": -0.666074
+          }
+        ]
+      },
+      "scam": {
+        "class": "scam",
+        "positive_word_features": [
+          {
+            "feature": "your",
+            "weight": 1.112823
+          },
+          {
+            "feature": "url",
+            "weight": 1.08112
+          },
+          {
+            "feature": "card",
+            "weight": 1.003974
+          },
+          {
+            "feature": "bank",
+            "weight": 0.944213
+          },
+          {
+            "feature": "alert",
+            "weight": 0.84086
+          },
+          {
+            "feature": "you have",
+            "weight": 0.81765
+          },
+          {
+            "feature": "pay",
+            "weight": 0.800828
+          },
+          {
+            "feature": "data",
+            "weight": 0.778735
+          },
+          {
+            "feature": "fund",
+            "weight": 0.77495
+          },
+          {
+            "feature": "account",
+            "weight": 0.743615
+          },
+          {
+            "feature": "mr",
+            "weight": 0.739158
+          },
+          {
+            "feature": "kindly",
+            "weight": 0.72469
+          },
+          {
+            "feature": "https",
+            "weight": 0.687484
+          },
+          {
+            "feature": "sbi",
+            "weight": 0.666329
+          },
+          {
+            "feature": "order",
+            "weight": 0.666074
+          }
+        ],
+        "negative_word_features": [
+          {
+            "feature": "the company",
+            "weight": -1.119379
+          },
+          {
+            "feature": "verification code",
+            "weight": -0.808304
+          },
+          {
+            "feature": "opt",
+            "weight": -0.698767
+          },
+          {
+            "feature": "stop",
+            "weight": -0.682188
+          },
+          {
+            "feature": "opt out",
+            "weight": -0.676521
+          },
+          {
+            "feature": "use code",
+            "weight": -0.670568
+          },
+          {
+            "feature": "bonus",
+            "weight": -0.634817
+          },
+          {
+            "feature": "is received",
+            "weight": -0.615556
+          },
+          {
+            "feature": "ok",
+            "weight": -0.59977
+          },
+          {
+            "feature": "url reply",
+            "weight": -0.575463
+          },
+          {
+            "feature": "www",
+            "weight": -0.559344
+          },
+          {
+            "feature": "have any",
+            "weight": -0.556049
+          },
+          {
+            "feature": "what",
+            "weight": -0.555713
+          },
+          {
+            "feature": "have you",
+            "weight": -0.544515
+          },
+          {
+            "feature": "vince",
+            "weight": -0.544001
+          }
+        ]
+      }
+    }
+  }
+}

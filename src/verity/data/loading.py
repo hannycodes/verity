@@ -37,5 +37,18 @@ def load_split(split: str, dataset_id: str = DATASET_ID) -> pd.DataFrame:
 
 
 def load_all_splits(dataset_id: str = DATASET_ID) -> dict[str, pd.DataFrame]:
-    """Load train, validation, and test splits."""
+    """Load train, validation, and test splits.
+
+    Day 3 onward: do not use this function for experiments or model selection.
+    Use load_development_splits() instead. The official test split is frozen.
+    """
     return {name: load_split(name, dataset_id) for name in SPLIT_NAMES}
+
+
+# Splits allowed for fitting and experimentation after the test freeze (Day 3).
+DEVELOPMENT_SPLITS = ("train", "val")
+
+
+def load_development_splits(dataset_id: str = DATASET_ID) -> dict[str, pd.DataFrame]:
+    """Load only train and validation. Never loads the official test split."""
+    return {name: load_split(name, dataset_id) for name in DEVELOPMENT_SPLITS}

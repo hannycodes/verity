@@ -267,7 +267,7 @@ def main() -> int:
             "vectorize_seconds": vectorize_seconds,
             "selection": "Highest validation macro F1 (tie-break: validation scam F1, then faster fit)",
             "candidates": [{"model": k, "param": f"{param_name(k)}={v:g}"} for k, v in CANDIDATES],
-            "test_used_for": "final evaluation only",
+            "test_used_for": "Post-selection uses only: final evaluation of the selected 3-class and binary models; diagnostic training-origin ablation (all_train, real_only, written_or_translated); error analysis and per-source/per-channel breakdowns for the selected 3-class model; and split leakage audit on text. No model selection used test metrics.",
         },
         "splits_audit": audit,
         "grid_results": grid_results,

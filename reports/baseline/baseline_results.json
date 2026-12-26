@@ -33,7 +33,7 @@
         "param": "C=0.25"
       }
     ],
-    "test_used_for": "final evaluation only"
+    "test_used_for": "Post-selection uses only: final evaluation of the selected 3-class and binary models; diagnostic training-origin ablation (all_train, real_only, written_or_translated); error analysis and per-source/per-channel breakdowns for the selected 3-class model; and split leakage audit on text. No model selection used test metrics."
   },
   "splits_audit": {
     "split_policy": "Author splits kept unchanged; no custom split needed.",

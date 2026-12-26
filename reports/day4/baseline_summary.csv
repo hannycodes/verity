@@ -1,0 +1,9 @@
+system,split,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,n
+majority,validation,0.5021,0.2511,0.5,0.3343,0.3357,233
+majority,test,0.5065,0.2532,0.5,0.3362,0.3406,231
+length_only,validation,0.927,0.9279,0.9269,0.927,0.927,233
+length_only,test,0.9048,0.9049,0.9046,0.9047,0.9047,231
+url_only,validation,0.7468,0.8324,0.7457,0.7288,0.7291,233
+url_only,test,0.71,0.8085,0.7063,0.6824,0.6837,231
+tfidf_linear_svc,validation,0.9871,0.9872,0.9871,0.9871,0.9871,233
+tfidf_linear_svc,test,0.961,0.9612,0.9612,0.961,0.961,231

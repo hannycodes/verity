@@ -29,14 +29,18 @@ languages:
     role: secondary
     support_status: experimental
     script: Ethiopic
-    model_status: not_implemented
-    dataset_status: no_public_labeled_scam_dataset_found
-    dataset_ids: []
+    model_status: experimental_baseline_only
+    dataset_status: downloaded_and_audited
+    dataset_ids:
+      - amharic_zenodo
     notes: >
-      No public labeled Amharic scam or smishing message dataset was found during
-      discovery. Amharic stays in scope as an experimental language. Any Amharic
-      result must be reported as experimental and limited to the labeled data we
-      actually collect and verify.
+      Day 4: the Zenodo candidate (DOI 10.5281/zenodo.15300349, CC BY 4.0) was
+      downloaded, hash-verified, deduplicated, grouped, and split. It has heavy
+      duplication, shortcuts (length, links), and label-scope issues. A TF-IDF
+      + Linear SVM baseline was run as a dataset-internal experiment only. Do
+      not claim real-world Amharic scam detection from this dataset. No
+      transformer was trained. A trustworthy Amharic model still needs real
+      labeled messages collected with consent. See docs/amharic_strategy.md.
 
 language_codes_used_in_text_detection:
   - en

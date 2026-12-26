@@ -1,0 +1,859 @@
+{
+  "generated_on": "2026-12-27",
+  "dataset": "amharic_zenodo",
+  "protocol": {
+    "split": "Grouped, label-stratified split from run_amharic_dataset.py (seed 42).",
+    "fitting": "Vectorizer and classifier fit on train only.",
+    "model_selection": "Validation split only.",
+    "test": "Used once for the selected ML model and for the fixed heuristic baselines.",
+    "warning": "Small dataset from one unknown-methodology source. Results are experimental and do not show real-world Amharic scam detection performance."
+  },
+  "split_counts": {
+    "train": {
+      "messages": 1069,
+      "share": 0.6973,
+      "label_counts": {
+        "ham": 539,
+        "spam": 530
+      },
+      "groups": 702,
+      "groups_per_label": {
+        "spam": 360,
+        "ham": 342
+      }
+    },
+    "val": {
+      "messages": 233,
+      "share": 0.152,
+      "label_counts": {
+        "ham": 117,
+        "spam": 116
+      },
+      "groups": 143,
+      "groups_per_label": {
+        "spam": 75,
+        "ham": 68
+      }
+    },
+    "test": {
+      "messages": 231,
+      "share": 0.1507,
+      "label_counts": {
+        "ham": 117,
+        "spam": 114
+      },
+      "groups": 151,
+      "groups_per_label": {
+        "spam": 78,
+        "ham": 73
+      }
+    }
+  },
+  "classifier": {
+    "type": "LinearSVC",
+    "grid": [
+      "C=0.25, class_weight=None",
+      "C=0.25, class_weight=balanced",
+      "C=1.0, class_weight=None",
+      "C=1.0, class_weight=balanced",
+      "C=4.0, class_weight=None",
+      "C=4.0, class_weight=balanced"
+    ]
+  },
+  "heuristic_baselines": {
+    "majority": {
+      "rule": "Predict the most frequent label in train.",
+      "selected_label": "ham",
+      "validation": {
+        "accuracy": 0.5021,
+        "macro_precision": 0.2511,
+        "macro_recall": 0.5,
+        "macro_f1": 0.3343,
+        "weighted_f1": 0.3357,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.5021,
+            "recall": 1.0,
+            "f1": 0.6686,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 116
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              117,
+              0
+            ],
+            [
+              116,
+              0
+            ]
+          ]
+        },
+        "n": 233
+      },
+      "test": {
+        "accuracy": 0.5065,
+        "macro_precision": 0.2532,
+        "macro_recall": 0.5,
+        "macro_f1": 0.3362,
+        "weighted_f1": 0.3406,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.5065,
+            "recall": 1.0,
+            "f1": 0.6724,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 114
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              117,
+              0
+            ],
+            [
+              114,
+              0
+            ]
+          ]
+        },
+        "n": 231
+      }
+    },
+    "length_only": {
+      "rule": "Predict spam when the normalized message has at least `threshold` characters; otherwise ham.",
+      "threshold": 66,
+      "threshold_selection": "Chosen on train only (max train macro F1; ties to smaller threshold).",
+      "validation": {
+        "accuracy": 0.927,
+        "macro_precision": 0.9279,
+        "macro_recall": 0.9269,
+        "macro_f1": 0.927,
+        "weighted_f1": 0.927,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.9098,
+            "recall": 0.9487,
+            "f1": 0.9289,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 0.9459,
+            "recall": 0.9052,
+            "f1": 0.9251,
+            "support": 116
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              111,
+              6
+            ],
+            [
+              11,
+              105
+            ]
+          ]
+        },
+        "n": 233
+      },
+      "test": {
+        "accuracy": 0.9048,
+        "macro_precision": 0.9049,
+        "macro_recall": 0.9046,
+        "macro_f1": 0.9047,
+        "weighted_f1": 0.9047,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.8992,
+            "recall": 0.9145,
+            "f1": 0.9068,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 0.9107,
+            "recall": 0.8947,
+            "f1": 0.9027,
+            "support": 114
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              107,
+              10
+            ],
+            [
+              12,
+              102
+            ]
+          ]
+        },
+        "n": 231
+      }
+    },
+    "url_only": {
+      "rule": "Predict spam when the message contains a link or domain-like string; otherwise ham.",
+      "validation": {
+        "accuracy": 0.7468,
+        "macro_precision": 0.8324,
+        "macro_recall": 0.7457,
+        "macro_f1": 0.7288,
+        "weighted_f1": 0.7291,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.6648,
+            "recall": 1.0,
+            "f1": 0.7986,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 1.0,
+            "recall": 0.4914,
+            "f1": 0.659,
+            "support": 116
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              117,
+              0
+            ],
+            [
+              59,
+              57
+            ]
+          ]
+        },
+        "n": 233
+      },
+      "test": {
+        "accuracy": 0.71,
+        "macro_precision": 0.8085,
+        "macro_recall": 0.7063,
+        "macro_f1": 0.6824,
+        "weighted_f1": 0.6837,
+        "per_class": [
+          {
+            "label": "ham",
+            "precision": 0.6374,
+            "recall": 0.9915,
+            "f1": 0.7759,
+            "support": 117
+          },
+          {
+            "label": "spam",
+            "precision": 0.9796,
+            "recall": 0.4211,
+            "f1": 0.589,
+            "support": 114
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              116,
+              1
+            ],
+            [
+              66,
+              48
+            ]
+          ]
+        },
+        "n": 231
+      }
+    }
+  },
+  "ml_baseline": {
+    "vectorizer_settings": {
+      "word_ngram": [
+        1,
+        2
+      ],
+      "char_ngram": [
+        3,
+        5
+      ],
+      "word_max_features": 30000,
+      "char_max_features": 150000,
+      "min_df": 2
+    },
+    "vectorize_seconds": 1.1,
+    "grid": [
+      {
+        "C": 0.25,
+        "class_weight": "none",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.1,
+        "accuracy": 0.9828,
+        "macro_precision": 0.983,
+        "macro_recall": 0.9828,
+        "macro_f1": 0.9828,
+        "weighted_f1": 0.9828,
+        "spam_precision": 0.9912,
+        "spam_recall": 0.9741,
+        "spam_f1": 0.9826,
+        "ham_precision": 0.9748,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9831
+      },
+      {
+        "C": 0.25,
+        "class_weight": "balanced",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.1,
+        "accuracy": 0.9828,
+        "macro_precision": 0.983,
+        "macro_recall": 0.9828,
+        "macro_f1": 0.9828,
+        "weighted_f1": 0.9828,
+        "spam_precision": 0.9912,
+        "spam_recall": 0.9741,
+        "spam_f1": 0.9826,
+        "ham_precision": 0.9748,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9831
+      },
+      {
+        "C": 1.0,
+        "class_weight": "none",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.1,
+        "accuracy": 0.9871,
+        "macro_precision": 0.9872,
+        "macro_recall": 0.9871,
+        "macro_f1": 0.9871,
+        "weighted_f1": 0.9871,
+        "spam_precision": 0.9913,
+        "spam_recall": 0.9828,
+        "spam_f1": 0.987,
+        "ham_precision": 0.9831,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9872
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.1,
+        "accuracy": 0.9871,
+        "macro_precision": 0.9872,
+        "macro_recall": 0.9871,
+        "macro_f1": 0.9871,
+        "weighted_f1": 0.9871,
+        "spam_precision": 0.9913,
+        "spam_recall": 0.9828,
+        "spam_f1": 0.987,
+        "ham_precision": 0.9831,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9872
+      },
+      {
+        "C": 4.0,
+        "class_weight": "none",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.2,
+        "accuracy": 0.9871,
+        "macro_precision": 0.9872,
+        "macro_recall": 0.9871,
+        "macro_f1": 0.9871,
+        "weighted_f1": 0.9871,
+        "spam_precision": 0.9913,
+        "spam_recall": 0.9828,
+        "spam_f1": 0.987,
+        "ham_precision": 0.9831,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9872
+      },
+      {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "vectorize_seconds": 1.1,
+        "fit_seconds": 0.2,
+        "accuracy": 0.9871,
+        "macro_precision": 0.9872,
+        "macro_recall": 0.9871,
+        "macro_f1": 0.9871,
+        "weighted_f1": 0.9871,
+        "spam_precision": 0.9913,
+        "spam_recall": 0.9828,
+        "spam_f1": 0.987,
+        "ham_precision": 0.9831,
+        "ham_recall": 0.9915,
+        "ham_f1": 0.9872
+      }
+    ],
+    "selection_rule": "Highest validation macro F1; ties: higher spam F1, then smaller C, then no class weight.",
+    "selected": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "validation": {
+      "accuracy": 0.9871,
+      "macro_precision": 0.9872,
+      "macro_recall": 0.9871,
+      "macro_f1": 0.9871,
+      "weighted_f1": 0.9871,
+      "per_class": [
+        {
+          "label": "ham",
+          "precision": 0.9831,
+          "recall": 0.9915,
+          "f1": 0.9872,
+          "support": 117
+        },
+        {
+          "label": "spam",
+          "precision": 0.9913,
+          "recall": 0.9828,
+          "f1": 0.987,
+          "support": 116
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            116,
+            1
+          ],
+          [
+            2,
+            114
+          ]
+        ]
+      },
+      "n": 233
+    },
+    "test": {
+      "accuracy": 0.961,
+      "macro_precision": 0.9612,
+      "macro_recall": 0.9612,
+      "macro_f1": 0.961,
+      "weighted_f1": 0.961,
+      "per_class": [
+        {
+          "label": "ham",
+          "precision": 0.9737,
+          "recall": 0.9487,
+          "f1": 0.961,
+          "support": 117
+        },
+        {
+          "label": "spam",
+          "precision": 0.9487,
+          "recall": 0.9737,
+          "f1": 0.961,
+          "support": 114
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            111,
+            6
+          ],
+          [
+            3,
+            111
+          ]
+        ]
+      },
+      "n": 231
+    },
+    "fit_seconds_reported": "see grid rows"
+  },
+  "diagnostics": {
+    "top_word_features": {
+      "spam": [
+        {
+          "feature": "http",
+          "weight": 1.1127
+        },
+        {
+          "feature": "\u12e8\u12a2\u1275\u12ee\u1335\u12eb",
+          "weight": 0.9431
+        },
+        {
+          "feature": "\u1218\u1270\u12cb\u12c8\u1245",
+          "weight": 0.6738
+        },
+        {
+          "feature": "com",
+          "weight": 0.64
+        },
+        {
+          "feature": "\u1263\u1295\u12ad",
+          "weight": 0.639
+        },
+        {
+          "feature": "\u12a5\u1293",
+          "weight": 0.6005
+        },
+        {
+          "feature": "\u1230\u120b\u121d",
+          "weight": 0.5513
+        },
+        {
+          "feature": "\u12a8\u12a2\u1275\u12ee\u1335\u12eb",
+          "weight": 0.5459
+        },
+        {
+          "feature": "\u12ed\u1205\u1295",
+          "weight": 0.4892
+        },
+        {
+          "feature": "\u12eb\u130d\u1299",
+          "weight": 0.4363
+        },
+        {
+          "feature": "\u121a\u1292\u1235\u1274\u122d",
+          "weight": 0.4229
+        },
+        {
+          "feature": "\u12a0\u1235\u1278\u12b3\u12ed",
+          "weight": 0.4133
+        },
+        {
+          "feature": "\u1265\u122d",
+          "weight": 0.4023
+        },
+        {
+          "feature": "\u12e8\u12a5\u122d\u1235\u12ce",
+          "weight": 0.4007
+        },
+        {
+          "feature": "\u12cb\u130b\u12cd \u1235\u1295\u1275",
+          "weight": 0.4005
+        }
+      ],
+      "ham": [
+        {
+          "feature": "\u12a5\u123a",
+          "weight": -0.6259
+        },
+        {
+          "feature": "\u12a5\u1235\u1272",
+          "weight": -0.4306
+        },
+        {
+          "feature": "\u12a0\u1201\u1295",
+          "weight": -0.43
+        },
+        {
+          "feature": "\u12db\u122c",
+          "weight": -0.4258
+        },
+        {
+          "feature": "\u121d\u1295",
+          "weight": -0.4092
+        },
+        {
+          "feature": "\u1290\u12cd",
+          "weight": -0.4076
+        },
+        {
+          "feature": "\u1290\u1308",
+          "weight": -0.3714
+        },
+        {
+          "feature": "\u123a\u12cd",
+          "weight": -0.3672
+        },
+        {
+          "feature": "\u1290\u1260\u122d",
+          "weight": -0.367
+        },
+        {
+          "feature": "\u1290\u1308\u122d",
+          "weight": -0.363
+        },
+        {
+          "feature": "\u123b\u120d",
+          "weight": -0.3628
+        },
+        {
+          "feature": "\u12ed\u1204\u1295\u1295",
+          "weight": -0.3476
+        },
+        {
+          "feature": "\u1218\u120d\u12ab\u121d",
+          "weight": -0.3429
+        },
+        {
+          "feature": "\u12eb\u1208\u12cd",
+          "weight": -0.3422
+        },
+        {
+          "feature": "\u1206\u1297\u120d",
+          "weight": -0.3354
+        }
+      ]
+    },
+    "slice_accuracy": [
+      {
+        "split": "val",
+        "slice": "all",
+        "n": 233,
+        "ham": 117,
+        "spam": 116,
+        "model_accuracy": 0.9871,
+        "errors": 3
+      },
+      {
+        "split": "val",
+        "slice": "has_url",
+        "n": 57,
+        "ham": 0,
+        "spam": 57,
+        "model_accuracy": 1.0,
+        "errors": 0
+      },
+      {
+        "split": "val",
+        "slice": "no_url",
+        "n": 176,
+        "ham": 117,
+        "spam": 59,
+        "model_accuracy": 0.983,
+        "errors": 3
+      },
+      {
+        "split": "val",
+        "slice": "short",
+        "n": 122,
+        "ham": 111,
+        "spam": 11,
+        "model_accuracy": 0.9836,
+        "errors": 2
+      },
+      {
+        "split": "val",
+        "slice": "long",
+        "n": 111,
+        "ham": 6,
+        "spam": 105,
+        "model_accuracy": 0.991,
+        "errors": 1
+      },
+      {
+        "split": "val",
+        "slice": "length_wrong",
+        "n": 17,
+        "ham": 6,
+        "spam": 11,
+        "model_accuracy": 0.9412,
+        "errors": 1
+      },
+      {
+        "split": "val",
+        "slice": "url_wrong",
+        "n": 59,
+        "ham": 0,
+        "spam": 59,
+        "model_accuracy": 0.9661,
+        "errors": 2
+      },
+      {
+        "split": "val",
+        "slice": "both_shortcuts_wrong",
+        "n": 11,
+        "ham": 0,
+        "spam": 11,
+        "model_accuracy": 0.9091,
+        "errors": 1
+      },
+      {
+        "split": "test",
+        "slice": "all",
+        "n": 231,
+        "ham": 117,
+        "spam": 114,
+        "model_accuracy": 0.961,
+        "errors": 9
+      },
+      {
+        "split": "test",
+        "slice": "has_url",
+        "n": 49,
+        "ham": 1,
+        "spam": 48,
+        "model_accuracy": 1.0,
+        "errors": 0
+      },
+      {
+        "split": "test",
+        "slice": "no_url",
+        "n": 182,
+        "ham": 116,
+        "spam": 66,
+        "model_accuracy": 0.9505,
+        "errors": 9
+      },
+      {
+        "split": "test",
+        "slice": "short",
+        "n": 119,
+        "ham": 107,
+        "spam": 12,
+        "model_accuracy": 0.958,
+        "errors": 5
+      },
+      {
+        "split": "test",
+        "slice": "long",
+        "n": 112,
+        "ham": 10,
+        "spam": 102,
+        "model_accuracy": 0.9643,
+        "errors": 4
+      },
+      {
+        "split": "test",
+        "slice": "length_wrong",
+        "n": 22,
+        "ham": 10,
+        "spam": 12,
+        "model_accuracy": 0.7727,
+        "errors": 5
+      },
+      {
+        "split": "test",
+        "slice": "url_wrong",
+        "n": 67,
+        "ham": 1,
+        "spam": 66,
+        "model_accuracy": 0.9552,
+        "errors": 3
+      },
+      {
+        "split": "test",
+        "slice": "both_shortcuts_wrong",
+        "n": 12,
+        "ham": 0,
+        "spam": 12,
+        "model_accuracy": 0.8333,
+        "errors": 2
+      }
+    ],
+    "url_ablation": [
+      {
+        "mode": "url_masked",
+        "description": "Every link replaced by <url> (link presence kept, domain identity removed)",
+        "validation": {
+          "accuracy": 0.9828,
+          "macro_precision": 0.9828,
+          "macro_recall": 0.9828,
+          "macro_f1": 0.9828,
+          "weighted_f1": 0.9828,
+          "spam_precision": 0.9828,
+          "spam_recall": 0.9828,
+          "spam_f1": 0.9828,
+          "ham_precision": 0.9829,
+          "ham_recall": 0.9829,
+          "ham_f1": 0.9829
+        },
+        "test": {
+          "accuracy": 0.961,
+          "macro_precision": 0.9612,
+          "macro_recall": 0.9612,
+          "macro_f1": 0.961,
+          "weighted_f1": 0.961,
+          "spam_precision": 0.9487,
+          "spam_recall": 0.9737,
+          "spam_f1": 0.961,
+          "ham_precision": 0.9737,
+          "ham_recall": 0.9487,
+          "ham_f1": 0.961
+        }
+      },
+      {
+        "mode": "url_removed",
+        "description": "Every link deleted from the text",
+        "validation": {
+          "accuracy": 0.9785,
+          "macro_precision": 0.9786,
+          "macro_recall": 0.9786,
+          "macro_f1": 0.9785,
+          "weighted_f1": 0.9785,
+          "spam_precision": 0.9744,
+          "spam_recall": 0.9828,
+          "spam_f1": 0.9785,
+          "ham_precision": 0.9828,
+          "ham_recall": 0.9744,
+          "ham_f1": 0.9785
+        },
+        "test": {
+          "accuracy": 0.9394,
+          "macro_precision": 0.9397,
+          "macro_recall": 0.9396,
+          "macro_f1": 0.9394,
+          "weighted_f1": 0.9394,
+          "spam_precision": 0.9237,
+          "spam_recall": 0.9561,
+          "spam_f1": 0.9397,
+          "ham_precision": 0.9558,
+          "ham_recall": 0.9231,
+          "ham_f1": 0.9391
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "generated_on": "2026-12-26",
+  "split_policy": "Selection and evaluation on validation only. Official test split not loaded. Day 2 test results stay as historical, unchanged.",
+  "decision_rule": {
+    "features_and_weight": "Highest validation macro F1 (tie-break: validation scam F1, then shorter fit time) from feature_experiments.json.",
+    "training_origin": "Highest validation macro F1 (tie-break: validation scam F1, then more rows) from origin_experiment.json."
+  },
+  "feature_experiment_candidates": {
+    "3class": {
+      "F0_baseline": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9286,
+        "scam_f1": 0.9561
+      },
+      "F1_word_only": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9026,
+        "scam_f1": 0.9388
+      },
+      "F2_char_only": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9195,
+        "scam_f1": 0.9507
+      },
+      "F3_min_df_1": {
+        "class_weight": "balanced",
+        "macro_f1": 0.928,
+        "scam_f1": 0.9561
+      },
+      "F4_more_features": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9274,
+        "scam_f1": 0.9561
+      },
+      "F5_wider_ngrams": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9229,
+        "scam_f1": 0.9535
+      }
+    },
+    "binary": {
+      "F0_baseline": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9461,
+        "scam_f1": 0.9502
+      },
+      "F1_word_only": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9315,
+        "scam_f1": 0.936
+      },
+      "F2_char_only": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9404,
+        "scam_f1": 0.9449
+      },
+      "F3_min_df_1": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9461,
+        "scam_f1": 0.9501
+      },
+      "F4_more_features": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9461,
+        "scam_f1": 0.9502
+      },
+      "F5_wider_ngrams": {
+        "class_weight": "balanced",
+        "macro_f1": 0.9461,
+        "scam_f1": 0.9501
+      }
+    }
+  },
+  "origin_experiment_candidates": {
+    "3class": {
+      "all_train": {
+        "macro_f1": 0.925,
+        "scam_f1": 0.9558
+      },
+      "real_only": {
+        "macro_f1": 0.9365,
+        "scam_f1": 0.9622
+      },
+      "written_or_translated": {
+        "macro_f1": 0.6031,
+        "scam_f1": 0.7934
+      }
+    },
+    "binary": {
+      "all_train": {
+        "macro_f1": 0.9466,
+        "scam_f1": 0.9505
+      },
+      "real_only": {
+        "macro_f1": 0.9578,
+        "scam_f1": 0.9614
+      },
+      "written_or_translated": {
+        "macro_f1": 0.7863,
+        "scam_f1": 0.8014
+      }
+    }
+  },
+  "final_models": {
+    "3class": {
+      "feature_config_id": "F0_baseline",
+      "description": "Day 2 baseline: word 1-2 (30k) + char 3-5 (150k), min_df=2",
+      "vectorizer": {
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "word_max_features": 30000,
+        "char_max_features": 150000,
+        "min_df": 2
+      },
+      "class_weight": "balanced",
+      "classifier": "linear_svc(1)",
+      "training_origin": "real_only",
+      "training_rows": 17003,
+      "training_origin_counts": {
+        "real": 17003
+      },
+      "fit_seconds": 52.9,
+      "model_path": "models\\final\\final_3class.joblib",
+      "validation_metrics": {
+        "n": 2126,
+        "accuracy": 0.9506,
+        "macro_precision": 0.9443,
+        "macro_recall": 0.9293,
+        "macro_f1": 0.9365,
+        "weighted_f1": 0.9504,
+        "per_class": [
+          {
+            "label": "safe",
+            "precision": 0.9549,
+            "recall": 0.9472,
+            "f1": 0.951,
+            "support": 738
+          },
+          {
+            "label": "spam",
+            "precision": 0.9251,
+            "recall": 0.8714,
+            "f1": 0.8974,
+            "support": 241
+          },
+          {
+            "label": "scam",
+            "precision": 0.9529,
+            "recall": 0.9695,
+            "f1": 0.9611,
+            "support": 1147
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "safe",
+            "spam",
+            "scam"
+          ],
+          "matrix": [
+            [
+              699,
+              4,
+              35
+            ],
+            [
+              11,
+              210,
+              20
+            ],
+            [
+              22,
+              13,
+              1112
+            ]
+          ]
+        }
+      }
+    },
+    "binary": {
+      "feature_config_id": "F0_baseline",
+      "description": "Day 2 baseline: word 1-2 (30k) + char 3-5 (150k), min_df=2",
+      "vectorizer": {
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "word_max_features": 30000,
+        "char_max_features": 150000,
+        "min_df": 2
+      },
+      "class_weight": "none",
+      "classifier": "linear_svc(0.25)",
+      "training_origin": "real_only",
+      "training_rows": 17003,
+      "training_origin_counts": {
+        "real": 17003
+      },
+      "fit_seconds": 43.4,
+      "model_path": "models\\final\\final_binary.joblib",
+      "validation_metrics": {
+        "n": 2126,
+        "accuracy": 0.9581,
+        "macro_precision": 0.9582,
+        "macro_recall": 0.9575,
+        "macro_f1": 0.9578,
+        "weighted_f1": 0.9581,
+        "per_class": [
+          {
+            "label": "not_scam",
+            "precision": 0.9588,
+            "recall": 0.9499,
+            "f1": 0.9543,
+            "support": 979
+          },
+          {
+            "label": "scam",
+            "precision": 0.9576,
+            "recall": 0.9651,
+            "f1": 0.9614,
+            "support": 1147
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "not_scam",
+            "scam"
+          ],
+          "matrix": [
+            [
+              930,
+              49
+            ],
+            [
+              40,
+              1107
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
