@@ -1,0 +1,119 @@
+{
+  "generated_on": "2026-12-26",
+  "dataset": "rasheq/scam-shield-sms",
+  "version": "2.0.0",
+  "revision": "596ea9aab799041e8629e77b22e43909c008bc36",
+  "license": "CC BY 4.0",
+  "splits": [
+    {
+      "split": "train",
+      "rows": 44130,
+      "safe": 18343,
+      "spam": 4247,
+      "scam": 21540
+    },
+    {
+      "split": "val",
+      "rows": 2126,
+      "safe": 738,
+      "spam": 241,
+      "scam": 1147
+    },
+    {
+      "split": "test",
+      "rows": 2126,
+      "safe": 740,
+      "spam": 240,
+      "scam": 1146
+    }
+  ],
+  "quality": [
+    {
+      "split": "train",
+      "missing_values": 0,
+      "empty_text": 0,
+      "exact_dupes_within": 0,
+      "normalized_dupes_within": 0,
+      "shortest_message_words": 1,
+      "unknown_labels": 0
+    },
+    {
+      "split": "val",
+      "missing_values": 0,
+      "empty_text": 0,
+      "exact_dupes_within": 0,
+      "normalized_dupes_within": 0,
+      "shortest_message_words": 2,
+      "unknown_labels": 0
+    },
+    {
+      "split": "test",
+      "missing_values": 0,
+      "empty_text": 0,
+      "exact_dupes_within": 0,
+      "normalized_dupes_within": 0,
+      "shortest_message_words": 1,
+      "unknown_labels": 0
+    }
+  ],
+  "cross_split_exact_overlap": {
+    "train & val": 0,
+    "train & test": 0,
+    "val & test": 0
+  },
+  "cross_split_normalized_overlap": {
+    "train & val": 0,
+    "train & test": 0,
+    "val & test": 0
+  },
+  "train_origin_pct": {
+    "written": 49.6,
+    "real": 38.5,
+    "translated": 11.8
+  },
+  "test_origin_pct": {
+    "real": 100.0
+  },
+  "train_non_real_pct": 61.5,
+  "train_families": 128,
+  "test_families": 25,
+  "test_families_with_scam": 21,
+  "top_test_family": "personal",
+  "top_test_family_rows": 459,
+  "test_channel_counts": {
+    "sms": 1558,
+    "email": 568
+  },
+  "test_sources": {
+    "imc2025": 933,
+    "mishra_soni": 510,
+    "enron": 379,
+    "nazario": 189,
+    "ncsu": 115
+  },
+  "test_placeholder_share_pct": {
+    "safe": {
+      "<URL>": 0.81,
+      "<PHONE_NUMBER>": 13.24,
+      "<EMAIL_ADDRESS>": 0.27,
+      "<NUMBER>": 21.62
+    },
+    "spam": {
+      "<URL>": 11.67,
+      "<PHONE_NUMBER>": 21.67,
+      "<EMAIL_ADDRESS>": 1.25,
+      "<NUMBER>": 31.67
+    },
+    "scam": {
+      "<URL>": 32.02,
+      "<PHONE_NUMBER>": 15.97,
+      "<EMAIL_ADDRESS>": 11.87,
+      "<NUMBER>": 26.18
+    }
+  },
+  "test_median_words": {
+    "safe": 22.0,
+    "spam": 37.0,
+    "scam": 22.0
+  }
+}

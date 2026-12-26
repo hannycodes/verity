@@ -1,0 +1,40 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# --- Environment and secrets ---
+.env
+.env.*
+*.pem
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# --- Downloaded and generated data (not redistributed in git) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Trained model artifacts ---
+models/*
+!models/.gitkeep
+
+# --- Tool scaffolding ---
+.freebuff/
+.qodo/
+
+# --- OS and editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

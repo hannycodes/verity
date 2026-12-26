@@ -1,0 +1,33 @@
+{
+  "dataset_id": "scam_shield_sms",
+  "policy": "Author splits kept unchanged. No rows added, moved, or removed.",
+  "splits": {
+    "train": {
+      "rows": 44130,
+      "label_counts": {
+        "scam": 21540,
+        "safe": 18343,
+        "spam": 4247
+      },
+      "normalized_text_sha256": "4c723a1cfe8deb951521eb0e6e86b446063b089332028a0feb92c0500ae10c91"
+    },
+    "val": {
+      "rows": 2126,
+      "label_counts": {
+        "scam": 1147,
+        "safe": 738,
+        "spam": 241
+      },
+      "normalized_text_sha256": "a950dcf0af8944230c09b71736d7c4147cf6fe4bbf08bec511fdec2e9cf36ed0"
+    },
+    "test": {
+      "rows": 2126,
+      "label_counts": {
+        "scam": 1146,
+        "safe": 740,
+        "spam": 240
+      },
+      "normalized_text_sha256": "709096a4cf34157ebef51a70d9ffae94f2b170df30dc9a750e0a9a4d7524f1ec"
+    }
+  }
+}

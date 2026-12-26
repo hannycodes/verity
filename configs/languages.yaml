@@ -1,0 +1,48 @@
+# Verity language scope.
+# Approved scope update (2026-12-26): Afaan Oromo is removed from the project scope.
+# Supported target languages for the MVP:
+#   1. English  - primary language, fully trained and evaluated model (later milestone).
+#   2. Amharic  - secondary language, experimental and dependent on dataset availability.
+# Do not add Afaan Oromo to this file unless the scope is changed again.
+
+version: 1
+scope_updated: "2026-12-26"
+
+languages:
+  en:
+    name: English
+    native_name: English
+    role: primary
+    support_status: supported
+    script: Latin
+    model_status: not_implemented
+    dataset_status: available
+    dataset_ids:
+      - scam_shield_sms
+    notes: >
+      The only language with a public labeled scam/legitimate message dataset
+      verified in Day 1. Model training starts on Day 2.
+
+  am:
+    name: Amharic
+    native_name: አማርኛ
+    role: secondary
+    support_status: experimental
+    script: Ethiopic
+    model_status: not_implemented
+    dataset_status: no_public_labeled_scam_dataset_found
+    dataset_ids: []
+    notes: >
+      No public labeled Amharic scam or smishing message dataset was found during
+      discovery. Amharic stays in scope as an experimental language. Any Amharic
+      result must be reported as experimental and limited to the labeled data we
+      actually collect and verify.
+
+language_codes_used_in_text_detection:
+  - en
+  - am
+
+out_of_scope:
+  - code: om
+    name: Afaan Oromo
+    reason: Removed from the project scope on 2026-12-26.
