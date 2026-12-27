@@ -15,13 +15,15 @@ languages:
     role: primary
     support_status: supported
     script: Latin
-    model_status: not_implemented
+    model_status: trained_and_integrated
     dataset_status: available
     dataset_ids:
       - scam_shield_sms
     notes: >
-      The only language with a public labeled scam/legitimate message dataset
-      verified in Day 1. Model training starts on Day 2.
+      Primary language. TF-IDF + Linear SVM three-class (safe / spam / scam) and
+      binary (scam / not_scam) models trained on 17,003 real English rows from
+      Scam Shield, selected on validation, and integrated in VerityEngine and
+      the local Streamlit application. Official test set remains frozen.
 
   am:
     name: Amharic

@@ -1,6 +1,6 @@
-# Verity Architecture (End of Day 5)
+# Verity Architecture
 
-Scope: the unified prediction engine for saved English and experimental Amharic models. This layer turns message text into a checked, explained, and safely worded result. The Streamlit interface is **not** built yet (Day 6).
+Scope: the unified prediction engine (`src/verity/inference/`) for saved English and experimental Amharic models, plus the single-page local Streamlit interface (`app.py`, `src/verity/ui/`). The engine turns message text into a checked, explained, and safely worded result. The interface calls the engine and never trains models or loads test data. For the consolidated defense-ready system overview with Mermaid diagrams, see [`docs/final_report.md`](final_report.md).
 
 ## Principles
 
@@ -125,10 +125,38 @@ All errors inherit from `InferenceError`:
 
 Models load lazily on first use of that route and are cached in `ModelStore`. A broken model does not break routes that do not use it.
 
-## Deliberate non-goals (Day 5)
+## Deliberate non-goals (Day 5 engine)
 
-- No Streamlit UI, analysis service, or database (Day 6).
 - No probability calibration and no numeric confidence output.
 - No transformer, no retraining, no new model selection.
 - No loading of the frozen English or Amharic test sets.
-- No logging or storage of submitted messages yet.
+- No logging or storage of submitted messages.
+
+## Streamlit Frontend
+
+The UI is a thin single-page layer over `VerityEngine`. It uses only the engine's public `predict()` output; no ML logic lives in UI modules.
+
+```
+app.py                  # Streamlit entry: header, hero, workspace, result, sections, callbacks
+.streamlit/config.toml  # Stille-inspired light theme, 127.0.0.1 binding, usage stats off
+src/verity/ui/
+  presentation.py       # pure helpers: input status, sample messages, escaped HTML sections
+  theme.py              # local-only CSS (warm ivory, 32px subtle grid, sage accents, responsive nav)
+  history.py            # opt-in SQLite history store (metadata only, never message text)
+tests/test_day6.py      # AppTest interface tests, history tests, presentation tests (no test sets)
+```
+
+Interface flow:
+1. Single-row responsive header places the Verity logo/wordmark on the left and anchor navigation links (`Home`, `How It Works`, `About`, `Privacy`) on the right (collapsible `<details>` menu on mobile `<= 720px`).
+2. Hero (`#home`) and detection workspace sit at the top of the page. Language (`auto`, `en`, `am`) and model view (English three-class or binary; Amharic fixed experimental binary) adjust dynamically.
+3. The UI validates the text box immediately (empty, hidden-only, control characters, malformed Unicode, 10,000-character limit) and disables Analyze until ready. The engine remains the final validator.
+4. On Analyze, the UI calls `VerityEngine.predict()`. Engine errors are caught and shown as plain messages without crashing. Predictions are never hardcoded.
+5. Results render classification, risk level, resolved language, mode/category status, warnings, explanation summary, suspicious indicators and word-level model evidence side by side, suggested next steps, and limitations. All HTML values are escaped. No probability, confidence percentage, or raw score is shown.
+6. Amharic results keep the experimental warning banner, `needs_review` status, and no Amharic rule indicators.
+7. Informational anchor sections (`#how-it-works`, `#about`, `#privacy`) explain the actual six-step pipeline, model differences, supported languages, privacy design, and limitations.
+
+Privacy:
+- No network calls or external assets in the app; drafts stay in session state for the open browser tab only.
+- Optional metadata-only history toggle (collapsed under Privacy & limitations) is **off by default**. Only when enabled does the app create `data/ui_history/verity_history.sqlite3` (git-ignored) and insert timestamp, language, mode, label, label display, risk category, risk display, review flag, and model key. Message text and evidence words are never stored.
+
+Environment overrides (used by tests): `VERITY_MODELS_DIR` changes the model directory for the engine; `VERITY_HISTORY_DB` changes the history SQLite path. Neither is required for normal use.

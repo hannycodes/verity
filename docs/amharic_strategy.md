@@ -4,9 +4,9 @@ Scope: Amharic is a **secondary, experimental** language. English is the primary
 
 ## Short answer (end of Day 4)
 
-The Zenodo candidate dataset was downloaded, hash-verified, audited, deduplicated, grouped, split, and used for a first **experimental** binary baseline. It is **not suitable as evidence of real-world Amharic scam detection**. It can be used only as a small internal pipeline and feasibility exercise. No Amharic model is exposed in the app yet, and **no transformer was trained**.
+The Zenodo candidate dataset was downloaded, hash-verified, audited, deduplicated, grouped, split, and used for a first **experimental** binary baseline. It is **not suitable as evidence of real-world Amharic scam detection**. It can be used only as a small internal pipeline and feasibility exercise. In the completed application, the experimental binary model is exposed **only** with always-on experimental warnings and a `needs_review` status; **no transformer was trained**.
 
-Key Day 4 facts (all dataset-internal; see `docs/experiments_day4.md` and `reports/day4_report.md`):
+Key Day 4 facts (all dataset-internal; see `docs/experiments_day4.md` and `docs/final_report.md`):
 
 - Raw file: 2,540 rows (1,270 ham / 1,270 spam). After removing exact duplicates: 1,533 messages (773 ham / 760 spam).
 - A single length rule scores 0.9048 accuracy / 0.9047 macro F1 on the test split. TF-IDF + Linear SVM scores 0.9610 / 0.9610. The ML gain is real on this split (+5.6 points) but small in evidence terms.

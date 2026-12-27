@@ -1,6 +1,6 @@
-# Inference Contract (v1, Day 5)
+# Inference Contract (v1)
 
-This document is the agreement between the prediction engine and any caller (tests, scripts, or the Day 6 service and UI).
+This document is the agreement between the prediction engine (`src/verity/inference/`) and any caller (tests, scripts, or the Streamlit interface in `app.py`).
 
 ## Entry points
 

@@ -118,7 +118,7 @@ The record and file metadata are stored with the raw file (`zenodo_record.json`,
 - 1,523 of 1,533 messages use Ethiopic script; 10 spam messages are Latin-only. 414 URL mentions, 279 distinct domains (top: `alphagenuine.com` 9 mentions; many lookalike domains).
 - The pattern of exact 4x repeats, slash gender variants, and generated-looking domains is consistent with templated or synthetic generation. We cannot prove the origin; it does not look like natural collected SMS.
 
-**Known limitations:** binary labels only; single source; unknown methodology; heavy duplication and templating; length and link shortcuts; label-scope noise in both classes; tiny split sizes (233 validation, 231 test). **Use only for internal pipeline experiments.** Do not present results as real-world Amharic scam detection. Full numbers: `docs/experiments_day4.md`, `reports/day4_report.md`, `reports/day4/`.
+**Known limitations:** binary labels only; single source; unknown methodology; heavy duplication and templating; length and link shortcuts; label-scope noise in both classes; tiny split sizes (233 validation, 231 test). **Use only for internal pipeline experiments.** Do not present results as real-world Amharic scam detection. Full numbers: `docs/experiments_day4.md`, `docs/final_report.md`, `reports/day4/`.
 
 ## Investigated but not registered
 

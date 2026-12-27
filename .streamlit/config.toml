@@ -1,0 +1,51 @@
+[theme]
+base = "light"
+primaryColor = "#455C49"
+backgroundColor = "#F8F7F2"
+secondaryBackgroundColor = "#F1EFE7"
+textColor = "#292B29"
+linkColor = "#455C49"
+borderColor = "#E8E5DC"
+codeBackgroundColor = "#F1EFE7"
+codeTextColor = "#292B29"
+font = "sans-serif"
+baseFontSize = 15
+baseRadius = "8px"
+buttonRadius = "6px"
+showWidgetBorder = true
+linkUnderline = false
+paddingTop = "0.25rem"
+paddingBottom = "2rem"
+headingFontSizes = ["2.5rem", "1.7rem", "1.2rem", "1.02rem", "0.95rem", "0.85rem"]
+headingFontWeights = [400, 400, 500, 500, 500, 500]
+
+# Muted natural accents aligned with the Verity palette.
+redColor = "#9E5A55"
+orangeColor = "#947A50"
+yellowColor = "#947A50"
+greenColor = "#455C49"
+blueColor = "#738675"
+violetColor = "#6F6275"
+grayColor = "#777970"
+redBackgroundColor = "#F5ECEB"
+orangeBackgroundColor = "#F5F0E6"
+yellowBackgroundColor = "#F5F0E6"
+greenBackgroundColor = "#ECEFEA"
+blueBackgroundColor = "#ECEFEA"
+violetBackgroundColor = "#EFEDF1"
+grayBackgroundColor = "#F1EFE7"
+redTextColor = "#6E3A36"
+orangeTextColor = "#635032"
+yellowTextColor = "#635032"
+greenTextColor = "#334736"
+blueTextColor = "#334736"
+violetTextColor = "#4B4150"
+grayTextColor = "#55584F"
+
+[server]
+address = "127.0.0.1"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
