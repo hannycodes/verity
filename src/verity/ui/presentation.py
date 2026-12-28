@@ -164,11 +164,11 @@ def brand_html() -> str:
     return (
         '<a class="v-brand" href="#home" aria-label="Verity home">'
         '<span class="v-brand-mark" aria-hidden="true">'
-        '<svg viewBox="0 0 28 28" width="20" height="20" role="img">'
-        '<path d="M14 2.8 4.8 6.4v7.2c0 6.1 3.9 10.2 9.2 12.2 5.3-2 9.2-6.1 9.2-12.2V6.4L14 2.8Z" '
-        'fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>'
-        '<path d="m10 14.1 2.8 2.8 5.4-5.7" fill="none" stroke="currentColor" '
-        'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<svg viewBox="0 0 28 28" width="24" height="24" role="img">'
+        '<path d="M14 2.4 4.4 6.2v7.5c0 6.4 4.1 10.6 9.6 12.7 5.5-2.1 9.6-6.3 9.6-12.7V6.2L14 2.4Z" '
+        'fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round"/>'
+        '<path d="m9.6 14.1 3 3 5.8-6.1" fill="none" stroke="currentColor" '
+        'stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
         "</svg>"
         "</span>"
         '<span class="v-brand-name">Verity</span>'
@@ -260,7 +260,7 @@ def warnings_html(warnings: list[str], experimental: bool = False) -> str:
     if not warnings:
         return ""
     title = (
-        "Experimental Amharic model — review carefully"
+        "Experimental Amharic model: review carefully"
         if experimental
         else "Human review recommended"
     )
@@ -311,7 +311,7 @@ def indicators_html(indicators: list[dict], note: str, language: str) -> str:
         '<div class="v-panel v-panel-indicators">'
         '<div class="v-panel-head"><span class="v-panel-title">Suspicious indicators</span>'
         '<span class="v-panel-tag">Rules</span></div>'
-        '<div class="v-panel-sub">Deterministic text checks, kept separate from the model output.</div>'
+        '<div class="v-panel-sub">Simple pattern checks, kept separate from the model result.</div>'
         f"{body}"
         f'<p class="v-note">{escape(note)}</p>'
         "</div>"
@@ -342,7 +342,7 @@ def evidence_html(evidence: dict, predicted_display: str) -> str:
         '<div class="v-panel v-panel-evidence">'
         '<div class="v-panel-head"><span class="v-panel-title">Word-level evidence</span>'
         '<span class="v-panel-tag">Linear SVM</span></div>'
-        f'<div class="v-panel-sub">Largest word contributions for {escape(predicted_display)}.</div>'
+        '<div class="v-panel-sub">Words that had the most effect on this result.</div>'
         '<div class="v-evidence-col">'
         f'<div class="v-evidence-label">Pushed toward {escape(predicted_display)}</div>'
         f'{_evidence_chips(toward, "toward")}'
@@ -373,7 +373,7 @@ def limitations_html(limitations: list[str]) -> str:
     items = "".join(f"<li>{escape(item)}</li>" for item in limitations)
     return (
         '<div class="v-limits">'
-        '<div class="v-limits-title">Limitations for this result</div>'
+        '<div class="v-limits-title">Keep in mind</div>'
         f"<ul>{items}</ul>"
         "</div>"
     )
@@ -407,33 +407,33 @@ def how_it_works_section_html() -> str:
     steps = [
         (
             "01",
-            "Message submission",
-            "Checks that the input is non-empty text, valid UTF-8, free of control characters, and within 10,000 characters.",
+            "Input check",
+            "Makes sure the message is real text, not empty, has no control characters, and is within 10,000 characters.",
         ),
         (
             "02",
-            "Language selection",
-            "Uses your chosen language or a simple script check. Text with Ethiopic characters routes to Amharic; other text routes to English.",
+            "Language",
+            "Uses the language you pick, or a simple script check. Text with Ethiopic letters goes to Amharic; other text goes to English.",
         ),
         (
             "03",
-            "Text preprocessing",
-            "Runs normalize_text() for NFKC normalization, zero-width removal, and whitespace cleanup. English is lowercased; Amharic keeps its form.",
+            "Text cleanup",
+            "Runs the same cleanup used in training. It removes zero-width characters and extra spaces, and lowercases English. Amharic keeps its form.",
         ),
         (
             "04",
-            "Classification",
-            "Passes the normalized text to a saved TF-IDF (word 1–2 and character 3–5 n-grams) plus Linear SVM pipeline. Models are read-only at runtime.",
+            "Prediction",
+            "Sends the cleaned text to a saved TF-IDF plus Linear SVM model. The model is read-only while the app runs.",
         ),
         (
             "05",
-            "Risk and indicator checks",
-            "Assigns a descriptive risk label without probabilities. For English, separate regex rules look for links, urgency, finance, credential, and impersonation cues.",
+            "Risk and warning signs",
+            "Gives a simple risk level, with no probabilities. For English, pattern rules look for links, urgency, money topics, password requests, and fake-sender cues.",
         ),
         (
             "06",
             "Explanation",
-            "Computes the largest positive and negative word-level linear contributions toward the predicted class and displays them apart from rule checks.",
+            "Shows the words that had the largest effect on the predicted class. These are kept apart from the rule checks.",
         ),
     ]
     step_cards = "".join(
@@ -445,8 +445,8 @@ def how_it_works_section_html() -> str:
         '<section id="how-it-works" class="v-section">'
         '<div class="v-section-head">'
         '<div class="v-section-kicker">How it works</div>'
-        "<h2>Six steps from text to explanation.</h2>"
-        "<p>Verity runs saved linear models locally. It does not output probabilities or claim proof of fraud.</p>"
+        "<h2>What happens when you check a message.</h2>"
+        "<p>Verity uses saved models on this device. It does not show probabilities, and it cannot prove that a message is fraud.</p>"
         "</div>"
         f'<div class="v-steps-grid">{step_cards}</div>'
         '<div class="v-model-grid">'
@@ -459,13 +459,13 @@ def how_it_works_section_html() -> str:
         '<article class="v-model-card">'
         '<span class="v-model-badge">Simplified · English</span>'
         "<h3>Binary model</h3>"
-        "<p>Separates suspected scams from everything else, combining safe messages and promotional spam under one non-scam label.</p>"
+        "<p>Sorts suspected scams from everything else. Safe messages and promotional spam both get the not-scam label.</p>"
         '<div class="v-model-spec">Labels: scam, not_scam · LinearSVC (C=0.25, unweighted) · Trained on 17,003 real rows · Val macro F1: 0.9578</div>'
         "</article>"
         '<article class="v-model-card v-model-card-exp">'
         '<span class="v-model-badge v-model-badge-exp">Experimental · Not production-ready</span>'
         "<h3>Amharic binary model</h3>"
-        "<p>Outputs ham or spam only. Built as a feasibility test on a small, template-heavy dataset. Every result recommends human review.</p>"
+        "<p>Outputs ham or spam only. It was built as a small test on a dataset with many repeated templates. Every result asks for human review.</p>"
         '<div class="v-model-spec">Labels: ham, spam · LinearSVC (C=1.0, unweighted) · 1,069 train rows (Zenodo) · No scam class or rule checks</div>'
         "</article>"
         "</div>"
@@ -478,22 +478,22 @@ def about_section_html() -> str:
         '<section id="about" class="v-section">'
         '<div class="v-section-head">'
         '<div class="v-section-kicker">About Verity</div>'
-        "<h2>Plain, inspectable message screening.</h2>"
-        "<p>Built as a university software engineering project to examine how far linear text models go on scam detection—and where they fall short.</p>"
+        "<h2>A simple check with reasons you can see.</h2>"
+        "<p>Verity began as a university software engineering project. The goal was to see how well simple text models catch scams, and where they fall short.</p>"
         "</div>"
         '<div class="v-info-grid">'
         '<article class="v-info-card">'
         '<div class="v-info-kicker">Purpose</div>'
-        "<h3>What Verity addresses</h3>"
-        "<p>Phishing texts and scam emails often mix urgent phrasing, fake sender claims, and suspicious links. Verity gives readers a quick way to inspect a message and see which words and patterns drew attention.</p>"
-        "<p>It is meant as a second look before clicking a link or replying. It does not replace verifying a request directly with the bank, carrier, or person involved.</p>"
+        "<h3>Why Verity exists</h3>"
+        "<p>Scam messages often use urgent words, pretend to be from someone you trust, and include odd links. Verity gives you a quick way to look at a message and see which words and patterns stood out.</p>"
+        "<p>Use it as a second look before you click a link or reply. It does not replace checking directly with your bank, carrier, or the person involved.</p>"
         "</article>"
         '<article class="v-info-card">'
         '<div class="v-info-kicker">Scope</div>'
         "<h3>Supported languages</h3>"
         '<div class="v-lang-row"><span class="v-lang-code">EN</span><div><strong>English (primary).</strong> Three-class (safe / spam / scam) and binary (scam / not_scam) models trained on real Scam Shield messages.</div></div>'
         '<div class="v-lang-row"><span class="v-lang-code v-lang-am">AM</span><div><strong>Amharic (experimental).</strong> Binary ham / spam model trained on the Zenodo Ethiopian fintech dataset. Not validated for real-world use.</div></div>'
-        '<p class="v-info-foot">Afaan Oromo is outside the current project scope. Scam subcategories (such as phishing or fake job) are not predicted by the current models.</p>'
+        '<p class="v-info-foot">Afaan Oromo is outside the current project scope. Scam subtypes such as phishing or fake jobs are not predicted by the current models.</p>'
         "</article>"
         "</div>"
         "</section>"
@@ -505,13 +505,13 @@ def privacy_and_limitations_html() -> str:
         '<section id="privacy" class="v-section">'
         '<div class="v-section-head">'
         '<div class="v-section-kicker">Privacy and limitations</div>'
-        "<h2>Local processing and honest limits.</h2>"
-        "<p>Nothing is sent off this machine, and no prediction is a guarantee.</p>"
+        "<h2>Privacy and limits.</h2>"
+        "<p>Your message is not sent anywhere. No result is a guarantee.</p>"
         "</div>"
         '<div class="v-info-grid">'
         '<article class="v-info-card">'
         '<div class="v-info-kicker">Privacy</div>'
-        "<h3>How submitted text is handled</h3>"
+        "<h3>What happens to your message</h3>"
         '<ul class="v-bullets">'
         "<li><strong>Not stored automatically.</strong> Submitted messages stay in browser session memory only until you clear them or close the tab.</li>"
         "<li><strong>No external processing service.</strong> Inference runs locally against saved model files. No message is uploaded to an API or cloud service.</li>"
@@ -521,7 +521,7 @@ def privacy_and_limitations_html() -> str:
         "</article>"
         '<article class="v-info-card">'
         '<div class="v-info-kicker">Limitations</div>'
-        "<h3>What to keep in mind</h3>"
+        "<h3>Limits</h3>"
         '<ul class="v-bullets">'
         "<li><strong>Not proof of fraud.</strong> A scam label is a warning signal, not evidence. A safe label does not prove a message is legitimate.</li>"
         "<li><strong>Models make mistakes.</strong> Genuine service notices containing links can be flagged, and scams with few typical keywords can be missed.</li>"

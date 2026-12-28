@@ -31,7 +31,7 @@ from verity.inference import (  # noqa: E402
 from verity.inference.models import MODEL_SPECS  # noqa: E402
 from verity.ui import presentation as P  # noqa: E402
 from verity.ui.history import HistoryStore  # noqa: E402
-from verity.ui.theme import APP_CSS  # noqa: E402
+from verity.ui.theme import APP_CSS, DARK_CSS  # noqa: E402
 
 st.set_page_config(
     page_title="Verity — Message Scam Check",
@@ -75,6 +75,7 @@ def init_state() -> None:
         "message_text": "",
         "editor_version": 0,
         "history_enabled": False,
+        "dark_mode": False,
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
@@ -122,6 +123,11 @@ def delete_history_callback() -> None:
 def history_opt_in_callback() -> None:
     """Mirror the opt-in toggle into a persistent session key."""
     st.session_state["history_enabled"] = bool(st.session_state.get("history_opt_in", False))
+
+
+def toggle_theme_callback() -> None:
+    """Switch between light and dark themes for this browser session."""
+    st.session_state["dark_mode"] = not bool(st.session_state.get("dark_mode", False))
 
 
 def render_result(result: dict, current_text: str, last_analysis: dict) -> None:
@@ -396,8 +402,25 @@ def render_history_controls() -> None:
         )
 
 
+def render_header() -> None:
+    """Render single-row header: logo left, nav links right, theme toggle far right."""
+    dark_mode = bool(st.session_state.get("dark_mode", False))
+    toggle_label = "Light" if dark_mode else "Dark"
+    with st.container(key="top_bar"):
+        nav_col, theme_col = st.columns([10, 1.3], vertical_alignment="center")
+        with nav_col:
+            st.markdown(P.shell_header_html(), unsafe_allow_html=True)
+        with theme_col:
+            st.button(
+                toggle_label,
+                key="theme_toggle_btn",
+                on_click=toggle_theme_callback,
+                help="Switch between light and dark appearance.",
+            )
+
+
 def render_footer(engine: VerityEngine) -> None:
-    """Quiet single-row footer summarizing local model readiness."""
+    """Quiet footer with model readiness and copyright."""
     missing = missing_models(engine)
     total = len(MODEL_SPECS)
     if missing:
@@ -407,17 +430,21 @@ def render_footer(engine: VerityEngine) -> None:
         dot = '<span class="v-footer-dot"></span>'
         status = f"{total} of {total} saved models ready"
     st.markdown(
-        f'<footer class="v-footer">{dot}<span>{P.escape(status)}</span>'
+        '<footer class="v-footer-wrap">'
+        f'<div class="v-footer">{dot}<span>{P.escape(status)}</span>'
         '<span class="v-footer-sep">·</span><span>Local inference</span>'
         '<span class="v-footer-sep">·</span><span>No automatic storage</span>'
-        '<span class="v-footer-sep">·</span><span>No probability scores</span></footer>',
+        '<span class="v-footer-sep">·</span><span>No probability scores</span></div>'
+        '<div class="v-copyright">&copy; 2026 Verity. All rights reserved.</div>'
+        "</footer>",
         unsafe_allow_html=True,
     )
 
 
 def main() -> None:
     init_state()
-    st.markdown(f"<style>{APP_CSS}</style>", unsafe_allow_html=True)
+    css = APP_CSS + (DARK_CSS if st.session_state.get("dark_mode", False) else "")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
     engine = get_engine()
 
     # Keep evidence row constrained to the same 780px column as the workspace card.
@@ -426,7 +453,7 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown(P.shell_header_html(), unsafe_allow_html=True)
+    render_header()
     st.markdown(P.hero_html(), unsafe_allow_html=True)
     render_workspace(engine)
     st.markdown(P.how_it_works_section_html(), unsafe_allow_html=True)

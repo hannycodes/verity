@@ -138,16 +138,16 @@ The UI is a thin single-page layer over `VerityEngine`. It uses only the engine'
 
 ```
 app.py                  # Streamlit entry: header, hero, workspace, result, sections, callbacks
-.streamlit/config.toml  # Stille-inspired light theme, 127.0.0.1 binding, usage stats off
+.streamlit/config.toml  # Light theme, 127.0.0.1 binding, usage stats off
 src/verity/ui/
   presentation.py       # pure helpers: input status, sample messages, escaped HTML sections
-  theme.py              # local-only CSS (warm ivory, 32px subtle grid, sage accents, responsive nav)
+  theme.py              # local-only CSS (warm ivory default, optional dark theme, 32px grid, sage accents, responsive nav)
   history.py            # opt-in SQLite history store (metadata only, never message text)
 tests/test_day6.py      # AppTest interface tests, history tests, presentation tests (no test sets)
 ```
 
 Interface flow:
-1. Single-row responsive header places the Verity logo/wordmark on the left and anchor navigation links (`Home`, `How It Works`, `About`, `Privacy`) on the right (collapsible `<details>` menu on mobile `<= 720px`).
+1. Single-row responsive header places the Verity logo/wordmark on the left, anchor navigation links (`Home`, `How It Works`, `About`, `Privacy`) in the middle, and a `Dark` / `Light` theme button on the right (collapsible `<details>` menu on mobile `<= 720px`). The light theme is the default; the theme choice lasts for the browser session only.
 2. Hero (`#home`) and detection workspace sit at the top of the page. Language (`auto`, `en`, `am`) and model view (English three-class or binary; Amharic fixed experimental binary) adjust dynamically.
 3. The UI validates the text box immediately (empty, hidden-only, control characters, malformed Unicode, 10,000-character limit) and disables Analyze until ready. The engine remains the final validator.
 4. On Analyze, the UI calls `VerityEngine.predict()`. Engine errors are caught and shown as plain messages without crashing. Predictions are never hardcoded.
@@ -157,6 +157,6 @@ Interface flow:
 
 Privacy:
 - No network calls or external assets in the app; drafts stay in session state for the open browser tab only.
-- Optional metadata-only history toggle (collapsed under Privacy & limitations) is **off by default**. Only when enabled does the app create `data/ui_history/verity_history.sqlite3` (git-ignored) and insert timestamp, language, mode, label, label display, risk category, risk display, review flag, and model key. Message text and evidence words are never stored.
+- Optional metadata-only history toggle (collapsed under the Privacy and limits section) is **off by default**. Only when enabled does the app create `data/ui_history/verity_history.sqlite3` (git-ignored) and insert timestamp, language, mode, label, label display, risk category, risk display, review flag, and model key. Message text and evidence words are never stored.
 
 Environment overrides (used by tests): `VERITY_MODELS_DIR` changes the model directory for the engine; `VERITY_HISTORY_DB` changes the history SQLite path. Neither is required for normal use.

@@ -46,7 +46,7 @@ Full methodology, diagrams, error analyses, and limitations are consolidated in 
 
 Requires **Python 3.12**.
 
-```powershell
+```bash
 # Install dependencies
 python -m pip install -r requirements.txt
 
@@ -54,13 +54,13 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open **http://127.0.0.1:8501** in your browser.
+Open **http://127.0.0.1:8501** in your browser. The app uses a light paper theme by default. Use the **Dark** button in the header to switch themes.
 
 ### Fresh Clone Model Rebuild
 
 Model artifacts (`models/`) and raw/processed datasets (`data/raw/`, `data/processed/`) are git-ignored:
 
-```powershell
+```bash
 python scripts/download_datasets.py
 python scripts/select_and_save_final.py
 python scripts/download_amharic.py
@@ -72,7 +72,7 @@ python scripts/save_amharic_inference_model.py
 
 Run tests without touching the frozen English or Amharic test splits:
 
-```powershell
+```bash
 python -m unittest tests.test_preprocessing tests.test_day3 tests.test_day5 tests.test_day6 -v
 ```
 
@@ -103,7 +103,7 @@ print(result["classification"]["display"], result["risk"]["category"])
 ```text
 verity/
   app.py                     # Single-page Streamlit frontend
-  .streamlit/config.toml     # Stille-inspired light theme, loopback binding, telemetry off
+  .streamlit/config.toml     # Light theme, loopback binding, telemetry off
   configs/languages.yaml     # Canonical language scope registry
   docs/
     final_report.md          # Consolidated technical documentation + Mermaid diagrams
