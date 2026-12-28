@@ -403,19 +403,18 @@ def render_history_controls() -> None:
 
 
 def render_header() -> None:
-    """Render single-row header: logo left, nav links right, theme toggle far right."""
+    """Render single-row header: logo left, nav links centered, theme toggle right."""
     dark_mode = bool(st.session_state.get("dark_mode", False))
-    toggle_label = "Light" if dark_mode else "Dark"
     with st.container(key="top_bar"):
-        nav_col, theme_col = st.columns([10, 1.3], vertical_alignment="center")
+        nav_col, theme_col = st.columns([10, 1], vertical_alignment="center")
         with nav_col:
             st.markdown(P.shell_header_html(), unsafe_allow_html=True)
         with theme_col:
             st.button(
-                toggle_label,
+                ":material/light_mode:" if dark_mode else ":material/dark_mode:",
                 key="theme_toggle_btn",
                 on_click=toggle_theme_callback,
-                help="Switch between light and dark appearance.",
+                help="Switch to light theme" if dark_mode else "Switch to dark theme",
             )
 
 

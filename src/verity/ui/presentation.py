@@ -177,7 +177,7 @@ def brand_html() -> str:
 
 
 def shell_header_html() -> str:
-    """Single-row website header: brand on left, anchor navigation on right."""
+    """Single-row website header: brand on left, anchor navigation centered."""
     links = (
         '<a href="#home">Home</a>'
         '<a href="#how-it-works">How It Works</a>'

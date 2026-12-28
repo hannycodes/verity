@@ -377,13 +377,13 @@ class TestStreamlitApp(unittest.TestCase):
 
     def test_dark_theme_toggle_switches_styles(self):
         at = _new_app()
-        self.assertEqual(at.button(key="theme_toggle_btn").label, "Dark")
+        self.assertEqual(at.button(key="theme_toggle_btn").label, ":material/dark_mode:")
         styles_light = "\n".join(str(m.value) for m in at.markdown if str(m.value).lstrip().startswith("<style>"))
         self.assertNotIn("#181A18", styles_light)
         at.button(key="theme_toggle_btn").click()
         at.run()
         self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
-        self.assertEqual(at.button(key="theme_toggle_btn").label, "Light")
+        self.assertEqual(at.button(key="theme_toggle_btn").label, ":material/light_mode:")
         styles_dark = "\n".join(str(m.value) for m in at.markdown if str(m.value).lstrip().startswith("<style>"))
         self.assertIn("#181A18", styles_dark)
 

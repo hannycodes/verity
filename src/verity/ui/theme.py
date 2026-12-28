@@ -223,11 +223,10 @@ div[id] {
 }
 
 .v-header {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   width: 100%;
   min-height: 42px;
   padding: 0;
@@ -237,6 +236,7 @@ div[id] {
 }
 
 .v-brand {
+  justify-self: start;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
@@ -283,22 +283,26 @@ div[id] {
 }
 
 .st-key-theme_toggle_btn button {
-  min-height: 32px !important;
-  height: 32px !important;
-  padding: 0 0.78rem !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  width: 34px !important;
+  padding: 0 !important;
   margin: 0 !important;
   border-radius: 999px !important;
   border: 1px solid var(--v-border-strong) !important;
   background: var(--v-surface) !important;
   color: var(--v-muted) !important;
-  font-size: 0.78rem !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
+  font-size: 1rem !important;
   line-height: 1 !important;
-  width: auto !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+}
+
+.st-key-theme_toggle_btn button [data-testid="stIconMaterial"],
+.st-key-theme_toggle_btn button .material-symbols-rounded {
+  font-size: 19px !important;
+  line-height: 1 !important;
 }
 
 .st-key-theme_toggle_btn button:hover:not(:disabled) {
@@ -308,10 +312,11 @@ div[id] {
 }
 
 .v-nav {
+  justify-self: center;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 1.9rem;
   flex-shrink: 0;
   margin: 0;
@@ -339,6 +344,8 @@ div[id] {
 /* Mobile menu (pure HTML details/summary, no JS required) */
 .v-mobile-menu {
   display: none;
+  grid-column: 3;
+  justify-self: end;
   position: relative;
   flex-shrink: 0;
 }

@@ -1,6 +1,6 @@
 # Experiments Day 4: Amharic Experimental Baseline
 
-Status: Day 4 complete (experimental track). The English test set was not loaded, inspected, or evaluated. No English models or selection were changed. No Amharic/English metrics are mixed. No commit or push.
+Status: Day 4 complete (experimental track). The English test set was not loaded, inspected, or evaluated. No English models or selection were changed. No Amharic/English metrics are mixed.
 
 All code is in `src/verity/amharic/` and `scripts/*amharic*.py`. Machine-readable outputs are in `reports/day4/`. The consolidated summary is in `docs/final_report.md`.
 

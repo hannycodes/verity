@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open **http://127.0.0.1:8501** in your browser. The app uses a light paper theme by default. Use the **Dark** button in the header to switch themes.
+Open **http://127.0.0.1:8501** in your browser. The app uses a light paper theme by default. Use the moon button in the header to switch to the dark theme, and the sun button to switch back.
 
 ### Fresh Clone Model Rebuild
 

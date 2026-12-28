@@ -147,7 +147,7 @@ tests/test_day6.py      # AppTest interface tests, history tests, presentation t
 ```
 
 Interface flow:
-1. Single-row responsive header places the Verity logo/wordmark on the left, anchor navigation links (`Home`, `How It Works`, `About`, `Privacy`) in the middle, and a `Dark` / `Light` theme button on the right (collapsible `<details>` menu on mobile `<= 720px`). The light theme is the default; the theme choice lasts for the browser session only.
+1. Single-row responsive header places the Verity logo/wordmark on the left, anchor navigation links (`Home`, `How It Works`, `About`, `Privacy`) centered in the middle, and a moon / sun theme icon button on the right (collapsible `<details>` menu on mobile `<= 720px`). The light theme is the default; the theme choice lasts for the browser session only.
 2. Hero (`#home`) and detection workspace sit at the top of the page. Language (`auto`, `en`, `am`) and model view (English three-class or binary; Amharic fixed experimental binary) adjust dynamically.
 3. The UI validates the text box immediately (empty, hidden-only, control characters, malformed Unicode, 10,000-character limit) and disables Analyze until ready. The engine remains the final validator.
 4. On Analyze, the UI calls `VerityEngine.predict()`. Engine errors are caught and shown as plain messages without crashing. Predictions are never hardcoded.
