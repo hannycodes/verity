@@ -1,0 +1,150 @@
+{
+  "generated_on": "2026-12-28",
+  "model": "CountVectorizer (bag of words, single words) + MultinomialNB (Naive Bayes)",
+  "training_split": "train only",
+  "test_split_used": false,
+  "english": {
+    "dataset": "Scam Shield 2.0.0 (CC BY 4.0)",
+    "cleaning": {
+      "train": {
+        "before": 44130,
+        "removed_normal_conversation": 1757,
+        "after": 42373,
+        "labels_after": {
+          "scam": 21540,
+          "safe": 16586,
+          "spam": 4247
+        }
+      },
+      "val": {
+        "before": 2126,
+        "removed_normal_conversation": 28,
+        "after": 2098,
+        "labels_after": {
+          "scam": 1147,
+          "safe": 710,
+          "spam": 241
+        }
+      }
+    },
+    "clean_file": "data\\processed\\scam_shield_sms\\english_clean.csv",
+    "training_rows": 42373,
+    "validation_rows": 2098,
+    "validation": {
+      "n": 2098,
+      "accuracy": 0.8775,
+      "per_class": [
+        {
+          "label": "safe",
+          "precision": 0.88,
+          "recall": 0.82,
+          "f1": 0.849,
+          "support": 710
+        },
+        {
+          "label": "spam",
+          "precision": 0.713,
+          "recall": 0.826,
+          "f1": 0.765,
+          "support": 241
+        },
+        {
+          "label": "scam",
+          "precision": 0.915,
+          "recall": 0.924,
+          "f1": 0.92,
+          "support": 1147
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "safe",
+          "spam",
+          "scam"
+        ],
+        "matrix": [
+          [
+            582,
+            59,
+            69
+          ],
+          [
+            13,
+            199,
+            29
+          ],
+          [
+            66,
+            21,
+            1060
+          ]
+        ]
+      }
+    },
+    "model_file": "models\\final\\english_naive_bayes.joblib"
+  },
+  "amharic": {
+    "dataset": "Amharic Phishing Dataset for Ethiopian Fintech Context (CC BY 4.0, Zenodo 10.5281/zenodo.15300349)",
+    "cleaning": {
+      "train": {
+        "before": 1069,
+        "removed_normal_conversation": 501,
+        "after": 568,
+        "labels_after": {
+          "spam": 530,
+          "ham": 38
+        }
+      },
+      "val": {
+        "before": 233,
+        "removed_normal_conversation": 115,
+        "after": 118,
+        "labels_after": {
+          "spam": 116,
+          "ham": 2
+        }
+      }
+    },
+    "clean_file": "data\\processed\\amharic_zenodo\\amharic_clean_train_val.csv",
+    "training_rows": 568,
+    "validation_rows": 118,
+    "validation": {
+      "n": 118,
+      "accuracy": 1.0,
+      "per_class": [
+        {
+          "label": "ham",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        {
+          "label": "spam",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 116
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            116
+          ]
+        ]
+      }
+    },
+    "model_file": "models\\amharic\\amharic_naive_bayes.joblib",
+    "warning": "Experimental only. Small dataset, heavy templating, mixed spam label. Always show a review warning."
+  }
+}

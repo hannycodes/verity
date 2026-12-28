@@ -1,4 +1,4 @@
-"""Tests for Day 3: rules, linear explanations, experiment configs, and split guards."""
+"""Tests for rules, small-talk cleaning, and split guards."""
 
 import sys
 import unittest
@@ -7,16 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sklearn.pipeline import Pipeline  # noqa: E402
-from sklearn.svm import LinearSVC  # noqa: E402
-
-from verity.explanation.linear import explain_prediction, top_model_features  # noqa: E402
+from verity.data.loading import DEVELOPMENT_SPLITS  # noqa: E402
 from verity.explanation.rules import detect_indicators, indicator_categories  # noqa: E402
-from verity.experiments.feature_configs import FEATURE_CONFIGS  # noqa: E402
-from verity.models.baseline import (  # noqa: E402
-    make_classifier,
-    make_vectorizer,
-    to_binary_labels,
+from verity.preprocessing.smalltalk import (  # noqa: E402
+    is_harmless_small_talk,
+    is_normal_conversation,
+    is_small_talk,
 )
 
 
@@ -39,80 +35,37 @@ class TestRules(unittest.TestCase):
             detect_indicators("hello", "am")
 
 
-class TestLinearExplanation(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        texts = [
-            "win a free prize now click <url>",
-            "urgent your bank account is blocked verify password",
-            "claim your lottery winnings today at <url>",
-            "hi mum see you at dinner tonight",
-            "meeting moved to tomorrow morning",
-            "can you send me the report before lunch",
-        ]
-        labels = ["scam", "scam", "scam", "safe", "safe", "safe"]
+class TestSmallTalk(unittest.TestCase):
+    def test_greetings_are_small_talk(self):
+        for text in ("How are you?", "Hello madam how are you ?", "Good morning, hope you are well.", "Thanks!"):
+            self.assertTrue(is_small_talk(text), text)
 
-        vec = make_vectorizer(word_ngram=(1, 1), char_ngram=None, word_max_features=200, min_df=1)
-        clf = LinearSVC(C=1.0).fit(vec.fit_transform(texts), labels)
-        cls.pipe3 = Pipeline([("features", vec), ("clf", clf)])
+    def test_offers_are_not_harmless_small_talk(self):
+        self.assertTrue(is_small_talk("Good morning, you won a free prize"))
+        self.assertFalse(is_harmless_small_talk("Good morning, you won a free prize"))
+        self.assertFalse(is_harmless_small_talk("How are you? Click http://x.com to claim your prize"))
+        self.assertFalse(is_small_talk("Your OTP code is 4821. Do not share it with anyone."))
 
-        vec_b = make_vectorizer(word_ngram=(1, 1), char_ngram=None, word_max_features=200, min_df=1)
-        clf_b = LinearSVC(C=1.0).fit(vec_b.fit_transform(texts), to_binary_labels(labels))
-        cls.pipeb = Pipeline([("features", vec_b), ("clf", clf_b)])
-
-    def test_multiclass_explanation_is_exact(self):
-        res = explain_prediction(self.pipe3, "win a free prize click <url>")
-        self.assertTrue(res["score_matches_signed_sum"])
-        self.assertIn(res["predicted_label"], ("safe", "scam"))
-        self.assertTrue(all(i["contribution"] > 0 for i in res["top_positive"]))
-        self.assertTrue(all(i["contribution"] < 0 for i in res["top_negative"]))
-        self.assertIn("win", [i["feature"] for i in res["top_word_positive"]])
-
-    def test_binary_explanation_is_exact(self):
-        res = explain_prediction(self.pipeb, "win a free prize click <url>")
-        self.assertTrue(res["score_matches_signed_sum"])
-        self.assertIn(res["predicted_label"], ("not_scam", "scam"))
-        self.assertEqual(set(res["scores"].keys()), {"not_scam", "scam"})
-
-    def test_top_features_returns_words(self):
-        top = top_model_features(self.pipe3, "scam", top_k=5)
-        self.assertEqual(len(top["positive_word_features"]), 5)
-        self.assertNotIn("char", " ".join(i["feature"] for i in top["positive_word_features"]))
-
-    def test_class_weight_parameter_is_passed(self):
-        clf = make_classifier("linear_svc", 1.0, class_weight="balanced")
-        self.assertEqual(clf.get_params()["class_weight"], "balanced")
+    def test_only_safe_rows_are_removed_as_normal_conversation(self):
+        self.assertTrue(is_normal_conversation("safe", "chat_friend", "hey how are you"))
+        self.assertTrue(is_normal_conversation("safe", "friends", "see you soon"))
+        self.assertTrue(is_normal_conversation("safe", "personal", "How are you today?"))
+        self.assertFalse(is_normal_conversation("safe", "otp_code", "Your code is 1234"))
+        self.assertFalse(is_normal_conversation("scam", "personal", "How are you? You won a prize"))
+        self.assertFalse(is_normal_conversation("safe", "bank_alert", "Your account balance is 500"))
 
 
-class TestExperimentsAndTestFreeze(unittest.TestCase):
-    def test_feature_configs_are_unique(self):
-        ids = [c["id"] for c in FEATURE_CONFIGS]
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertGreaterEqual(len(ids), 5)
-
-    def test_baseline_config_matches_defaults(self):
-        cfg = FEATURE_CONFIGS[0]["vectorizer"]
-        default = dict(word_ngram=(1, 2), char_ngram=(3, 5), word_max_features=30_000, char_max_features=150_000, min_df=2)
-        self.assertEqual(cfg, default)
-
+class TestSplitAndScriptGuards(unittest.TestCase):
     def test_development_loader_has_no_test_split(self):
-        from verity.data.loading import DEVELOPMENT_SPLITS
-
         self.assertEqual(set(DEVELOPMENT_SPLITS), {"train", "val"})
 
-    def test_day3_scripts_do_not_load_test_split(self):
-        scripts = [
-            "run_feature_experiments.py",
-            "run_origin_experiment.py",
-            "analyze_validation_errors.py",
-            "select_and_save_final.py",
-            "explain_examples.py",
-        ]
-        for name in scripts:
-            source = (ROOT / "scripts" / name).read_text(encoding="utf-8")
-            self.assertNotIn("load_all_splits", source, name)
-            self.assertNotIn('load_split("test"', source, name)
-            self.assertNotIn("load_split('test'", source, name)
+    def test_training_script_never_loads_test_split(self):
+        source = (ROOT / "scripts" / "train_simple_models.py").read_text(encoding="utf-8")
+        self.assertNotIn("load_all_splits", source)
+        self.assertNotIn('load_split("test"', source)
+        self.assertNotIn("load_split('test'", source)
+        self.assertNotIn('f"{split}.csv" for split in ("train", "val", "test")', source)
+        self.assertIn('for split in ("train", "val")', source)
 
 
 if __name__ == "__main__":

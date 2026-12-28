@@ -12,8 +12,7 @@ from verity.inference.language import LANGUAGE_NAMES  # noqa: F401  (re-export c
 
 CLASS_DISPLAY: dict[str, dict[str, str]] = {
     "three_class": {"safe": "Safe", "spam": "Spam", "scam": "Scam"},
-    "binary": {"not_scam": "Not scam", "scam": "Scam"},
-    "experimental_binary": {"ham": "Ham (not spam)", "spam": "Spam"},
+    "experimental_binary": {"ham": "Not spam", "spam": "Spam"},
 }
 
 ENGLISH_LIMITATIONS = [
@@ -27,8 +26,9 @@ ENGLISH_LIMITATIONS = [
 AMHARIC_LIMITATIONS = [
     "Experimental Amharic model only. Results are not validated for real-world Amharic scam detection.",
     "Trained on the small Zenodo Amharic dataset (1,533 unique messages after deduplication), with unknown collection method.",
-    "The dataset has template duplication, strong length and link shortcuts, and label-scope mixing: spam includes promotions, announcements and warnings; ham includes real service messages.",
-    "Binary ham/spam output only. It has no separate scam class and is not comparable to the English three-class model.",
+    "The dataset has template duplication, strong length and link shortcuts, and label-scope mixing: spam includes promotions, announcements and warnings; not-spam includes real service messages.",
+    "The Amharic model has two labels only (Not spam / Spam). It has no separate scam label and is not comparable to the English three-label model.",
+    "The dataset calls normal messages 'ham'. The app shows this label as 'Not spam'.",
     "Do not mix these results or metrics with the English models.",
     "This is not proof of spam or fraud and must not be used as the only reason to take action.",
 ]
@@ -41,7 +41,7 @@ def assess_risk(language: str, mode: str, label: str, indicator_categories: set[
 
     if language == "am":
         action_phrase = (
-            "flagged this message as spam" if label == "spam" else "labelled this message ham (not spam)"
+            "flagged this message as spam" if label == "spam" else "labelled this message not spam"
         )
         return {
             "category": "needs_review",
@@ -62,11 +62,8 @@ def assess_risk(language: str, mode: str, label: str, indicator_categories: set[
             category, display_risk = "medium", "Medium concern - unwanted or promotional"
         else:
             category, display_risk = "low", "Low concern - no strong scam signal"
-    else:  # English binary
-        if label == "scam":
-            category, display_risk = "high", "High concern - possible scam"
-        else:
-            category, display_risk = "low", "Low concern - no strong scam signal"
+    else:
+        category, display_risk = "low", "Low concern - no strong scam signal"
 
     # Ambiguous case: model says low risk, but rule checks found several categories.
     if category == "low" and len(categories) >= 2:
@@ -164,7 +161,8 @@ def warnings_for(language: str, risk: dict) -> list[str]:
         return [
             "Experimental Amharic model: results are not validated for real-world Amharic scam detection.",
             "Do not mix this result or its metrics with English.",
-            "The spam label mixes scams, promotions, announcements and warnings; the ham label includes real service messages.",
+            "The spam label mixes scams, promotions, announcements and warnings; the not-spam label includes real service messages.",
+            "The dataset calls normal messages 'ham'. The app shows that label as 'Not spam'.",
             "Rule-based indicators are not available for Amharic in this version.",
         ]
     warnings: list[str] = []

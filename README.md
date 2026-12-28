@@ -1,150 +1,181 @@
-# Verity — Multilingual Online Scam Detection
+# Verity — Message Scam Check
 
-Verity is a local message-screening application built as a university software engineering project. It examines SMS, email, and chat messages using saved TF-IDF + Linear SVM models, separates model word evidence from deterministic rule checks, and presents plain-language explanations without uploading or automatically storing submitted messages.
+Verity is a local web app for checking SMS, email, and chat messages. It is a
+university software engineering project. It gives a simple label, shows the
+words that affected the result, and checks common warning signs with simple
+rules. Messages stay on the device and are not stored by default.
 
-**Status:** Complete local application. English three-class and binary models are the primary models (official English test set remains frozen after the Day 2 baseline evaluation). Amharic binary (`ham` / `spam`) support is **experimental only**, always shows an experimental warning, and recommends human review. **Afaan Oromo** was removed from scope on 2026-12-26 (`configs/languages.yaml`). No transformer was trained.
+## Two languages, one simple model each
 
-## Language Scope
-
-| Language | Role | Modes | Saved Model | Status |
-|---|---|---|---|---|
-| English (`en`) | Primary | `three_class` (`safe`, `spam`, `scam`), `binary` (`scam`, `not_scam`) | `models/final/final_3class.joblib`, `models/final/final_binary.joblib` | Selected on validation (n=2,126). Official test split remains frozen. |
-| Amharic (`am`) | Experimental | `experimental_binary` (`ham`, `spam`) | `models/amharic/final_amharic.joblib` | Dataset-internal feasibility model only. Not production-ready. Always flags `needs_review`. |
-
-## Key Results Summary
-
-### English (Scam Shield 2.0.0, CC BY 4.0)
-
-**Day 2 historical test results** (official test split, n=2,126 real messages; trained on all 44,130 rows):
-
-| Task | Model | Accuracy | Macro F1 | Scam P | Scam R | Scam F1 |
-|---|---|---|---|---|---|---|
-| Three-class | `LinearSVC(C=1.0)` | 0.9407 | 0.9211 | 0.9481 | 0.9564 | 0.9522 |
-| Binary | `LinearSVC(C=0.25)` | 0.9421 | 0.9418 | 0.9491 | 0.9433 | 0.9462 |
-
-**Day 3 final selected models** (validation only, n=2,126 real messages; trained on 17,003 real-only rows; official test split **not** re-evaluated):
-
-| Model | Config | Val Accuracy | Val Macro F1 | Scam P | Scam R | Scam F1 |
-|---|---|---|---|---|---|---|
-| Three-class (primary) | `LinearSVC(C=1.0, class_weight="balanced")` | 0.9506 | 0.9365 | 0.9529 | 0.9695 | 0.9611 |
-| Binary (simplified) | `LinearSVC(C=0.25)` | 0.9581 | 0.9578 | 0.9576 | 0.9651 | 0.9614 |
-
-### Amharic Experimental (Zenodo DOI `10.5281/zenodo.15300349`, CC BY 4.0)
-
-Dataset-internal only (1,533 deduplicated messages: 1,069 train / 233 val / 231 test). **Not** evidence of real-world Amharic scam detection.
-
-| System | Val Macro F1 | Test Macro F1 |
+| Language | Labels | Status |
 |---|---|---|
-| Majority (`ham`) | 0.3343 | 0.3362 |
-| Length rule (`>= 66` chars) | 0.9270 | 0.9047 |
-| URL presence rule | 0.7288 | 0.6824 |
-| `LinearSVC(C=1.0)`, unweighted | 0.9871 | 0.9610 |
+| English | Safe, Spam, Scam | Main model |
+| Amharic | Not spam, Spam | Experimental, always asks for human review |
 
-Full methodology, diagrams, error analyses, and limitations are consolidated in [`docs/final_report.md`](docs/final_report.md).
+**What the labels mean**
 
-## Running Locally
+- **Safe** — a normal or legitimate message (receipt, OTP code, bank alert, work or personal mail).
+- **Spam** — an unwanted promotion or advertisement. Not always fraud.
+- **Scam** — a message that tries to trick you for money, passwords, or personal details.
+- **Ham** — the Amharic dataset's word for a normal message. The app shows it as **Not spam**.
+
+There is no separate binary English model. Each language has one model.
+
+## Model
+
+Both models use **Naive Bayes on word counts** (bag of words):
+
+1. Count the words in the message.
+2. Compare those counts with the words seen for each label in training.
+3. Pick the most likely label.
+
+There is no TF-IDF and no support vector machine. The app never shows
+confidence percentages or probabilities. Word scores are shown only as simple
+evidence, not as probabilities.
+
+### Validation results
+
+| Language | Training rows | Validation rows | Validation accuracy |
+|---|---:|---:|---:|
+| English | 42,373 | 2,098 | 87.8% |
+| Amharic (experimental) | 568 | 118 | 100.0%* |
+
+English scam recall on validation is 92.4% (the model caught 1,060 of 1,147 scam
+messages). *Amharic validation has only 2 ham messages after cleanup, so its
+accuracy is not meaningful. Full details are in
+[`reports/model_report.md`](reports/model_report.md).
+
+## Data
+
+| Dataset | Source | License | Local path |
+|---|---|---|---|
+| Scam Shield 2.0.0 | Hugging Face `rasheq/scam-shield-sms` | CC BY 4.0 | `data/raw/scam_shield_sms/` |
+| Amharic Phishing Dataset | Zenodo DOI `10.5281/zenodo.15300349` | CC BY 4.0 | `data/raw/amharic_zenodo/` and `data/processed/amharic_zenodo/` |
+
+Raw and processed data files are git-ignored.
+
+### Normal conversation removed (English and Amharic)
+
+Rows that are ordinary chat or short greetings (for example "how are you")
+were removed from training and validation in both languages.
+
+English (Safe rows):
+
+| Split | Before | Removed | After |
+|---|---:|---:|---:|
+| Train | 44,130 | 1,757 | 42,373 |
+| Validation | 2,126 | 28 | 2,098 |
+
+Service messages and work/personal mail stay as Safe examples. The clean copy is
+at `data/processed/scam_shield_sms/english_clean.csv`.
+
+Amharic (ham rows):
+
+| Split | Before | Removed (personal chat) | After |
+|---|---:|---:|---:|
+| Train | 1,069 | 501 | 568 |
+| Validation | 233 | 115 | 118 |
+
+Most ham messages in the Amharic dataset are personal chat (greetings, lunch
+plans, family talk). Only service notices stay as Not spam (bank alerts,
+deliveries, orders, reminders). The clean copy is at
+`data/processed/amharic_zenodo/amharic_clean_train_val.csv`. The test split is
+never loaded, changed, or scored by the training script.
+
+A small readable small-talk rule marks clear English greetings as Safe and clear
+Amharic greetings as Not spam at run time. Messages that mention offers, links,
+money, codes, or accounts are never caught by this rule.
+
+## Run the app
 
 Requires **Python 3.12**.
 
 ```bash
-# Install dependencies
 python -m pip install -r requirements.txt
-
-# Launch the Streamlit app (binds 127.0.0.1:8501)
 python -m streamlit run app.py
 ```
 
-Open **http://127.0.0.1:8501** in your browser. The app uses a light paper theme by default. Use the moon button in the header to switch to the dark theme, and the sun button to switch back.
+Open **http://127.0.0.1:8501**. The app runs locally only.
 
-### Fresh Clone Model Rebuild
-
-Model artifacts (`models/`) and raw/processed datasets (`data/raw/`, `data/processed/`) are git-ignored:
+## Rebuild the models from a fresh clone
 
 ```bash
 python scripts/download_datasets.py
-python scripts/select_and_save_final.py
 python scripts/download_amharic.py
 python scripts/run_amharic_dataset.py
-python scripts/save_amharic_inference_model.py
+python scripts/train_simple_models.py
 ```
 
-### Tests
+This writes the two model files to `models/final/english_naive_bayes.joblib`
+and `models/amharic/amharic_naive_bayes.joblib`, and writes
+`reports/model_report.md` and `reports/model_report.json`.
 
-Run tests without touching the frozen English or Amharic test splits:
+## Tests
 
 ```bash
-python -m unittest tests.test_preprocessing tests.test_day3 tests.test_day5 tests.test_day6 -v
+python -m unittest tests.test_preprocessing tests.test_data_and_metrics tests.test_day3 tests.test_day4 tests.test_day5 tests.test_day6 -v
 ```
 
-### Python Engine Usage
+## Python usage
 
 ```python
 from verity.inference import VerityEngine
 
 engine = VerityEngine()
 result = engine.predict(
-    "Dear customer, your bank account has been blocked. Verify at http://example.com",
+    "Congratulations! You won a prize. Click http://example.com to claim it.",
     language="en",
 )
 print(result["classification"]["display"], result["risk"]["category"])
 ```
 
-## Privacy and Limitations
+## Privacy and limits
 
-- Submitted messages are processed locally and are **not stored automatically**.
-- No external message-processing API, external font, script, or analytics service is used. Streamlit usage stats are disabled in `.streamlit/config.toml`.
-- Optional metadata-only SQLite history (`data/ui_history/verity_history.sqlite3`, git-ignored) is **off by default** and never stores message text or evidence words.
-- Predictions are **not proof of fraud** and are **never shown as probabilities or confidence percentages**.
-- Models can misclassify legitimate service messages with links and miss scams with few typical keywords.
-- Amharic support is experimental only (`needs_review` always) and has no rule-based indicators.
+- Messages are processed locally and are **not stored automatically**.
+- Optional metadata-only history is off by default and never stores message text.
+- A label is a warning sign, not proof of fraud. A Safe label is not a guarantee.
+- Genuine service messages with links can be marked as spam or scam.
+- Scams with few common words can be missed.
+- Amharic is experimental. Its dataset is small, has repeated templates, and
+  mixes scams, promotions, and warnings in the Spam label.
 
-## Repository Structure
+## Repository structure
 
 ```text
 verity/
-  app.py                     # Single-page Streamlit frontend
-  .streamlit/config.toml     # Light theme, loopback binding, telemetry off
-  configs/languages.yaml     # Canonical language scope registry
+  app.py                       # Streamlit single-page app
+  configs/languages.yaml       # English and Amharic scope
   docs/
-    final_report.md          # Consolidated technical documentation + Mermaid diagrams
-    architecture.md          # Engine and UI module architecture
-    inference_contract.md    # VerityEngine v1 input/output contract
-    dataset_registry.md      # Sources, licenses, SHA-256 hashes, verified counts
-    preprocessing_decisions.md
-    amharic_strategy.md      # Amharic audit, caveats, responsible collection plan
-    experiments_day3.md      # Full English validation experiment tables
-    experiments_day4.md      # Full Amharic experimental tables and diagnostics
+    final_report.md            # Short technical report
+    dataset_registry.md        # Sources, licenses, hashes, counts
+    amharic_strategy.md        # Amharic limits and data-collection checklist
   data/
-    raw/                     # Downloaded source files (git-ignored)
-    processed/               # Cleaned files (git-ignored)
-    splits/                  # Split manifests and group-stratified split table
-    ui_history/              # Opt-in metadata-only SQLite DB (git-ignored)
-  models/                    # Saved joblib pipelines (git-ignored)
-  notebooks/
-    01_eda_english.ipynb     # Reproducible English EDA notebook
+    raw/                       # Downloaded source files (git-ignored)
+    processed/                 # Cleaned data and English clean copy (git-ignored)
+    splits/                    # Amharic split table
+  models/                      # Saved joblib models (git-ignored)
+  notebooks/01_eda_english.ipynb
   reports/
-    eda_summary.md           # Generated EDA summary
-    baseline_report.md       # Generated Day 2 baseline report
-    eda/, baseline/, day3/, day4/  # Metrics JSON, CSVs, figures, error logs
-  scripts/                   # Download, audit, train, export, and report CLI scripts
-  src/verity/                # Library package (inference, preprocessing, explanation, ui, ...)
-  tests/                     # Unit and AppTest integration tests
+    model_report.md            # Model, cleaning, and validation results
+    eda_summary.md             # Dataset exploration summary
+  scripts/
+    download_datasets.py       # English download + hash check
+    download_amharic.py        # Amharic download + hash check
+    run_amharic_dataset.py     # Amharic cleaning, grouping, split
+    train_simple_models.py     # Clean English data + train both Naive Bayes models
+    run_notebook.py            # Run the EDA notebook
+  src/verity/                  # App logic, inference engine, UI, data helpers
+  tests/                       # Unit and app tests
 ```
 
-## Documentation Index
+## Docs
 
-- [`docs/final_report.md`](docs/final_report.md) — Complete system documentation, results, limitations, and Mermaid diagrams (recommended starting point for project defense/review).
-- [`docs/architecture.md`](docs/architecture.md) — Inference engine and Streamlit frontend structure.
-- [`docs/inference_contract.md`](docs/inference_contract.md) — `VerityEngine.predict()` contract and error classes.
-- [`docs/dataset_registry.md`](docs/dataset_registry.md) — Sources, licenses, SHA-256 checksums, verified counts, and caveats.
-- [`docs/preprocessing_decisions.md`](docs/preprocessing_decisions.md) — Logged preprocessing, splitting, and feature decisions.
-- [`docs/amharic_strategy.md`](docs/amharic_strategy.md) — Amharic investigation and responsible data-collection plan.
-- [`docs/experiments_day3.md`](docs/experiments_day3.md) — Complete English Day 3 validation tables.
-- [`docs/experiments_day4.md`](docs/experiments_day4.md) — Complete Amharic Day 4 experimental tables.
-- [`reports/eda_summary.md`](reports/eda_summary.md) — Generated EDA summary from the notebook.
-- [`reports/baseline_report.md`](reports/baseline_report.md) — Generated Day 2 baseline report.
+- [`docs/final_report.md`](docs/final_report.md) — short technical report and module map.
+- [`docs/dataset_registry.md`](docs/dataset_registry.md) — data sources, hashes, and known issues.
+- [`docs/amharic_strategy.md`](docs/amharic_strategy.md) — Amharic audit and a checklist for collecting real messages.
+- [`reports/model_report.md`](reports/model_report.md) — what the model is, data cleanup, and validation scores.
 
-## Data Credits
+## Data credits
 
-- **Scam Shield 2.0.0** (`rasheq/scam-shield-sms`, CC BY 4.0) built from IMC 2025, Mishra & Soni, NCSU, Nazario, and Enron-Spam.
-- **Amharic Phishing Dataset for Ethiopian Fintech Context** by Murad Tadesse (Zenodo DOI `10.5281/zenodo.15300349`, CC BY 4.0). Raw and cleaned copies are not redistributed in Git.
+- **Scam Shield 2.0.0** (`rasheq/scam-shield-sms`, CC BY 4.0), built from IMC 2025, Mishra & Soni, NCSU, Nazario, and Enron-Spam.
+- **Amharic Phishing Dataset for Ethiopian Fintech Context** by Murad Tadesse (Zenodo DOI `10.5281/zenodo.15300349`, CC BY 4.0).

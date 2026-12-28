@@ -70,8 +70,6 @@ def init_state() -> None:
         "last_result": None,
         "last_analysis": None,
         "language_choice": "auto",
-        "mode_choice_auto": "primary",
-        "mode_choice_en": "primary",
         "message_text": "",
         "editor_version": 0,
         "history_enabled": False,
@@ -100,8 +98,6 @@ def load_example_callback() -> None:
         return
     st.session_state["message_text"] = example["text"]
     st.session_state["language_choice"] = example["language"]
-    if example["language"] == "en":
-        st.session_state["mode_choice_en"] = "primary"
     st.session_state["last_result"] = None
     st.session_state["last_analysis"] = None
     _remount_editor()
@@ -223,54 +219,26 @@ def render_workspace(engine: VerityEngine) -> None:
             unsafe_allow_html=True,
         )
 
-        select_cols = st.columns(2, gap="medium")
-        with select_cols[0]:
-            language = st.selectbox(
-                "Language",
-                ["auto", "en", "am"],
-                key="language_choice",
-                format_func=lambda code: P.LANGUAGE_LABELS.get(code, code),
+        language = st.selectbox(
+            "Language",
+            ["auto", "en", "am"],
+            key="language_choice",
+            format_func=lambda code: P.LANGUAGE_LABELS.get(code, code),
+        )
+        if language == "auto":
+            st.caption(
+                "Auto-detect checks for Ethiopic characters. Choose English or Amharic explicitly when you know the language."
             )
-
+        elif language == "en":
+            st.caption("English labels: Safe (normal), Spam (unwanted promotion), Scam (tries to trick you).")
         if language == "am":
-            with select_cols[1]:
-                st.markdown(
-                    '<div class="v-mode-static">Experimental binary (ham / spam)</div>',
-                    unsafe_allow_html=True,
-                )
-            mode = "primary"
             st.markdown(
                 '<div class="v-am-notice">'
                 "Amharic support is experimental and not validated for real-world scam detection. "
-                "Three-class classification and rule-based indicators are not available for Amharic."
+                "It gives two labels only: Not spam or Spam. Rule-based indicators are not available for Amharic."
                 "</div>",
                 unsafe_allow_html=True,
             )
-        else:
-            mode_key = f"mode_choice_{language}"
-            if mode_key not in st.session_state:
-                st.session_state[mode_key] = "primary"
-            mode_labels = {
-                "auto": {
-                    "primary": "Primary — English 3-class / Amharic binary",
-                    "binary": "Binary — English simplified / Amharic binary",
-                },
-                "en": {
-                    "primary": "Three-class — safe / spam / scam",
-                    "binary": "Binary — scam / not scam",
-                },
-            }[language]
-            with select_cols[1]:
-                mode = st.selectbox(
-                    "Model view",
-                    ["primary", "binary"],
-                    key=mode_key,
-                    format_func=lambda value: mode_labels[value],
-                )
-            if language == "auto":
-                st.caption(
-                    "Auto-detect checks for Ethiopic characters. Choose English or Amharic explicitly when you know the language."
-                )
 
         btn_cols = st.columns([3.2, 1], gap="small")
         with btn_cols[0]:
@@ -317,7 +285,7 @@ def render_workspace(engine: VerityEngine) -> None:
         if analyze_clicked and state == "ready":
             with st.spinner("Analyzing message locally…"):
                 try:
-                    result = engine.predict(current_text, language=language, mode=mode)
+                    result = engine.predict(current_text, language=language)
                 except (ModelNotFoundError, ModelLoadError) as exc:
                     st.session_state["last_result"] = None
                     st.session_state["last_analysis"] = None
@@ -349,7 +317,6 @@ def render_workspace(engine: VerityEngine) -> None:
                     st.session_state["last_analysis"] = {
                         "submitted_text": current_text,
                         "requested_language": language,
-                        "requested_mode": mode,
                         "analyzed_at": analyzed_at,
                     }
                     if st.session_state.get("history_enabled"):

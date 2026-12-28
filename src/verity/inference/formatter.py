@@ -3,7 +3,7 @@
 The output is a plain JSON-serializable dictionary. It contains class labels,
 readable evidence, rule-based indicators, risk category, recommended action,
 warnings, and limitations. It never contains probabilities or confidence
-percentages, and it does not expose raw Linear SVM decision scores.
+percentages, and it does not expose raw model scores.
 """
 
 from __future__ import annotations
@@ -30,8 +30,15 @@ def _english_summary(
     evidence: dict,
     indicators: list[dict],
     risk: dict,
+    small_talk: bool,
 ) -> str:
     display = CLASS_DISPLAY[mode][label]
+    if small_talk:
+        return (
+            "This message looks like a normal greeting or short personal chat. "
+            "The small-talk check marked it Safe, so the model was not needed. "
+            "No rule-based warning indicators were found."
+        )
     parts = [f"The {spec_display_name} classified this message as {display}."]
     toward = evidence["toward_prediction"]
     against = evidence["against_prediction"]
@@ -54,9 +61,15 @@ def _english_summary(
     return " ".join(parts)
 
 
-def _amharic_summary(*, label: str, evidence: dict) -> str:
+def _amharic_summary(*, label: str, evidence: dict, small_talk: bool = False) -> str:
     display = CLASS_DISPLAY["experimental_binary"][label]
-    parts = [f"The experimental Amharic binary model classified this message as {display} (ham/spam label)."]
+    if small_talk:
+        return (
+            "This message looks like a normal Amharic greeting or short personal chat. "
+            "The small-talk check marked it Not spam, so the model was not needed. "
+            "Amharic results are experimental and are not validated for real-world Amharic scam detection."
+        )
+    parts = [f"The experimental Amharic model classified this message as {display}."]
     toward = evidence["toward_prediction"]
     against = evidence["against_prediction"]
     if toward:
@@ -81,13 +94,14 @@ def build_result(
     evidence: dict,
     indicators: list[dict],
     indicators_note: str,
+    small_talk: bool = False,
 ) -> dict:
     """Build the final user-facing, JSON-serializable result dictionary."""
     categories = {item["category"] for item in indicators}
     risk = assess_risk(language, mode, label, categories)
     action = recommended_action(language, risk["category"], label, mode)
     if language == "am":
-        summary = _amharic_summary(label=label, evidence=evidence)
+        summary = _amharic_summary(label=label, evidence=evidence, small_talk=small_talk)
     else:
         summary = _english_summary(
             mode=mode,
@@ -96,6 +110,7 @@ def build_result(
             evidence=evidence,
             indicators=indicators,
             risk=risk,
+            small_talk=small_talk,
         )
     return {
         "language": language,
@@ -119,6 +134,7 @@ def build_result(
             "model_evidence": evidence,
             "indicators": indicators,
             "indicators_note": indicators_note,
+            "small_talk": bool(small_talk),
         },
         "recommended_action": action,
         "warnings": warnings_for(language, risk),

@@ -232,7 +232,6 @@ class TestEnglishIsolationGuards(unittest.TestCase):
         files += [
             ROOT / "scripts" / "download_amharic.py",
             ROOT / "scripts" / "run_amharic_dataset.py",
-            ROOT / "scripts" / "run_amharic_baselines.py",
         ]
         banned = ("load_split", "load_all_splits", "load_development_splits", "scam_shield")
         for path in files:

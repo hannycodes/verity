@@ -4,10 +4,11 @@ Flow for every prediction:
   1. Validate input (type, Unicode, empty, length limit).
   2. Select the language ('en', 'am', or auto script heuristic).
   3. Normalize text with the shared function for that language.
-  4. Route to the correct saved model (English primary/binary or Amharic experimental).
-  5. Predict the class label using the normalized text only.
-  6. Build word-level model evidence (Day 3 linear explainer).
-  7. Collect rule-based indicators (separate from model evidence).
+  4. Collect simple English rule indicators.
+  5. For clear English small talk, mark the message Safe without the model.
+     For clear Amharic small talk, mark it Not spam without the model.
+  6. Otherwise route to the saved Naive Bayes model for the language.
+  7. Build word-level evidence for the model prediction.
   8. Format the result with risk category, action, warnings, and limitations.
 
 The engine never fits models, never changes splits, and never loads test data.
@@ -18,13 +19,23 @@ from __future__ import annotations
 from pathlib import Path
 
 from verity.inference.errors import InvalidInputError  # noqa: F401  (re-exported convenience)
-from verity.inference.explain import build_model_evidence
+from verity.inference.explain import EVIDENCE_NOTE, build_model_evidence
 from verity.inference.formatter import build_result
 from verity.inference.indicators import collect_indicators
 from verity.inference.language import resolve_language, resolve_route
 from verity.inference.models import ModelSpec, ModelStore
 from verity.inference.predictor import predict_label
 from verity.inference.preprocessing import normalize_message, validate_raw_input
+from verity.preprocessing.smalltalk import (
+    is_harmless_amharic_small_talk,
+    is_harmless_small_talk,
+)
+
+SMALL_TALK_NOTE = (
+    "This message looks like a normal greeting or short personal chat. "
+    "The small-talk check marked it Safe, so the model was not needed. "
+    "These are simple rules, not probabilities, and they do not prove fraud."
+)
 
 
 class VerityEngine:
@@ -41,21 +52,36 @@ class VerityEngine:
         """Analyze one message and return a JSON-serializable result dictionary.
 
         language: 'auto' (script heuristic), 'en', or 'am'.
-        mode: 'primary' (English three-class; Amharic experimental binary),
-              'three_class' (English only), or 'binary' (English binary;
-              Amharic experimental binary).
+        mode: 'primary' only. One saved model is used for each language.
         """
         raw = validate_raw_input(text)
         selected_language = resolve_language(raw, language)
         normalized = normalize_message(raw, selected_language)
         result_mode, model_key = resolve_route(selected_language, mode)
 
-        bundle = self.models.get(model_key)
-        label = predict_label(bundle.pipeline, normalized, bundle.spec.expected_labels)
-        evidence = build_model_evidence(
-            bundle.pipeline, normalized, selected_language, label
-        )
         indicators, indicators_note = collect_indicators(normalized, selected_language)
+        small_talk = not indicators and (
+            (selected_language == "en" and is_harmless_small_talk(normalized))
+            or (
+                selected_language == "am"
+                and is_harmless_amharic_small_talk(normalized)
+            )
+        )
+
+        bundle = self.models.get(model_key)
+        if small_talk:
+            label = "safe" if selected_language == "en" else "ham"
+            evidence = {
+                "toward_prediction": [],
+                "against_prediction": [],
+                "note": SMALL_TALK_NOTE,
+            }
+        else:
+            label = predict_label(bundle.pipeline, normalized, bundle.spec.expected_labels)
+            evidence = build_model_evidence(
+                bundle.pipeline, normalized, selected_language, label
+            )
+
         return build_result(
             language=selected_language,
             mode=result_mode,
@@ -64,6 +90,7 @@ class VerityEngine:
             evidence=evidence,
             indicators=indicators,
             indicators_note=indicators_note,
+            small_talk=small_talk,
         )
 
     def model_spec(self, key: str) -> ModelSpec:

@@ -1,7 +1,0 @@
-training_data,rows,feature_config,classifier,view,vectorize_seconds,fit_seconds,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,scam_precision,scam_recall,scam_f1
-all_train,44130,F0_baseline,linear_svc(1),3class,88.1,25.8,0.9407,0.9408,0.912,0.925,0.9403,0.95,0.9616,0.9558
-all_train,44130,F0_baseline,linear_svc(0.25),binary,88.1,8.0,0.9468,0.9462,0.947,0.9466,0.9469,0.9559,0.9451,0.9505
-real_only,17003,F0_baseline,linear_svc(1),3class,44.1,11.8,0.9511,0.951,0.924,0.9365,0.9507,0.9491,0.9756,0.9622
-real_only,17003,F0_baseline,linear_svc(0.25),binary,44.1,3.3,0.9581,0.9582,0.9575,0.9578,0.9581,0.9576,0.9651,0.9614
-written_or_translated,27127,F0_baseline,linear_svc(1),3class,49.9,12.8,0.722,0.7361,0.5887,0.6031,0.7051,0.7743,0.8134,0.7934
-written_or_translated,27127,F0_baseline,linear_svc(0.25),binary,49.9,4.8,0.7874,0.786,0.7867,0.7863,0.7875,0.8078,0.7951,0.8014

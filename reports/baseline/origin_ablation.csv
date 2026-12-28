@@ -1,4 +1,0 @@
-training_data,rows,fit_seconds,val_accuracy,val_macro_f1,val_scam_recall,test_accuracy,test_macro_f1,test_scam_precision,test_scam_recall,test_scam_f1
-all_train,44130,0.0,0.9238,0.9003,0.9451,0.9323,0.9073,0.943,0.9529,0.9479
-real_only,17003,55.5,0.944,0.9252,0.9738,0.9454,0.921,0.9496,0.9695,0.9594
-written_or_translated,27127,78.8,0.7234,0.5792,0.8099,0.7366,0.5794,0.7706,0.8473,0.8071
