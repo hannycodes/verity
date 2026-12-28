@@ -74,14 +74,35 @@ Record description (quoted): the SMS were "collected from anonymized real user m
 | `rasyosef/bert-small-amharic` | ~25.7M | Amharic-only | Not trained. Same reason. |
 | `FacebookAI/xlm-roberta-base` | ~280M | Yes | Not trained. Same reason. |
 
-## Plan for trustworthy Amharic data (next steps)
+## Collection checklist for trustworthy Amharic data
 
-1. **Collect real messages with consent.** Ask volunteers (students, staff, community groups) for scam messages they received, and collect genuine messages of similar topics (bank alerts, OTPs, promotions, personal messages). Public scam-awareness posts from Ethiopian banks, telecoms, and media can add scam examples.
-2. **Redact personal data.** Replace phone numbers, account numbers, names, and links before storage. Store a mapping only if the owner agrees.
-3. **Write an annotation guide.** Labels: legitimate, spam/promotion, scam; plus scam category (phishing, fake job, investment, impersonation, giveaway) where it applies. Separate legitimate bank/telecom notifications from scam messages, so long service messages are not all treated as spam.
-4. **Annotate with native speakers.** Two annotators per message, one adjudicator for disagreements. Record agreement (Cohen's kappa).
-5. **Sizes.** 150-300 messages: proof-of-concept test set only. 500-1,000: first honest evaluation. 2,000+: model training with confidence.
+1. **Collect real messages with consent.**
+   - What: scam messages received by volunteers (students, staff, community groups), plus genuine messages on the same topics (bank alerts, OTPs, promotions, personal messages). Public scam-awareness posts from Ethiopian banks, telecoms, and media can add scam examples.
+   - Goal: 2,000+ unique messages, with at least 500 legitimate service messages (bank and telecom notices) and 500 scam messages. Do not mix in the Zenodo file.
+2. **Redact personal data before storage.** Replace phone numbers, account numbers, names, and links. Keep a mapping only if the owner agrees.
+3. **Write the annotation guide.** Labels: `legitimate`, `spam/promotion`, `scam`. Add a scam category where it applies: phishing, fake job, investment, impersonation, giveaway. Legitimate bank and telecom notices must be labeled `legitimate`, not `spam`. Give one clear example of each label.
+4. **Annotate with native speakers.** Two annotators per message, one adjudicator for disagreements. Record agreement (Cohen's kappa) in the report.
+5. **Split by sender and template.** Group related messages before splitting (70/15/15, stratified by label). No group may cross train, validation, and test. Check for template overlap as in the Day 4 audit.
 6. **Keep synthetic data separate.** Any translated or AI-written Amharic messages go to training only, and reports must name them.
+7. **Retrain and report honestly.** Train the Amharic model on the new training split. Report results per label, with the number of labeled messages, and keep them separate from English numbers.
+
+### Data sizes
+
+| Messages (unique, labeled) | Use |
+|---|---|
+| 150-300 | Proof-of-concept test set only. Not enough to train or to remove the warning. |
+| 500-1,000 | First honest evaluation. May train an experimental model, warning stays on. |
+| 2,000+ | Full training and validation. Required before removing the experimental warning. |
+
+### How we validate before removing the experimental warning
+
+All gates below must pass on held-out real messages. They are targets for the future model, not current results.
+
+1. **Data quality:** 2,000+ unique messages, 70/15/15 grouped split, zero template/group overlap across splits, Cohen's kappa >= 0.70 between annotators.
+2. **Model score:** scam detection macro F1 >= 0.85 and recall >= 0.85 on the held-out test set, with a 95% confidence interval. The model must beat the length-only baseline by at least 5 F1 points.
+3. **No template shortcut:** check that errors are not driven by a single length, URL, or phrasing rule. Report the top false positives and false negatives.
+4. **Human review:** a native speaker reviews a sample of 100 test messages and confirms most scam predictions are correct. Legitimate bank and telecom notices must not be marked as scam.
+5. **App check:** test the app with the new model on fresh messages, confirm no crash, and confirm results appear without the experimental warning only after gates 1-4 pass.
 
 ## Evaluation rules for Amharic
 
