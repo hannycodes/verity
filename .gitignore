@@ -29,6 +29,13 @@ data/ui_history/
 # --- Trained model artifacts ---
 models/*
 !models/.gitkeep
+# The two small app models are committed so the hosted app can run.
+!models/final
+!models/amharic
+models/final/*
+models/amharic/*
+!models/final/english_naive_bayes.joblib
+!models/amharic/amharic_naive_bayes.joblib
 
 # --- Tool scaffolding ---
 .freebuff/
