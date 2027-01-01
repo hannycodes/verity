@@ -64,22 +64,23 @@ The clean copy is saved at `data\processed\amharic_zenodo\amharic_clean_train_va
 
 ## Amharic validation result
 
-Messages: 118. Accuracy: **86.4%**.
+Messages: 118. Accuracy: **84.8%**.
 
 | Label | Precision | Recall | F1 | Messages |
 |---|---|---|---|---|
 | safe | 1.000 | 1.000 | 1.000 | 2 |
-| spam | 0.820 | 0.854 | 0.837 | 48 |
-| scam | 0.894 | 0.868 | 0.881 | 68 |
+| spam | 0.830 | 0.830 | 0.830 | 53 |
+| scam | 0.857 | 0.857 | 0.857 | 63 |
 
-Amharic training labels: train {'spam': 267, 'scam': 263, 'safe': 38};
-validation {'scam': 68, 'spam': 48, 'safe': 2}.
+Amharic training labels: train {'spam': 286, 'scam': 244, 'safe': 38};
+validation {'scam': 63, 'spam': 53, 'safe': 2}.
 
 The Zenodo dataset has two labels only. The scam and spam labels are split from
 the original spam label with a keyword rule, so validation is scored against
-these weak labels, not human scam labels. After the cleanup, validation has
-only 2 safe messages. The score is not
-meaningful with so few safe rows.
+these weak labels, not human scam labels. Prize, lottery, and donation wording
+alone stays Spam, because many real promotions use those words. After the
+cleanup, validation has only 2 safe
+messages. The score is not meaningful with so few safe rows.
 
 ## Limits
 

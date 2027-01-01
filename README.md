@@ -21,7 +21,8 @@ rules. Messages stay on the device and are not stored by default.
 For Amharic, the dataset's normal label (`ham`) maps to **Safe**. The dataset has
 no scam label, so its spam rows are split into **Spam** and **Scam** with a
 keyword rule (see `src/verity/amharic/weak_labels.py`). These are rule-based
-weak labels, not human scam labels.
+weak labels, not human scam labels. Prize, lottery, and donation wording alone
+stays **Spam**, because many real promotions use those words.
 
 Each language has one model.
 
@@ -42,7 +43,7 @@ evidence, not as probabilities.
 | Language | Training rows | Validation rows | Validation accuracy |
 |---|---:|---:|---:|
 | English | 42,373 | 2,098 | 87.8% |
-| Amharic | 568 | 118 | 86.4%* |
+| Amharic | 568 | 118 | 84.8%* |
 
 English scam recall on validation is 92.4% (the model caught 1,060 of 1,147 scam
 messages). *Amharic validation is scored against the keyword-rule spam/scam

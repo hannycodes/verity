@@ -9,13 +9,14 @@ deduplicated, grouped, split, and used for a small three-label model. It is
 **not suitable as evidence of real-world Amharic scam detection**. The dataset
 has two labels only (ham / spam). The model maps ham to Safe and splits spam
 into Spam and Scam with the keyword rule in
-`src/verity/amharic/weak_labels.py`. These are weak labels, not human scam
+`src/verity/amharic/weak_labels.py`. Prize, lottery, and donation wording alone
+stays Spam. These are weak labels, not human scam
 labels.
 
 Key facts (all dataset-internal; see `docs/final_report.md` and `reports/model_report.md`):
 
 - Raw file: 2,540 rows (1,270 ham / 1,270 spam). After removing exact duplicates: 1,533 messages (773 ham / 760 spam).
-- A single length rule scored 0.9048 accuracy on the test split in the earlier experiment. The current Naive Bayes model on word counts scores 0.8644 accuracy on validation against the weak three-class labels.
+- A single length rule scored 0.9048 accuracy on the test split in the earlier experiment. The current Naive Bayes model on word counts scores 0.8475 accuracy on validation against the weak three-class labels.
 - Heavy templating, class-separated wording, unknown collection method, and label-scope problems (spam includes warnings and official broadcasts; ham includes real service messages) limit what the score means.
 - Recommendation: keep the dataset as an internal feasibility benchmark only. Do not train a transformer on it, and do not cite its scores as real-world scam detection performance. Next step for a real Amharic model is consented collection of real labeled messages (plan below).
 

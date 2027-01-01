@@ -2,9 +2,14 @@
 
 The public Zenodo Amharic dataset has two labels only: ham (normal) and spam.
 The spam class mixes scam-style messages (fake bank alerts, phishing links,
-prize claims, fee requests) with promotions and announcements. To train the
-same three-label model as English, spam rows are split into 'scam' and 'spam'
-with a short keyword rule.
+password requests, fee requests) with promotions and announcements. To train
+the same three-label model as English, spam rows are split into 'scam' and
+'spam' with a short keyword rule.
+
+Prize, lottery, and donation wording alone stays 'spam'. Many real lottery and
+holiday promotions use those words. A message becomes 'scam' only when it has
+a direct scam cue, such as a request for a password, PIN, or OTP, an account
+threat, a fake security alert, or an upfront fee.
 
 These are rule-based weak labels, not human scam labels. The validation score
 in the model report is measured against the same rules, so it is not proof of
@@ -40,17 +45,6 @@ SCAM_CUES: tuple[str, ...] = (
     "አልቋል",
     "አልተሳካም",
     "suspended",
-    # Prize, lottery, and winner claims.
-    "እንኳን ደስ አለዎት",
-    "አሸናፊ",
-    "አሸንፉ",
-    "ሽልማት",
-    "ዕጣ",
-    "ሎተሪ",
-    "ማሸነፍ",
-    "prize",
-    "winner",
-    "claim",
     # Bills, refunds, customs, and unpaid invoices.
     "ያልተከፈለ",
     "ቀረጥ",
@@ -62,7 +56,6 @@ SCAM_CUES: tuple[str, ...] = (
     "ያስፈልገኛል",
     "እርዳታ",
     "እርዱ",
-    "ይለግሱ",
     # Paid job, training, or investment offers.
     "የምዝገባ ክፍያ",
     "በእጥፍ ያሳድጉ",

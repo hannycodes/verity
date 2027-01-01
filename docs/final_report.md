@@ -23,7 +23,9 @@ and it never stores messages by default.
 Both languages use the same three labels. For Amharic, the dataset's normal label
 (`ham`) maps to Safe. The dataset has no scam label, so its spam rows are split
 into Spam and Scam with a keyword rule (`src/verity/amharic/weak_labels.py`).
-These are rule-based weak labels, not human scam labels.
+These are rule-based weak labels, not human scam labels. Prize, lottery, and
+donation wording alone stays Spam, because many real promotions use those
+words.
 
 ## 3. Model
 
@@ -72,7 +74,13 @@ Full data details and hashes are in [`dataset_registry.md`](dataset_registry.md)
 | Language | Accuracy | Notes |
 |---|---:|---|
 | English | 87.8% | Scam recall 92.4%; Safe recall 82.0%; Spam recall 82.6% |
-| Amharic | 86.4% | Scored against keyword-rule Spam/Scam labels; only 2 Safe validation rows after cleanup; not evidence of real-world Amharic scam detection |
+| Amharic | 84.8% | Scored against keyword-rule Spam/Scam labels; only 2 Safe validation rows after cleanup; not evidence of real-world Amharic scam detection |
+
+A separate check on 111 self-collected Amharic Telegram messages (proposed
+labels, not confirmed by a native speaker) matched **50 of 111 (45.0%)**. Most
+of the wrong results are Safe service notices marked as Scam. The collected
+sheet is not used for training. Details are in
+[`../reports/collected_check_amharic.md`](../reports/collected_check_amharic.md).
 
 See [`../reports/model_report.md`](../reports/model_report.md) for the full
 per-label table and confusion counts.

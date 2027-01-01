@@ -234,6 +234,7 @@ def main() -> int:
             "label_note": (
                 "ham -> safe. The original spam label was split into spam and scam "
                 "with the keyword rule in src/verity/amharic/weak_labels.py. "
+                "Prize, lottery, and donation wording alone stays spam. "
                 "These are rule-based weak labels, not human scam labels."
             ),
         },
@@ -324,9 +325,10 @@ validation {am_clean_info['label_counts']['val']}.
 
 The Zenodo dataset has two labels only. The scam and spam labels are split from
 the original spam label with a keyword rule, so validation is scored against
-these weak labels, not human scam labels. After the cleanup, validation has
-only {am_metrics['per_class'][0]['support']} safe messages. The score is not
-meaningful with so few safe rows.
+these weak labels, not human scam labels. Prize, lottery, and donation wording
+alone stays Spam, because many real promotions use those words. After the
+cleanup, validation has only {am_metrics['per_class'][0]['support']} safe
+messages. The score is not meaningful with so few safe rows.
 
 ## Limits
 

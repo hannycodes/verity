@@ -13,12 +13,12 @@ The test split and the training data were not loaded or changed.
 
 ## Result
 
-**28 of 111 labels match (25.2%).**
+**50 of 111 labels match (45.0%).**
 
 | Collected label -> model label | Messages | Correct |
 |---|---:|---:|
 | safe -> safe | 11 | 0 |
-| spam -> spam | 99 | 28 |
+| spam -> spam | 99 | 50 |
 | scam -> scam | 1 | 0 |
 
 ### Counts (rows = collected label, columns = model label)
@@ -26,7 +26,7 @@ The test split and the training data were not loaded or changed.
 | Collected -> model | safe | spam | scam |
 |---|---:|---:|---:|
 | safe | 0 | 1 | 10 |
-| spam | 1 | 28 | 70 |
+| spam | 1 | 50 | 48 |
 | scam | 0 | 1 | 0 |
 
 ## Limits

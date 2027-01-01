@@ -40,8 +40,9 @@ languages:
       CC BY 4.0) has two labels only (ham, spam). Personal chat ham rows are
       removed from train and validation (only service notices stay). ham maps
       to safe; spam is split into spam and scam with the keyword rule in
-      src/verity/amharic/weak_labels.py. After cleanup: train 568, validation
-      118. Validation accuracy is 86.4% against these weak labels.
+      src/verity/amharic/weak_labels.py. Prize, lottery, and donation wording
+      alone stays spam. After cleanup: train 568, validation 118. Validation
+      accuracy is 84.8% against these weak labels.
 
 language_codes_used_in_text_detection:
   - en
