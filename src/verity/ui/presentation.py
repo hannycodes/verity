@@ -441,13 +441,13 @@ def how_it_works_section_html() -> str:
         '<span class="v-model-badge">English</span>'
         "<h3>English model</h3>"
         "<p>Gives one of three labels: Safe (normal or legitimate), Spam (unwanted promotion), or Scam (tries to trick you for money or personal details).</p>"
-        '<div class="v-model-spec">Naive Bayes on word counts · 42,373 training messages · 2,098 validation messages · Normal conversation rows removed</div>'
+        '<div class="v-model-spec">Naive Bayes on word counts · 42,373 training messages · 2,098 validation messages</div>'
         "</article>"
         '<article class="v-model-card">'
         '<span class="v-model-badge">Amharic</span>'
         "<h3>Amharic model</h3>"
         "<p>Gives one of three labels: Safe (normal or legitimate), Spam (unwanted promotion), or Scam (tries to trick you for money or personal details).</p>"
-        '<div class="v-model-spec">Naive Bayes on word counts · 568 training messages · 118 validation messages · Personal chat rows removed</div>'
+        '<div class="v-model-spec">Naive Bayes on word counts · 568 training messages · 118 validation messages</div>'
         "</article>"
         "</div>"
         "</section>"
@@ -472,8 +472,8 @@ def about_section_html() -> str:
         '<article class="v-info-card">'
         '<div class="v-info-kicker">Scope</div>'
         "<h3>Two languages, three labels</h3>"
-        '<div class="v-lang-row"><span class="v-lang-code">EN</span><div><strong>English.</strong> Three labels: Safe, Spam, and Scam. Trained on cleaned Scam Shield messages with normal conversation rows removed.</div></div>'
-        '<div class="v-lang-row"><span class="v-lang-code v-lang-am">AM</span><div><strong>Amharic.</strong> Three labels: Safe, Spam, and Scam. Trained on the Zenodo Ethiopian fintech dataset with personal chat rows removed.</div></div>'
+        '<div class="v-lang-row"><span class="v-lang-code">EN</span><div><strong>English.</strong> Three labels: Safe, Spam, and Scam. Trained on cleaned Scam Shield messages.</div></div>'
+        '<div class="v-lang-row"><span class="v-lang-code v-lang-am">AM</span><div><strong>Amharic.</strong> Three labels: Safe, Spam, and Scam. Trained on the Zenodo Ethiopian fintech dataset.</div></div>'
         "</article>"
         "</div>"
         "</section>"

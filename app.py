@@ -35,7 +35,7 @@ from verity.ui.theme import APP_CSS, DARK_CSS  # noqa: E402
 
 st.set_page_config(
     page_title="Verity — Message Scam Check",
-    page_icon="🛡️",
+    page_icon=str(Path(__file__).resolve().parent / "assets" / "favicon.png"),
     layout="wide",
     initial_sidebar_state="collapsed",
 )
