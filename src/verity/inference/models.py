@@ -43,12 +43,11 @@ MODEL_SPECS: dict[str, ModelSpec] = {
     "am_naive_bayes": ModelSpec(
         key="am_naive_bayes",
         language="am",
-        mode="experimental_binary",
+        mode="three_class",
         relative_path="amharic/amharic_naive_bayes.joblib",
-        display_name="Amharic experimental model (not spam / spam)",
-        role="experimental",
-        expected_labels=("ham", "spam"),
-        experimental=True,
+        display_name="Amharic model (safe / spam / scam)",
+        role="primary",
+        expected_labels=("safe", "spam", "scam"),
     ),
 }
 

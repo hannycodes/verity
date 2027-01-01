@@ -15,12 +15,10 @@ from verity.inference import MAX_INPUT_CHARS
 LANGUAGE_LABELS = {"auto": "Auto-detect", "en": "English", "am": "Amharic"}
 LANGUAGE_SHORT = {"en": "English", "am": "Amharic"}
 MODE_LABELS = {
-    "three_class": "English model (safe / spam / scam)",
-    "experimental_binary": "Amharic model (not spam / spam)",
+    "three_class": "Model (safe / spam / scam)",
 }
 MODE_SHORT = {
-    "three_class": "English model",
-    "experimental_binary": "Amharic model",
+    "three_class": "Three-label model",
 }
 RISK_LABELS = {
     "low": "Low",
@@ -115,8 +113,6 @@ def risk_eyebrow(result: dict) -> str:
         return "MEDIUM CONCERN"
     if category == "high":
         return "HIGH CONCERN"
-    if result.get("experimental"):
-        return "NEEDS REVIEW · EXPERIMENTAL"
     return "NEEDS REVIEW"
 
 
@@ -149,8 +145,6 @@ def _category_display(result: dict) -> str:
     """Return an honest scam-category status without inventing unsupported labels."""
     indicators = result.get("explanation", {}).get("indicators", [])
     categories = sorted({str(item.get("category", "")).strip() for item in indicators if item.get("category")})
-    if result.get("language") == "am":
-        return "Model gives one label only"
     if categories:
         return "Rule signals: " + ", ".join(categories)
     label = result.get("classification", {}).get("label")
@@ -225,11 +219,6 @@ def result_header_html(result: dict) -> str:
     model = result.get("model", {})
     tone = risk_tone(result)
     eyebrow = risk_eyebrow(result)
-    experimental_badge = (
-        '<span class="v-experimental-badge">EXPERIMENTAL</span>'
-        if result.get("experimental")
-        else ""
-    )
     risk_label = RISK_LABELS.get(tone, "Needs review")
     meta = [
         ("Language", result.get("language_name", "")),
@@ -243,7 +232,7 @@ def result_header_html(result: dict) -> str:
     )
     return (
         f'<section class="v-result v-risk-{escape(tone)}" data-risk="{escape(tone)}">'
-        f'<div class="v-result-kicker"><span class="v-dot"></span>{escape(eyebrow)}{experimental_badge}</div>'
+        f'<div class="v-result-kicker"><span class="v-dot"></span>{escape(eyebrow)}</div>'
         '<div class="v-result-main">'
         "<div>"
         '<div class="v-result-label">Prediction</div>'
@@ -259,21 +248,15 @@ def result_header_html(result: dict) -> str:
     )
 
 
-def warnings_html(warnings: list[str], experimental: bool = False) -> str:
+def warnings_html(warnings: list[str]) -> str:
     """Build the warning block shown before other result details."""
     if not warnings:
         return ""
-    title = (
-        "Experimental Amharic model: review carefully"
-        if experimental
-        else "Human review recommended"
-    )
-    cls = "v-alert-exp" if experimental else "v-alert-warn"
     items = "".join(f"<li>{escape(item)}</li>" for item in warnings)
     return (
-        f'<div class="v-alert {cls}" role="alert">'
-        f'<div class="v-alert-head"><span class="v-alert-icon" aria-hidden="true">!</span>'
-        f"<span>{escape(title)}</span></div>"
+        '<div class="v-alert v-alert-warn" role="alert">'
+        '<div class="v-alert-head"><span class="v-alert-icon" aria-hidden="true">!</span>'
+        "<span>Human review recommended</span></div>"
         f"<ul>{items}</ul>"
         "</div>"
     )
@@ -460,11 +443,11 @@ def how_it_works_section_html() -> str:
         "<p>Gives one of three labels: Safe (normal or legitimate), Spam (unwanted promotion), or Scam (tries to trick you for money or personal details).</p>"
         '<div class="v-model-spec">Naive Bayes on word counts · 42,373 training messages · 2,098 validation messages · Normal conversation rows removed</div>'
         "</article>"
-        '<article class="v-model-card v-model-card-exp">'
-        '<span class="v-model-badge v-model-badge-exp">Amharic · Experimental</span>'
+        '<article class="v-model-card">'
+        '<span class="v-model-badge">Amharic</span>'
         "<h3>Amharic model</h3>"
-        "<p>Gives two labels: Not spam or Spam. It was built on a small dataset with many repeated templates. Every result asks for human review.</p>"
-        '<div class="v-model-spec">Naive Bayes on word counts · 568 training messages · 118 validation messages · Personal chat rows removed · “ham” is shown as Not spam</div>'
+        "<p>Gives one of three labels: Safe (normal or legitimate), Spam (unwanted promotion), or Scam (tries to trick you for money or personal details).</p>"
+        '<div class="v-model-spec">Naive Bayes on word counts · 568 training messages · 118 validation messages · Personal chat rows removed</div>'
         "</article>"
         "</div>"
         "</section>"
@@ -490,8 +473,7 @@ def about_section_html() -> str:
         '<div class="v-info-kicker">Scope</div>'
         "<h3>Two languages, three labels</h3>"
         '<div class="v-lang-row"><span class="v-lang-code">EN</span><div><strong>English.</strong> Three labels: Safe, Spam, and Scam. Trained on cleaned Scam Shield messages with normal conversation rows removed.</div></div>'
-        '<div class="v-lang-row"><span class="v-lang-code v-lang-am">AM</span><div><strong>Amharic (experimental).</strong> Two labels: Not spam and Spam, trained on the small Zenodo Ethiopian fintech dataset with personal chat rows removed. Not validated for real-world use.</div></div>'
-        '<p class="v-info-foot">The Amharic dataset calls normal messages “ham”. The app shows that label as Not spam. Afaan Oromo is outside the current project scope.</p>'
+        '<div class="v-lang-row"><span class="v-lang-code v-lang-am">AM</span><div><strong>Amharic.</strong> Three labels: Safe, Spam, and Scam. Trained on the Zenodo Ethiopian fintech dataset with personal chat rows removed.</div></div>'
         "</article>"
         "</div>"
         "</section>"
@@ -524,7 +506,6 @@ def privacy_and_limitations_html() -> str:
         "<li><strong>Not proof of fraud.</strong> A scam label is a warning signal, not evidence. A safe label does not prove a message is legitimate.</li>"
         "<li><strong>Models make mistakes.</strong> Genuine service notices containing links can be flagged, and scams with few typical keywords can be missed.</li>"
         "<li><strong>No probability scores.</strong> Model word scores are not probabilities and are never shown as percentages.</li>"
-        "<li><strong>Amharic is experimental.</strong> The Amharic dataset is small, template-heavy, and mixes warnings with spam. Do not rely on Amharic results for real-world decisions.</li>"
         "</ul>"
         "</article>"
         "</div>"

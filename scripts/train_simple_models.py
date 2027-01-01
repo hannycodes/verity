@@ -12,7 +12,9 @@ English:
 Amharic:
   - Read train and validation only from the cleaned Amharic file.
   - Remove personal chat rows from ham (only service notices stay as ham).
-  - Fit on train and check accuracy on validation. Amharic stays experimental.
+  - Map ham to safe and split spam into spam and scam with a keyword rule
+    (see src/verity/amharic/weak_labels.py).
+  - Fit on train and check accuracy on validation.
 
 Outputs:
   models/final/english_naive_bayes.joblib
@@ -43,6 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from verity.amharic.dataset import cleaned_csv_path  # noqa: E402
+from verity.amharic.weak_labels import three_class_label  # noqa: E402
 from verity.config import MODELS_DIR, PROCESSED_DIR, RAW_DIR, REPORTS_DIR  # noqa: E402
 from verity.preprocessing.smalltalk import (  # noqa: E402
     is_amharic_normal_conversation,
@@ -57,7 +60,7 @@ EN_MODEL = MODELS_DIR / "final" / "english_naive_bayes.joblib"
 AM_MODEL = MODELS_DIR / "amharic" / "amharic_naive_bayes.joblib"
 
 LABELS_EN = ["safe", "spam", "scam"]
-LABELS_AM = ["ham", "spam"]
+LABELS_AM = ["safe", "spam", "scam"]
 
 
 def make_model() -> Pipeline:
@@ -162,12 +165,27 @@ def clean_amharic() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         }
 
     clean = rows.loc[keep].reset_index(drop=True)
+    clean["label"] = [
+        three_class_label(label, message)
+        for label, message in zip(clean["label"], clean["message"])
+    ]
+    label_counts = {
+        split: {
+            str(k): int(v)
+            for k, v in clean.loc[clean["split"] == split, "label"].value_counts().items()
+        }
+        for split in ("train", "val")
+    }
     AM_CLEAN.parent.mkdir(parents=True, exist_ok=True)
     clean.to_csv(AM_CLEAN, index=False)
     return (
         clean[clean["split"] == "train"].reset_index(drop=True),
         clean[clean["split"] == "val"].reset_index(drop=True),
-        {"counts": counts, "removed": {s: counts[s]["removed_normal_conversation"] for s in counts}},
+        {
+            "counts": counts,
+            "label_counts": label_counts,
+            "removed": {s: counts[s]["removed_normal_conversation"] for s in counts},
+        },
     )
 
 
@@ -213,7 +231,11 @@ def main() -> int:
             "validation_rows": int(len(val_am)),
             "validation": am_metrics,
             "model_file": str(AM_MODEL.relative_to(ROOT)),
-            "warning": "Experimental only. Small dataset, heavy templating, mixed spam label. Always show a review warning.",
+            "label_note": (
+                "ham -> safe. The original spam label was split into spam and scam "
+                "with the keyword rule in src/verity/amharic/weak_labels.py. "
+                "These are rule-based weak labels, not human scam labels."
+            ),
         },
     }
     (REPORTS_DIR / "model_report.json").write_text(
@@ -250,8 +272,10 @@ No TF-IDF and no support vector machine are used.
 | Spam | An unwanted promotion or advertisement. Not always fraud. |
 | Scam | A message that tries to trick you for money, passwords, or personal details. |
 
-The Amharic dataset calls normal messages **ham**. The app shows this label as
-**Not spam**.
+For Amharic, the dataset calls normal messages **ham**. Training maps ham to
+**Safe** and splits the original **spam** label into **Spam** and **Scam** with
+a keyword rule (see `src/verity/amharic/weak_labels.py`). These are rule-based
+weak labels, not human scam labels.
 
 ## English data cleanup (normal conversation removed)
 
@@ -289,18 +313,20 @@ split is never loaded or changed by this script.
 
 The clean copy is saved at `{report['amharic']['clean_file']}`.
 
-## Amharic validation result (experimental)
+## Amharic validation result
 
 Messages: {am_metrics['n']:,}. Accuracy: **{am_metrics['accuracy']:.1%}**.
 
 {table(am_metrics)}
 
-Amharic is experimental. The dataset is small, has repeated templates, and its
-`spam` label mixes scams, promotions, announcements, and warnings. After the
-cleanup, validation has only {am_metrics['per_class'][0]['support']} ham messages
-and {am_metrics['per_class'][1]['support']} spam messages. The 100% figure is
-not meaningful with so few ham rows. The app always shows an experimental
-warning and asks for human review.
+Amharic training labels: train {am_clean_info['label_counts']['train']};
+validation {am_clean_info['label_counts']['val']}.
+
+The Zenodo dataset has two labels only. The scam and spam labels are split from
+the original spam label with a keyword rule, so validation is scored against
+these weak labels, not human scam labels. After the cleanup, validation has
+only {am_metrics['per_class'][0]['support']} safe messages. The score is not
+meaningful with so few safe rows.
 
 ## Limits
 

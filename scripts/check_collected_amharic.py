@@ -5,9 +5,9 @@ Rows labeled 'check' (unconfirmed labels) are scored but left out of the match
 count.
 
 Label map for this check:
-  collected safe  -> ham  (Not spam)
+  collected safe  -> safe
   collected spam  -> spam
-  collected scam  -> spam
+  collected scam  -> scam
 
 Input : data/processed/collected/amharic_self_collected.csv
 Output: data/processed/collected/amharic_self_collected_scored.csv
@@ -31,7 +31,7 @@ SHEET = Path("data/processed/collected/amharic_self_collected.csv")
 SCORED = Path("data/processed/collected/amharic_self_collected_scored.csv")
 REPORT = Path("reports/collected_check_amharic.md")
 MODEL_KEY = "am_naive_bayes"
-LABEL_MAP = {"safe": "ham", "spam": "spam", "scam": "spam"}
+LABEL_MAP = {"safe": "safe", "spam": "spam", "scam": "scam"}
 
 
 def main() -> None:
@@ -69,7 +69,7 @@ def main() -> None:
     confusion = Counter((r["mapped_label"], r["model_label"]) for r in checked)
     true_counts = Counter(r["mapped_label"] for r in checked)
     per_class = {}
-    for label in ("ham", "spam"):
+    for label in ("safe", "spam", "scam"):
         got = sum(1 for r in checked if r["mapped_label"] == label and r["match"] == "yes")
         per_class[label] = (got, true_counts.get(label, 0))
 
@@ -82,7 +82,7 @@ def main() -> None:
         f"- Model: saved Amharic Naive Bayes ({MODEL_KEY}), loaded from `models/amharic/amharic_naive_bayes.joblib`.",
         "- Text was normalized with the same Amharic cleanup as the app (`normalize_message`).",
         "- Links, names, phone numbers, and codes were already replaced with placeholders in the sheet.",
-        "- Mapping for this check: collected safe -> ham (Not spam); collected spam and scam -> spam.",
+        "- Mapping for this check: collected safe -> safe; spam -> spam; scam -> scam.",
         f"- Rows scored: {len(scored)} unique messages.",
         f"- Rows with a confirmed label (safe/spam/scam): {total}.",
         f"- Rows with label `check` (unconfirmed): {len(unchecked)}. These are scored but not counted.",
@@ -93,29 +93,31 @@ def main() -> None:
         "",
         "| Collected label -> model label | Messages | Correct |",
         "|---|---:|---:|",
-        f"| safe -> ham (Not spam) | {per_class['ham'][1]} | {per_class['ham'][0]} |",
-        f"| spam/scam -> spam | {per_class['spam'][1]} | {per_class['spam'][0]} |",
+        f"| safe -> safe | {per_class['safe'][1]} | {per_class['safe'][0]} |",
+        f"| spam -> spam | {per_class['spam'][1]} | {per_class['spam'][0]} |",
+        f"| scam -> scam | {per_class['scam'][1]} | {per_class['scam'][0]} |",
         "",
         "### Counts (rows = collected label, columns = model label)",
         "",
-        "| Collected -> model | ham | spam |",
-        "|---|---:|---:|",
-        f"| safe -> ham | {confusion.get(('ham', 'ham'), 0)} | {confusion.get(('ham', 'spam'), 0)} |",
-        f"| spam/scam -> spam | {confusion.get(('spam', 'ham'), 0)} | {confusion.get(('spam', 'spam'), 0)} |",
+        "| Collected -> model | safe | spam | scam |",
+        "|---|---:|---:|---:|",
+        f"| safe | {confusion.get(('safe', 'safe'), 0)} | {confusion.get(('safe', 'spam'), 0)} | {confusion.get(('safe', 'scam'), 0)} |",
+        f"| spam | {confusion.get(('spam', 'safe'), 0)} | {confusion.get(('spam', 'spam'), 0)} | {confusion.get(('spam', 'scam'), 0)} |",
+        f"| scam | {confusion.get(('scam', 'safe'), 0)} | {confusion.get(('scam', 'spam'), 0)} | {confusion.get(('scam', 'scam'), 0)} |",
         "",
         "## Limits",
         "",
-        "- The set is small and mostly ads (spam). It has few clear scams and few safe service messages.",
-        "- The Amharic model was trained on the public Zenodo file, which is template-heavy and has only 38 ham training rows after cleanup.",
+        "- The set is small and mostly ads (spam). It has few confirmed scams and few safe service messages.",
+        "- The Amharic model was trained on the public Zenodo file, which is template-heavy and has only 38 safe training rows after cleanup.",
+        "- The spam and scam labels in training come from keyword rules, so this check is not a test of human scam labels.",
         "- The labels in the sheet are proposed labels. They are not confirmed by a native speaker yet.",
-        "- This result does not show real-world Amharic scam detection. The experimental warning stays on.",
         "",
     ]
     REPORT.write_text("\n".join(lines), encoding="utf-8")
 
     print(f"rows={len(scored)} checked={total} unchecked={len(unchecked)}")
     print(f"match={matches}/{total} ({accuracy * 100:.1f}%)")
-    for label in ("ham", "spam"):
+    for label in ("safe", "spam", "scam"):
         print(f"  {label}: {per_class[label][0]}/{per_class[label][1]}")
     print(f"confusion: {dict(confusion)}")
 

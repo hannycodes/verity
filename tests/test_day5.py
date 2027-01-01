@@ -109,31 +109,34 @@ class TestAmharicPrediction(unittest.TestCase):
     def setUpClass(cls):
         cls.engine = get_engine()
 
-    def test_amharic_spam_prediction(self):
+    def test_amharic_scam_prediction(self):
         res = self.engine.predict(AMHARIC_SPAM_TEXT, language="auto")
         self.assertEqual(res["language"], "am")
-        self.assertEqual(res["mode"], "experimental_binary")
-        self.assertTrue(res["experimental"])
+        self.assertEqual(res["mode"], "three_class")
+        self.assertFalse(res["experimental"])
         self.assertEqual(res["model"]["key"], "am_naive_bayes")
-        self.assertEqual(res["classification"]["label"], "spam")
-        self.assertEqual(res["classification"]["display"], "Spam")
-        self.assertEqual(res["risk"]["category"], "needs_review")
-        self.assertTrue(res["risk"]["review_recommended"])
-        self.assertTrue(any("not validated" in w for w in res["warnings"]))
-        self.assertIn("not validated", res["explanation"]["summary"])
+        self.assertEqual(res["classification"]["label"], "scam")
+        self.assertEqual(res["classification"]["display"], "Scam")
+        self.assertEqual(res["risk"]["category"], "high")
         self.assertTrue(res["explanation"]["model_evidence"]["toward_prediction"])
         json.dumps(res)
 
-    def test_amharic_ham_is_shown_as_not_spam(self):
+    def test_amharic_small_talk_is_safe(self):
         res = self.engine.predict(AMHARIC_HAM_TEXT, language="am")
-        self.assertEqual(res["classification"]["label"], "ham")
-        self.assertEqual(res["classification"]["display"], "Not spam")
-        self.assertEqual(res["risk"]["category"], "needs_review")
-        self.assertTrue(any("'ham'" in w for w in res["warnings"]))
+        self.assertEqual(res["classification"]["label"], "safe")
+        self.assertEqual(res["classification"]["display"], "Safe")
+        self.assertEqual(res["risk"]["category"], "low")
+
+    def test_amharic_model_bundle_has_three_labels(self):
+        bundle = self.engine.models.get("am_naive_bayes")
+        self.assertEqual(
+            set(str(c) for c in bundle.pipeline.named_steps["clf"].classes_),
+            {"safe", "spam", "scam"},
+        )
 
     def test_amharic_has_only_one_model(self):
         with self.assertRaises(UnsupportedModeError):
-            self.engine.predict(AMHARIC_HAM_TEXT, language="am", mode="three_class")
+            self.engine.predict(AMHARIC_HAM_TEXT, language="am", mode="binary")
 
 
 class TestInputValidationAndPreprocessing(unittest.TestCase):
@@ -244,8 +247,8 @@ class TestResultFormat(unittest.TestCase):
         conflict = assess_risk("en", "three_class", "safe", {"credentials", "impersonation"})
         self.assertEqual(conflict["category"], "needs_review")
         self.assertTrue(conflict["review_recommended"])
-        am = assess_risk("am", "experimental_binary", "ham", set())
-        self.assertEqual(am["category"], "needs_review")
+        am = assess_risk("am", "three_class", "scam", set())
+        self.assertEqual(am["category"], "high")
 
 
 class TestModelLoadingFailures(unittest.TestCase):

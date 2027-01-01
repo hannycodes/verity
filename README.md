@@ -10,16 +10,20 @@ rules. Messages stay on the device and are not stored by default.
 | Language | Labels | Status |
 |---|---|---|
 | English | Safe, Spam, Scam | Main model |
-| Amharic | Not spam, Spam | Experimental, always asks for human review |
+| Amharic | Safe, Spam, Scam | Same three-label model |
 
 **What the labels mean**
 
 - **Safe** — a normal or legitimate message (receipt, OTP code, bank alert, work or personal mail).
 - **Spam** — an unwanted promotion or advertisement. Not always fraud.
 - **Scam** — a message that tries to trick you for money, passwords, or personal details.
-- **Ham** — the Amharic dataset's word for a normal message. The app shows it as **Not spam**.
 
-There is no separate binary English model. Each language has one model.
+For Amharic, the dataset's normal label (`ham`) maps to **Safe**. The dataset has
+no scam label, so its spam rows are split into **Spam** and **Scam** with a
+keyword rule (see `src/verity/amharic/weak_labels.py`). These are rule-based
+weak labels, not human scam labels.
+
+Each language has one model.
 
 ## Model
 
@@ -38,12 +42,12 @@ evidence, not as probabilities.
 | Language | Training rows | Validation rows | Validation accuracy |
 |---|---:|---:|---:|
 | English | 42,373 | 2,098 | 87.8% |
-| Amharic (experimental) | 568 | 118 | 100.0%* |
+| Amharic | 568 | 118 | 86.4%* |
 
 English scam recall on validation is 92.4% (the model caught 1,060 of 1,147 scam
-messages). *Amharic validation has only 2 ham messages after cleanup, so its
-accuracy is not meaningful. Full details are in
-[`reports/model_report.md`](reports/model_report.md).
+messages). *Amharic validation is scored against the keyword-rule spam/scam
+labels and has only 2 Safe messages after cleanup, so its accuracy is not
+meaningful. Full details are in [`reports/model_report.md`](reports/model_report.md).
 
 ## Data
 
@@ -77,14 +81,14 @@ Amharic (ham rows):
 | Validation | 233 | 115 | 118 |
 
 Most ham messages in the Amharic dataset are personal chat (greetings, lunch
-plans, family talk). Only service notices stay as Not spam (bank alerts,
+plans, family talk). Only service notices stay as Safe (bank alerts,
 deliveries, orders, reminders). The clean copy is at
 `data/processed/amharic_zenodo/amharic_clean_train_val.csv`. The test split is
 never loaded, changed, or scored by the training script.
 
-A small readable small-talk rule marks clear English greetings as Safe and clear
-Amharic greetings as Not spam at run time. Messages that mention offers, links,
-money, codes, or accounts are never caught by this rule.
+A small readable small-talk rule marks clear English and Amharic greetings as
+Safe at run time. Messages that mention offers, links, money, codes, or accounts
+are never caught by this rule.
 
 ## Run the app
 
@@ -136,8 +140,8 @@ print(result["classification"]["display"], result["risk"]["category"])
 - A label is a warning sign, not proof of fraud. A Safe label is not a guarantee.
 - Genuine service messages with links can be marked as spam or scam.
 - Scams with few common words can be missed.
-- Amharic is experimental. Its dataset is small, has repeated templates, and
-  mixes scams, promotions, and warnings in the Spam label.
+- Amharic is trained on a small public dataset with repeated templates. Its
+  Spam and Scam labels come from keyword rules, not human scam labels.
 
 ## Repository structure
 

@@ -7,7 +7,7 @@ This register lists every dataset that Verity uses. We add an entry only after w
 | ID | Language | Task | Labeled messages | License | Used for | Status |
 |---|---|---|---|---|---|---|
 | `scam_shield_sms` | English | Safe / spam / scam classification | 48,382 | CC BY 4.0 | Training, validation, test | Verified, downloaded |
-| `amharic_zenodo` | Amharic | Two labels: Not spam (ham) / spam (spam is a mixed label) | 2,540 raw; 1,533 after deduplication | CC BY 4.0 | Experimental only; not for real-world claims | Verified, downloaded, audited |
+| `amharic_zenodo` | Amharic | Two source labels (ham / spam); mapped to safe / spam / scam with a keyword rule | 2,540 raw; 1,533 after deduplication | CC BY 4.0 | Training and validation; not for real-world claims | Verified, downloaded, audited |
 
 ### `scam_shield_sms`
 
@@ -71,7 +71,7 @@ This register lists every dataset that Verity uses. We add an entry only after w
 
 **Split integrity:** The splits come from the dataset authors. We did not change them. Our EDA checks exact duplicates within and across splits. For modeling, normal conversation rows (ordinary chat and short greetings) are removed from train and validation only, and the cleaned copy is saved under `data/processed/scam_shield_sms/`. For Amharic, personal chat ham rows are removed from train and validation only (only service notices stay), and the cleaned copy is saved under `data/processed/amharic_zenodo/amharic_clean_train_val.csv`. The test split is never loaded by the training script. See `reports/model_report.md`.
 
-### `amharic_zenodo` (experimental)
+### `amharic_zenodo`
 
 | Field | Value |
 |---|---|
@@ -118,9 +118,9 @@ The record and file metadata are stored with the raw file (`zenodo_record.json`,
 - 1,523 of 1,533 messages use Ethiopic script; 10 spam messages are Latin-only. 414 URL mentions, 279 distinct domains (top: `alphagenuine.com` 9 mentions; many lookalike domains).
 - The pattern of exact 4x repeats, slash gender variants, and generated-looking domains is consistent with templated or synthetic generation. We cannot prove the origin; it does not look like natural collected SMS.
 
-**Training cleanup:** 501 train and 115 validation ham rows are personal chat and are removed. After cleanup: train 568 (38 ham / 530 spam); validation 118 (2 ham / 116 spam). Validation has only 2 ham rows, so accuracy is not meaningful. Test stays unchanged (231 rows).
+**Training cleanup and labels:** 501 train and 115 validation ham rows are personal chat and are removed. After cleanup: train 568 (38 ham / 530 spam); validation 118 (2 ham / 116 spam). ham maps to safe. The spam rows are split into spam and scam with the keyword rule in `src/verity/amharic/weak_labels.py` (train 568 and validation 118 still). Validation has only 2 safe rows, so accuracy is not meaningful. Test stays unchanged (231 rows).
 
-**Known limitations:** binary labels only; single source; unknown methodology; heavy duplication and templating; length and link shortcuts; label-scope noise in both classes; tiny split sizes (118 validation after cleanup, 231 test). **Use only for internal pipeline experiments.** Do not present results as real-world Amharic scam detection. Full numbers: `docs/final_report.md`, `reports/model_report.md`.
+**Known limitations:** the source has binary labels only; the spam/scam split is a keyword rule, not human scam labels; single source; unknown methodology; heavy duplication and templating; length and link shortcuts; label-scope noise in both classes; tiny split sizes (118 validation after cleanup, 231 test). **Use only for internal pipeline experiments.** Do not present results as real-world Amharic scam detection. Full numbers: `docs/final_report.md`, `reports/model_report.md`.
 
 ## Investigated but not registered
 

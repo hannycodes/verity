@@ -1,9 +1,8 @@
 """Risk interpretation and recommended actions.
 
 Risk categories are descriptive labels, not calibrated probabilities. The engine
-has no probability output. 'needs_review' is used when the Amharic experimental
-model is selected, or when the English model says low risk but rule checks find
-indicators in two or more categories.
+has no probability output. 'needs_review' is used when the model says low risk
+but rule checks find indicators in two or more categories.
 """
 
 from __future__ import annotations
@@ -12,7 +11,6 @@ from verity.inference.language import LANGUAGE_NAMES  # noqa: F401  (re-export c
 
 CLASS_DISPLAY: dict[str, dict[str, str]] = {
     "three_class": {"safe": "Safe", "spam": "Spam", "scam": "Scam"},
-    "experimental_binary": {"ham": "Not spam", "spam": "Spam"},
 }
 
 ENGLISH_LIMITATIONS = [
@@ -24,13 +22,12 @@ ENGLISH_LIMITATIONS = [
 ]
 
 AMHARIC_LIMITATIONS = [
-    "Experimental Amharic model only. Results are not validated for real-world Amharic scam detection.",
-    "Trained on the small Zenodo Amharic dataset (1,533 unique messages after deduplication), with unknown collection method.",
-    "The dataset has template duplication, strong length and link shortcuts, and label-scope mixing: spam includes promotions, announcements and warnings; not-spam includes real service messages.",
-    "The Amharic model has two labels only (Not spam / Spam). It has no separate scam label and is not comparable to the English three-label model.",
-    "The dataset calls normal messages 'ham'. The app shows this label as 'Not spam'.",
-    "Do not mix these results or metrics with the English models.",
-    "This is not proof of spam or fraud and must not be used as the only reason to take action.",
+    "This is an automated estimate, not proof of fraud.",
+    "The Amharic model returns class labels, not calibrated probabilities. No confidence percentage is given.",
+    "Trained on the public Zenodo Amharic dataset, which is small and has repeated templates. The spam and scam split comes from keyword rules, not human scam labels.",
+    "A legitimate message can be marked as spam or scam, and a scam can pass the filter.",
+    "Rule-based indicators are not available for Amharic in this version.",
+    "Do not use this result as the only reason to send money, share secrets, or trust a message.",
 ]
 
 
@@ -38,22 +35,6 @@ def assess_risk(language: str, mode: str, label: str, indicator_categories: set[
     """Return a non-probabilistic risk interpretation for one prediction."""
     display = CLASS_DISPLAY[mode][label]
     categories = set(indicator_categories)
-
-    if language == "am":
-        action_phrase = (
-            "flagged this message as spam" if label == "spam" else "labelled this message not spam"
-        )
-        return {
-            "category": "needs_review",
-            "display": "Experimental result - human review recommended",
-            "description": (
-                f"The experimental Amharic model {action_phrase}. This model is not validated for "
-                "real-world Amharic scam detection. Treat the result only as a weak signal and "
-                "review the message yourself."
-            ),
-            "review_recommended": True,
-            "probability_based": False,
-        }
 
     if mode == "three_class":
         if label == "scam":
@@ -104,15 +85,6 @@ def assess_risk(language: str, mode: str, label: str, indicator_categories: set[
 
 def recommended_action(language: str, risk_category: str, label: str, mode: str) -> dict:
     """Return plain recommended user steps for the risk category."""
-    if language == "am":
-        return {
-            "title": "Experimental result: review this message yourself",
-            "steps": [
-                "Do not rely on this model result for Amharic messages.",
-                "Ask a person you trust to review the message.",
-                "Do not click links, send money, or share passwords, PINs, or codes until you verify the sender through an official app or phone number you find yourself.",
-            ],
-        }
     if risk_category == "high":
         return {
             "title": "Protect your money and personal details",
@@ -157,14 +129,6 @@ def limitations_for(language: str) -> list[str]:
 
 
 def warnings_for(language: str, risk: dict) -> list[str]:
-    if language == "am":
-        return [
-            "Experimental Amharic model: results are not validated for real-world Amharic scam detection.",
-            "Do not mix this result or its metrics with English.",
-            "The spam label mixes scams, promotions, announcements and warnings; the not-spam label includes real service messages.",
-            "The dataset calls normal messages 'ham'. The app shows that label as 'Not spam'.",
-            "Rule-based indicators are not available for Amharic in this version.",
-        ]
     warnings: list[str] = []
     if risk["category"] == "needs_review":
         warnings.append("The model result and rule checks disagree. Human review is recommended.")

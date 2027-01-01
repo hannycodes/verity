@@ -1,6 +1,6 @@
 """Language selection and model routing.
 
-Supported languages: English ('en') and Amharic ('am'). Afaan Oromo is out of scope.
+Supported languages: English ('en') and Amharic ('am').
 Each language has one saved model. 'auto' uses a simple script heuristic
 (Ethiopic vs Latin letters). It is not a trained language detector.
 """
@@ -44,10 +44,6 @@ def resolve_language(text: str, language: str = "auto") -> str:
         return code
     if code == "auto":
         return detect_language(text)
-    if code == "om":
-        raise UnsupportedLanguageError(
-            "Afaan Oromo is not supported. Supported languages are English ('en') and Amharic ('am')."
-        )
     raise UnsupportedLanguageError(
         f"Unsupported language {language!r}. Use 'auto', 'en', or 'am'."
     )
@@ -57,7 +53,7 @@ def resolve_route(language: str, mode: str = "primary") -> tuple[str, str]:
     """Map (language, requested mode) to (result mode, model key).
 
     English -> three_class / en_naive_bayes
-    Amharic -> experimental_binary / am_naive_bayes
+    Amharic -> three_class / am_naive_bayes
     """
     if language not in SUPPORTED_LANGUAGES:
         raise UnsupportedLanguageError(
@@ -72,4 +68,4 @@ def resolve_route(language: str, mode: str = "primary") -> tuple[str, str]:
         )
     if language == "en":
         return "three_class", "en_naive_bayes"
-    return "experimental_binary", "am_naive_bayes"
+    return "three_class", "am_naive_bayes"

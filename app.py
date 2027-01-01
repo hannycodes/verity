@@ -141,7 +141,7 @@ def render_result(result: dict, current_text: str, last_analysis: dict) -> None:
         f"{stale_html}"
         '<div class="v-result-heading">Analysis result</div>'
         f"{P.result_header_html(result)}"
-        f'{P.warnings_html(result.get("warnings", []), experimental=bool(result.get("experimental")))}'
+        f'{P.warnings_html(result.get("warnings", []))}'
         f'{P.summary_html(result.get("explanation", {}).get("summary", ""))}'
         "</div>",
         unsafe_allow_html=True,
@@ -231,14 +231,8 @@ def render_workspace(engine: VerityEngine) -> None:
             )
         elif language == "en":
             st.caption("English labels: Safe (normal), Spam (unwanted promotion), Scam (tries to trick you).")
-        if language == "am":
-            st.markdown(
-                '<div class="v-am-notice">'
-                "Amharic support is experimental and not validated for real-world scam detection. "
-                "It gives two labels only: Not spam or Spam. Rule-based indicators are not available for Amharic."
-                "</div>",
-                unsafe_allow_html=True,
-            )
+        elif language == "am":
+            st.caption("Amharic labels: Safe (normal), Spam (unwanted promotion), Scam (tries to trick you).")
 
         btn_cols = st.columns([3.2, 1], gap="small")
         with btn_cols[0]:

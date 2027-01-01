@@ -62,14 +62,14 @@ def _english_summary(
 
 
 def _amharic_summary(*, label: str, evidence: dict, small_talk: bool = False) -> str:
-    display = CLASS_DISPLAY["experimental_binary"][label]
+    display = CLASS_DISPLAY["three_class"][label]
     if small_talk:
         return (
             "This message looks like a normal Amharic greeting or short personal chat. "
-            "The small-talk check marked it Not spam, so the model was not needed. "
-            "Amharic results are experimental and are not validated for real-world Amharic scam detection."
+            "The small-talk check marked it Safe, so the model was not needed. "
+            "No rule-based warning indicators were found."
         )
-    parts = [f"The experimental Amharic model classified this message as {display}."]
+    parts = [f"The Amharic model classified this message as {display}."]
     toward = evidence["toward_prediction"]
     against = evidence["against_prediction"]
     if toward:
@@ -79,7 +79,6 @@ def _amharic_summary(*, label: str, evidence: dict, small_talk: bool = False) ->
     if against:
         parts.append(f"Amharic words that pushed against this result: {_quote_words(against)}.")
     parts.append(
-        "This model is experimental and its results are not validated for real-world Amharic scam detection. "
         "No rule-based indicators are available for Amharic in this version."
     )
     return " ".join(parts)

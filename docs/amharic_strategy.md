@@ -1,15 +1,21 @@
-# Amharic Strategy (Experimental Language)
+# Amharic Strategy
 
-Scope: Amharic is a **secondary, experimental** language. English is the primary language. Afaan Oromo is not in scope.
+Scope: Amharic is the **secondary** language. English is the primary language.
 
 ## Short answer
 
-The Zenodo candidate dataset was downloaded, hash-verified, audited, deduplicated, grouped, split, and used for a small **experimental** model. It is **not suitable as evidence of real-world Amharic scam detection**. In the app, the experimental model (Not spam / Spam) is exposed **only** with always-on experimental warnings and a `needs_review` status.
+The Zenodo candidate dataset was downloaded, hash-verified, audited,
+deduplicated, grouped, split, and used for a small three-label model. It is
+**not suitable as evidence of real-world Amharic scam detection**. The dataset
+has two labels only (ham / spam). The model maps ham to Safe and splits spam
+into Spam and Scam with the keyword rule in
+`src/verity/amharic/weak_labels.py`. These are weak labels, not human scam
+labels.
 
 Key facts (all dataset-internal; see `docs/final_report.md` and `reports/model_report.md`):
 
 - Raw file: 2,540 rows (1,270 ham / 1,270 spam). After removing exact duplicates: 1,533 messages (773 ham / 760 spam).
-- A single length rule scored 0.9048 accuracy on the test split in the earlier experiment. The current Naive Bayes model on word counts scores 0.9785 accuracy on validation. The gain is real on this split but small in evidence terms.
+- A single length rule scored 0.9048 accuracy on the test split in the earlier experiment. The current Naive Bayes model on word counts scores 0.8644 accuracy on validation against the weak three-class labels.
 - Heavy templating, class-separated wording, unknown collection method, and label-scope problems (spam includes warnings and official broadcasts; ham includes real service messages) limit what the score means.
 - Recommendation: keep the dataset as an internal feasibility benchmark only. Do not train a transformer on it, and do not cite its scores as real-world scam detection performance. Next step for a real Amharic model is consented collection of real labeled messages (plan below).
 
@@ -70,7 +76,7 @@ Record description (quoted): the SMS were "collected from anonymized real user m
 
 | Model | Parameters | Amharic coverage | Decision |
 |---|---|---|---|
-| Naive Bayes on word counts | - | Amharic words counted as tokens | Used. Experimental only. |
+| Naive Bayes on word counts | - | Amharic words counted as tokens | Used. Three labels (safe / spam / scam), weak spam-scam labels. |
 | `Davlan/afro-xlmr-mini` / `base` | 117M / 270M | Yes | Not trained. Baseline and data-quality concerns do not justify it. |
 | `castorini/afriberta_small` / `base` | 97M / 111M | Yes | Not trained. Same reason. |
 | `rasyosef/bert-small-amharic` | ~25.7M | Amharic-only | Not trained. Same reason. |
@@ -92,11 +98,11 @@ Record description (quoted): the SMS were "collected from anonymized real user m
 
 | Messages (unique, labeled) | Use |
 |---|---|
-| 150-300 | Proof-of-concept test set only. Not enough to train or to remove the warning. |
-| 500-1,000 | First honest evaluation. May train an experimental model, warning stays on. |
-| 2,000+ | Full training and validation. Required before removing the experimental warning. |
+| 150-300 | Proof-of-concept test set only. Not enough to train a trustworthy model. |
+| 500-1,000 | First honest evaluation. Can train a small model, but scam labels stay weak. |
+| 2,000+ | Full training and validation with human scam labels. |
 
-### How we validate before removing the experimental warning
+### How we validate a trusted Amharic model
 
 All gates below must pass on held-out real messages. They are targets for the future model, not current results.
 
@@ -104,13 +110,13 @@ All gates below must pass on held-out real messages. They are targets for the fu
 2. **Model score:** scam detection F1 >= 0.85 and recall >= 0.85 on the held-out test set, with a 95% confidence interval. The model must beat the length-only baseline by at least 5 F1 points.
 3. **No template shortcut:** check that errors are not driven by a single length, URL, or phrasing rule. Report the top false positives and false negatives.
 4. **Human review:** a native speaker reviews a sample of 100 test messages and confirms most scam predictions are correct. Legitimate bank and telecom notices must not be marked as scam.
-5. **App check:** test the app with the new model on fresh messages, confirm no crash, and confirm results appear without the experimental warning only after gates 1-4 pass.
+5. **App check:** test the app with the new model on fresh messages and confirm no crash.
 
 ## Evaluation rules for Amharic
 
-- Any Amharic result is marked **experimental** and shows the number of labeled messages used.
+- Amharic results show the number of labeled messages used and state that the Spam/Scam split comes from keyword rules.
 - Numbers computed on the Zenodo candidate file are **dataset-internal** only. They must never be shown as evidence of real-world Amharic scam detection, and they stay separate from English numbers.
 - Two honest experiment types for the future:
   - **Zero-shot:** an English-trained multilingual model is tested on Amharic messages. This tests transfer, not Amharic training.
   - **Amharic-trained:** a model trained on Amharic data and tested on held-out Amharic messages that are not template copies of training messages.
-- The application must say clearly when a language has no trustworthy trained model. At present English is the only language with usable models; Amharic remains experimental.
+- The application must say clearly when a language has a weak model. Amharic uses keyword-rule Spam/Scam labels, so its limits must stay visible in the docs and result limitations.

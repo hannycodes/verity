@@ -1,6 +1,6 @@
 # Verity model report
 
-Generated on 2026-12-28.
+Generated on 2027-01-02.
 
 ## What the model is
 
@@ -17,8 +17,10 @@ No TF-IDF and no support vector machine are used.
 | Spam | An unwanted promotion or advertisement. Not always fraud. |
 | Scam | A message that tries to trick you for money, passwords, or personal details. |
 
-The Amharic dataset calls normal messages **ham**. The app shows this label as
-**Not spam**.
+For Amharic, the dataset calls normal messages **ham**. Training maps ham to
+**Safe** and splits the original **spam** label into **Spam** and **Scam** with
+a keyword rule (see `src/verity/amharic/weak_labels.py`). These are rule-based
+weak labels, not human scam labels.
 
 ## English data cleanup (normal conversation removed)
 
@@ -60,21 +62,24 @@ split is never loaded or changed by this script.
 
 The clean copy is saved at `data\processed\amharic_zenodo\amharic_clean_train_val.csv`.
 
-## Amharic validation result (experimental)
+## Amharic validation result
 
-Messages: 118. Accuracy: **100.0%**.
+Messages: 118. Accuracy: **86.4%**.
 
 | Label | Precision | Recall | F1 | Messages |
 |---|---|---|---|---|
-| ham | 1.000 | 1.000 | 1.000 | 2 |
-| spam | 1.000 | 1.000 | 1.000 | 116 |
+| safe | 1.000 | 1.000 | 1.000 | 2 |
+| spam | 0.820 | 0.854 | 0.837 | 48 |
+| scam | 0.894 | 0.868 | 0.881 | 68 |
 
-Amharic is experimental. The dataset is small, has repeated templates, and its
-`spam` label mixes scams, promotions, announcements, and warnings. After the
-cleanup, validation has only 2 ham messages
-and 116 spam messages. The 100% figure is
-not meaningful with so few ham rows. The app always shows an experimental
-warning and asks for human review.
+Amharic training labels: train {'spam': 267, 'scam': 263, 'safe': 38};
+validation {'scam': 68, 'spam': 48, 'safe': 2}.
+
+The Zenodo dataset has two labels only. The scam and spam labels are split from
+the original spam label with a keyword rule, so validation is scored against
+these weak labels, not human scam labels. After the cleanup, validation has
+only 2 safe messages. The score is not
+meaningful with so few safe rows.
 
 ## Limits
 

@@ -2,8 +2,7 @@
 # Approved scope update (2026-12-26): Afaan Oromo is removed from the project scope.
 # Supported target languages for the MVP:
 #   1. English  - primary language, fully trained and evaluated model (later milestone).
-#   2. Amharic  - secondary language, experimental and dependent on dataset availability.
-# Do not add Afaan Oromo to this file unless the scope is changed again.
+#   2. Amharic  - secondary language, same three-label model as English.
 
 version: 1
 scope_updated: "2026-12-26"
@@ -29,29 +28,21 @@ languages:
     name: Amharic
     native_name: አማርኛ
     role: secondary
-    support_status: experimental
+    support_status: supported
     script: Ethiopic
-    model_status: experimental_only
+    model_status: trained_and_integrated
     dataset_status: downloaded_and_audited
     dataset_ids:
       - amharic_zenodo
     notes: >
-      The Zenodo dataset (DOI 10.5281/zenodo.15300349, CC BY 4.0) was
-      downloaded, hash-verified, deduplicated, grouped, and split. It has heavy
-      duplication, shortcuts (length, links), and label-scope issues. One
-      Naive Bayes (word counts) model with two labels (ham = normal, spam) is
-      exposed as experimental only. Personal chat ham rows are removed from
-      train and validation (only service notices stay). After cleanup: train
-      568 (38 ham / 530 spam), validation 118 (2 ham / 116 spam); the
-      validation score is not meaningful with 2 ham rows. Do not claim real-world Amharic scam
-      detection from this dataset. A trustworthy Amharic model still needs real
-      labeled messages collected with consent. See docs/amharic_strategy.md.
+      One Naive Bayes (word counts) model with three labels (safe / spam /
+      scam), like English. The Zenodo dataset (DOI 10.5281/zenodo.15300349,
+      CC BY 4.0) has two labels only (ham, spam). Personal chat ham rows are
+      removed from train and validation (only service notices stay). ham maps
+      to safe; spam is split into spam and scam with the keyword rule in
+      src/verity/amharic/weak_labels.py. After cleanup: train 568, validation
+      118. Validation accuracy is 86.4% against these weak labels.
 
 language_codes_used_in_text_detection:
   - en
   - am
-
-out_of_scope:
-  - code: om
-    name: Afaan Oromo
-    reason: Removed from the project scope on 2026-12-26.

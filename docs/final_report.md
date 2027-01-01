@@ -1,7 +1,7 @@
 # Verity — Technical Report
 
 **Project:** Verity — Message Scam Check  
-**Languages:** English and Amharic (experimental)  
+**Languages:** English and Amharic  
 **App:** local Streamlit page over a Python inference engine
 
 ## 1. What Verity does
@@ -14,16 +14,16 @@ and it never stores messages by default.
 
 ## 2. Labels
 
-| Label | Language | Meaning |
-|---|---|---|
-| Safe | English | Normal or legitimate message |
-| Spam | English | Unwanted promotion or advertisement |
-| Scam | English | Tries to trick the user for money or personal details |
-| Not spam (`ham`) | Amharic | Normal message in the Amharic dataset |
-| Spam | Amharic | Unwanted, promotional, or suspicious message |
+| Label | Meaning |
+|---|---|
+| Safe | Normal or legitimate message |
+| Spam | Unwanted promotion or advertisement |
+| Scam | Tries to trick the user for money or personal details |
 
-The Amharic model has two labels only. It always returns `needs_review` and an
-experimental warning.
+Both languages use the same three labels. For Amharic, the dataset's normal label
+(`ham`) maps to Safe. The dataset has no scam label, so its spam rows are split
+into Spam and Scam with a keyword rule (`src/verity/amharic/weak_labels.py`).
+These are rule-based weak labels, not human scam labels.
 
 ## 3. Model
 
@@ -49,7 +49,7 @@ percentages.
 | Dataset | Source | License | Rows used |
 |---|---|---|---|
 | Scam Shield 2.0.0 | `rasheq/scam-shield-sms` on Hugging Face | CC BY 4.0 | 42,373 train / 2,098 validation after cleanup |
-| Amharic Phishing Dataset | Zenodo `10.5281/zenodo.15300349` | CC BY 4.0 | 568 train / 118 validation / 231 test (experimental) |
+| Amharic Phishing Dataset | Zenodo `10.5281/zenodo.15300349` | CC BY 4.0 | 568 train / 118 validation / 231 test |
 
 English cleanup: Safe rows that are ordinary chat or short greetings (for
 example "how are you") were removed from train (1,757 rows) and validation
@@ -62,8 +62,8 @@ notices (bank alerts, deliveries, orders, reminders) remain as ham examples.
 The test split is unchanged.
 
 Amharic data: raw 2,540 rows, 1,533 after removing exact duplicates. The data is
-small, template-heavy, and its Spam label mixes scams, promotions, and official
-announcements. Results are experimental only.
+small and template-heavy. Its original Spam label mixes scams, promotions, and
+official announcements; the weak-label rule splits it into Spam and Scam.
 
 Full data details and hashes are in [`dataset_registry.md`](dataset_registry.md).
 
@@ -72,7 +72,7 @@ Full data details and hashes are in [`dataset_registry.md`](dataset_registry.md)
 | Language | Accuracy | Notes |
 |---|---:|---|
 | English | 87.8% | Scam recall 92.4%; Safe recall 82.0%; Spam recall 82.6% |
-| Amharic (experimental) | 100.0% | Only 2 ham validation rows after cleanup; not meaningful; not evidence of real-world Amharic scam detection |
+| Amharic | 86.4% | Scored against keyword-rule Spam/Scam labels; only 2 Safe validation rows after cleanup; not evidence of real-world Amharic scam detection |
 
 See [`../reports/model_report.md`](../reports/model_report.md) for the full
 per-label table and confusion counts.
@@ -83,7 +83,7 @@ per-label table and confusion counts.
 2. Pick the language: user choice (`en`, `am`) or a simple Ethiopic/Latin script check (`auto`).
 3. Clean the text with the shared `normalize_text(text, language)`.
 4. Collect English rule indicators (links, urgency, finance, credentials, impersonation).
-5. If the message is clear English or Amharic small talk with no rule indicators, mark it Safe (English) or Not spam (Amharic).
+5. If the message is clear English or Amharic small talk with no rule indicators, mark it Safe.
 6. Otherwise load the saved model for that language and predict one label.
 7. Build word evidence and a non-probabilistic risk level.
 8. Show the result, recommended steps, warnings, and limits.
@@ -98,7 +98,7 @@ per-label table and confusion counts.
 | `src/verity/explanation/rules.py` | Simple English pattern rules |
 | `src/verity/ui/` | Presentation helpers, CSS theme, optional metadata-only SQLite history |
 | `src/verity/data/` | English split loading and download/audit helpers |
-| `src/verity/amharic/` | Amharic download, deduplication, grouping, split helpers |
+| `src/verity/amharic/` | Amharic download, deduplication, grouping, split helpers, and the weak-label rule |
 | `scripts/` | Download, Amharic data build, English cleanup + training, notebook runner |
 | `tests/` | Unit and app tests |
 
@@ -109,7 +109,7 @@ per-label table and confusion counts.
 - A label is not proof of fraud. Real service messages with links can be flagged.
 - Scams with few common words can be missed.
 - Small talk detection is a simple rule, not a trained model.
-- Amharic is experimental and must not be presented as real-world scam detection.
+- Amharic is trained on a small public dataset with repeated templates. Its Spam and Scam labels come from keyword rules, so it must not be presented as real-world scam detection.
 
 ## 9. Next step: real messages collected by students
 

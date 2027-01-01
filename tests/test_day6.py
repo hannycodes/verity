@@ -129,7 +129,7 @@ class TestPresentationHelpers(unittest.TestCase):
         html_all = "".join(
             [
                 P.result_header_html(result),
-                P.warnings_html(result["warnings"], experimental=True),
+                P.warnings_html(result["warnings"]),
                 P.summary_html(result["explanation"]["summary"]),
                 P.indicators_html(result["explanation"]["indicators"], result["explanation"]["indicators_note"], "en"),
                 P.evidence_html(result["explanation"]["model_evidence"], result["classification"]["display"]),
@@ -156,12 +156,15 @@ class TestPresentationHelpers(unittest.TestCase):
         self.assertNotIn("Linear SVM", how)
         self.assertNotIn("macro F1", how)
         about = P.about_section_html()
-        self.assertIn("ham", about)
-        self.assertIn("Not spam", about)
+        self.assertIn("Amharic", about)
+        self.assertIn("Three labels: Safe, Spam, and Scam", about)
         privacy = P.privacy_and_limitations_html()
         self.assertIn("Not proof of fraud", privacy)
         self.assertIn("No probability scores", privacy)
-        self.assertIn("Amharic is experimental", privacy)
+        for html in (how, about, privacy):
+            self.assertNotIn("Afaan Oromo", html)
+            self.assertNotIn("experimental", html.lower())
+            self.assertNotIn("Not spam", html)
 
 
 class TestHistoryStore(unittest.TestCase):
@@ -270,18 +273,19 @@ class TestStreamlitApp(unittest.TestCase):
         self.assertIn(">Safe</h2>", visible)
         self.assertIn("small-talk", visible.lower())
 
-    def test_amharic_example_keeps_experimental_warning(self):
+    def test_amharic_example_is_scam(self):
         at = _new_app()
         _load_sample(at, "Amharic — TeleBirr-style warning")
         self.assertEqual(at.selectbox(key="language_choice").value, "am")
-        self.assertIn("It gives two labels only: Not spam or Spam.", _visible_markdown(at))
+        self.assertIn(
+            "Amharic labels: Safe (normal), Spam (unwanted promotion), Scam (tries to trick you).",
+            "\n".join(str(c.value) for c in at.caption),
+        )
         _analyze(at)
         visible = _visible_markdown(at)
-        self.assertIn('data-risk="needs_review"', visible)
-        self.assertIn("EXPERIMENTAL", visible)
-        self.assertIn("not validated for real-world Amharic scam detection", visible)
-        self.assertIn("The dataset calls normal messages &#x27;ham&#x27;", visible)
-        self.assertIn(">Spam</h2>", visible)
+        self.assertIn('data-risk="high"', visible)
+        self.assertNotIn("EXPERIMENTAL", visible)
+        self.assertIn(">Scam</h2>", visible)
 
     def test_missing_model_error_is_handled(self):
         with mock.patch.object(VerityEngine, "predict", side_effect=ModelNotFoundError("missing")):

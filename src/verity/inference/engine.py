@@ -6,7 +6,7 @@ Flow for every prediction:
   3. Normalize text with the shared function for that language.
   4. Collect simple English rule indicators.
   5. For clear English small talk, mark the message Safe without the model.
-     For clear Amharic small talk, mark it Not spam without the model.
+     For clear Amharic small talk, mark it Safe without the model.
   6. Otherwise route to the saved Naive Bayes model for the language.
   7. Build word-level evidence for the model prediction.
   8. Format the result with risk category, action, warnings, and limitations.
@@ -70,7 +70,7 @@ class VerityEngine:
 
         bundle = self.models.get(model_key)
         if small_talk:
-            label = "safe" if selected_language == "en" else "ham"
+            label = "safe"
             evidence = {
                 "toward_prediction": [],
                 "against_prediction": [],
