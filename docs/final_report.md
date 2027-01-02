@@ -2,15 +2,16 @@
 
 **Project:** Verity — Message Scam Check  
 **Languages:** English and Amharic  
-**App:** local Streamlit page over a Python inference engine
+**App:** Streamlit web page (hosted at https://verity-check.streamlit.app/) over a Python inference engine
 
 ## 1. What Verity does
 
 Verity checks SMS, email, and chat messages for signs of scam or spam. It runs
-on the local computer, shows a simple label, lists the words that affected the
-result, and adds simple rule checks (links, urgency, money, password requests,
-fake sender wording). It never shows confidence percentages or probabilities,
-and it never stores messages by default.
+as a Streamlit web app (also runnable on a local computer), shows a simple
+label, lists the words that affected the result, and adds simple rule checks
+(links, urgency, money, password requests, fake sender wording). It never shows
+confidence percentages or probabilities, and it never stores messages by
+default.
 
 ## 2. Labels
 
@@ -112,7 +113,7 @@ per-label table and confusion counts.
 
 ## 8. Privacy and limits
 
-- Messages stay on the local machine and are not stored automatically.
+- Messages are processed in memory and are not stored automatically. The hosted app runs on Streamlit Community Cloud.
 - Optional history stores metadata only (time, language, label, risk); no message text.
 - A label is not proof of fraud. Real service messages with links can be flagged.
 - Scams with few common words can be missed.

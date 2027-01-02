@@ -1,6 +1,6 @@
 # Verity — Message Scam Check
 
-Verity is a local web app for checking SMS, email, and chat messages. It is a
+Verity is a web app for checking SMS, email, and chat messages. It is a
 university software engineering project. It gives a simple label, shows the
 words that affected the result, and checks common warning signs with simple
 rules. Messages stay on the device and are not stored by default.
@@ -91,7 +91,11 @@ A small readable small-talk rule marks clear English and Amharic greetings as
 Safe at run time. Messages that mention offers, links, money, codes, or accounts
 are never caught by this rule.
 
-## Run the app
+## Live app
+
+Open **https://verity-check.streamlit.app/** in a browser.
+
+## Run the app locally
 
 Requires **Python 3.12**.
 
@@ -100,7 +104,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open **http://127.0.0.1:8501**. The app runs locally only.
+Open **http://127.0.0.1:8501**.
 
 ## Rebuild the models from a fresh clone
 
@@ -136,7 +140,8 @@ print(result["classification"]["display"], result["risk"]["category"])
 
 ## Privacy and limits
 
-- Messages are processed locally and are **not stored automatically**.
+- Messages are processed in memory and are **not stored automatically**.
+- The hosted app runs on Streamlit Community Cloud. Messages go to that server for analysis only.
 - Optional metadata-only history is off by default and never stores message text.
 - A label is a warning sign, not proof of fraud. A Safe label is not a guarantee.
 - Genuine service messages with links can be marked as spam or scam.
@@ -158,7 +163,7 @@ verity/
     raw/                       # Downloaded source files (git-ignored)
     processed/                 # Cleaned data and English clean copy (git-ignored)
     splits/                    # Amharic split table
-  models/                      # Saved joblib models (git-ignored)
+  models/                      # Saved joblib models (English and Amharic Naive Bayes)
   notebooks/01_eda_english.ipynb
   reports/
     model_report.md            # Model, cleaning, and validation results
